@@ -52,7 +52,7 @@
     },
     {
       id: 'spd-007', topic: 'speed',
-      scene: { type: 'illus', name: 'calendar', from: 'I|15', to: 'I|15', label: t('Motorway · January', 'Automagistralė · sausis') },
+      scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, weather: 'snow', v: [{ id: 'A', you: true, x: 260, lane: 0, to: 'S' }, { x: 400, lane: 1, color: 'grey', to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Automagistralė · sausis / motorway · January', w: 310 }] },
       q: t('An experienced car driver on a motorway in January. Maximum speed?', 'Patyręs vairuotojas automobiliu važiuoja automagistrale sausio mėnesį. Didžiausias leistinas greitis?'),
       a: opts(100, 110, 120, 130), c: 1,
       why: t('On motorways cars may go 130 km/h from April to October and 110 km/h from November to March. On expressways: 120 / 110 km/h.', 'Automagistralėse automobiliams leidžiama 130 km/h nuo balandžio iki spalio ir 110 km/h nuo lapkričio iki kovo. Greitkeliuose – 120 / 110 km/h.'),
@@ -85,7 +85,7 @@
     },
     {
       id: 'spd-011', topic: 'speed',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 160, to: 'S', y: 236, n: 1 }, { id: 'C', kind: 'bike', x: 330, y: 270, to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: '60 km/h', w: 90 }] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 160, to: 'S', y: 212, n: 1 }, { id: 'C', kind: 'bike', x: 330, y: 237, to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: '60 km/h', w: 90 }] },
       q: t('You are overtaking a cyclist at 60 km/h. What minimum side distance must you leave?', 'Lenkiate dviratininką važiuodami 60 km/h greičiu. Kokį mažiausią šoninį atstumą privalote palikti?'),
       a: [t('0.5 m', '0,5 m'), t('1.0 m', '1,0 m'), t('1.5 m', '1,5 m'), t('2.0 m', '2,0 m')],
       c: 2,
@@ -110,7 +110,7 @@
     },
     {
       id: 'spd-014', topic: 'speed',
-      scene: { type: 'illus', name: 'speedo', val: 20 },
+      scene: { type: 'road', center: 'none', edge: false, items: [{ type: 'sign', x: 90, s: ['parking'] }, { type: 'text', x: 300, y: 40, text: 'Stovėjimo aikštelė / car park', w: 210 }], v: [{ id: 'A', you: true, x: 170, to: 'S', n: 1 }, { x: 300, y: 170, rot: 90, color: 'grey' }, { x: 340, y: 170, rot: 90, color: 'green' }, { x: 420, y: 170, rot: 90, color: 'blue' }, { kind: 'ped', at: [380, 225], rot: 90, walk: true }] },
       q: t('What is the maximum speed in a car park (parking area)?', 'Kokiu didžiausiu greičiu leidžiama važiuoti stovėjimo aikštelėje?'),
       a: opts(10, 20, 30, 50), c: 1,
       why: t('In parking areas the speed limit is 20 km/h; overtaking there is forbidden and pedestrians have priority.', 'Stovėjimo aikštelėse leidžiama važiuoti ne didesniu kaip 20 km/h greičiu; lenkti draudžiama, pėstieji turi pirmenybę.'),
