@@ -196,6 +196,9 @@ body { overflow-x: clip; }
 .ans .txt { padding-top: .2rem; line-height: 1.35; }
 .ans.sel { border-color: var(--accent2); background: color-mix(in srgb, var(--accent2) 14%, var(--card)); }
 .ans.sel .let { background: var(--accent2); color: #fff; }
+.ans.missed { border-color: var(--ok); border-style: dashed; }
+.ans.missed .let { background: color-mix(in srgb, var(--ok) 40%, var(--card2)); }
+.multi-hint { font-size: .82rem; color: var(--muted); margin: -.4rem 0 .7rem; }
 .ans.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, var(--card)); }
 .ans.right .let { background: var(--ok); color: #fff; }
 .ans.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--card)); }

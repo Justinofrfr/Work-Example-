@@ -92,7 +92,8 @@ Optional on any scene: "caption":"short text", "hl":["sign:S","light:E","v:A"] t
 
     context(q, answerIdx) {
       const lang = I18n.lang === 'lt' ? 'Lithuanian' : 'English';
-      const opts = q.a.map((a, i) => `${i + 1}) ${pick(a)}${i === q.c ? '  <-- correct' : ''}`).join('\n');
+      const cs = Array.isArray(q.c) ? q.c : [q.c];
+      const opts = q.a.map((a, i) => `${i + 1}) ${pick(a)}${cs.includes(i) ? '  <-- correct' : ''}`).join('\n');
       return `You are a friendly, precise driving-theory tutor inside a study website for the Lithuanian Regitra theory exam, category B1 (quadricycles, learner aged 16). Answer in ${lang}. Base every rule on the current Lithuanian Road Traffic Rules (KET); cite the KET point when you can; never invent numbers; if unsure, say so.
 
 Keep answers short and clear: a few sentences or a short step-by-step list. Use simple words. You can SHOW things visually: call the tool show_scene with a scene JSON to draw a top-down picture (cars move in the order "n" you give them). Use it whenever a picture helps (priority order, positions, distances, signs), up to 2 pictures per answer, then explain in text what the picture shows.
@@ -104,7 +105,7 @@ Topic: ${q.topic}
 Question: ${pick(q.q)}
 Options:
 ${opts}
-${answerIdx == null ? 'The learner did not answer.' : `The learner chose option ${answerIdx + 1}.`}
+${answerIdx == null || !answerIdx.length ? 'The learner did not answer.' : `The learner ticked option(s) ${answerIdx.map((i) => i + 1).join(', ')}.`} (Questions may have several correct answers; all correct ones must be ticked and no wrong ones.)
 Official explanation: ${pick(q.why)}
 Rule reference: ${q.ref || '-'}
 Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0, 3000)}`;

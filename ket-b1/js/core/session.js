@@ -21,6 +21,14 @@ KET.define('Session', ['Config', 'Store'], (Config, Store) => {
     return items.slice(0, n).map((i) => i.q);
   };
 
+  const correctSet = (q) => (Array.isArray(q.c) ? q.c.slice().sort() : [q.c]);
+  const isRight = (q, ans) => {
+    if (!Array.isArray(ans) || !ans.length) return false;
+    const c = correctSet(q);
+    const a = ans.slice().sort();
+    return a.length === c.length && a.every((v, i) => v === c[i]);
+  };
+
   class Session {
     constructor(mode, questions) {
       this.mode = mode;
@@ -61,14 +69,19 @@ KET.define('Session', ['Config', 'Store'], (Config, Store) => {
     answer(origIndex) {
       const it = this.current;
       if (this.finishedAt || (this.mode === 'learn' && it.checked)) return;
-      it.answer = origIndex;
+      const set = new Set(it.answer || []);
+      if (set.has(origIndex)) set.delete(origIndex); else set.add(origIndex);
+      it.answer = set.size ? [...set] : null;
     }
+
+    static isRight(q, ans) { return isRight(q, ans); }
+    static correctSet(q) { return correctSet(q); }
 
     check() {
       const it = this.current;
       if (it.checked) return;
       it.checked = true;
-      Store.record(it.q.id, it.answer === it.q.c ? 'right' : 'wrong');
+      Store.record(it.q.id, isRight(it.q, it.answer) ? 'right' : 'wrong');
       Store.save();
     }
 
@@ -86,7 +99,7 @@ KET.define('Session', ['Config', 'Store'], (Config, Store) => {
       let right = 0, wrong = 0, blank = 0;
       const topics = {};
       for (const it of this.items) {
-        const ok = it.answer === it.q.c;
+        const ok = isRight(it.q, it.answer);
         if (it.answer == null) blank++; else if (ok) right++; else wrong++;
         if (this.mode === 'exam' || !it.checked) Store.record(it.q.id, ok ? 'right' : 'wrong');
         const tp = topics[it.q.topic] || (topics[it.q.topic] = [0, 0]);

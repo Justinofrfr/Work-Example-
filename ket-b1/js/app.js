@@ -24,7 +24,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         const ai = e.target.closest('.ask-ai');
         if (ai) {
           const q = this.bank.find((x) => x.id === ai.dataset.qid);
-          if (q) Tutor.open(q, ai.dataset.ans === '' ? null : Number(ai.dataset.ans));
+          if (q) Tutor.open(q, ai.dataset.ans === '' ? null : ai.dataset.ans.split(',').map(Number));
         }
       });
     }
@@ -252,11 +252,13 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
             <div class="qside">
               <div class="qtopic" id="qtopic"></div>
               <h2 class="qtext" id="qtext"></h2>
+              <div class="multi-hint">☑ ${I18n.lang === 'lt' ? 'Gali būti keli teisingi atsakymai – pažymėkite visus.' : 'There may be several correct answers – tick all of them.'}</div>
               <div class="answers" id="answers"></div>
               <div class="explain" id="explain" hidden></div>
               <div class="qnav">
                 <button class="btn ghost" id="prev">← ${t('prev')}</button>
                 <button class="btn ghost" id="skip">${t('skip')}</button>
+                ${exam ? '' : `<button class="btn primary" id="check" disabled>${t('check')}</button>`}
                 <button class="btn primary" id="next">${t('next')} →</button>
               </div>
             </div>
@@ -266,6 +268,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       $('#prev').addEventListener('click', () => this.move(-1));
       $('#next').addEventListener('click', () => this.move(1));
       $('#skip').addEventListener('click', () => this.skip());
+      if (!exam) $('#check').addEventListener('click', () => this.confirm());
       $('#fin').addEventListener('click', () => this.confirmFinish());
       if (exam) {
         $('#navgrid').innerHTML = s.items.map((_, i) => `<button class="nb" data-i="${i}">${i + 1}</button>`).join('');
@@ -302,6 +305,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       const nx = $('#next');
       nx.textContent = (s.index === s.total - 1 ? (exam ? t('finish') : t('finishLearn')) : t('next')) + ' →';
       $('#skip').hidden = !exam && it.checked;
+      const cb = $('#check');
+      if (cb) { cb.hidden = it.checked; cb.disabled = !it.answer; }
     }
 
     paintAnswers() {
@@ -309,10 +314,13 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       const learn = this.session.mode === 'learn';
       $$('.ans').forEach((b) => {
         const oi = Number(b.dataset.oi);
-        b.classList.toggle('sel', it.answer === oi);
+        const chosen = !!it.answer && it.answer.includes(oi);
+        const correct = Session.correctSet(it.q).includes(oi);
+        b.classList.toggle('sel', chosen);
         if (learn && it.checked) {
-          b.classList.toggle('right', oi === it.q.c);
-          b.classList.toggle('wrong', it.answer === oi && oi !== it.q.c);
+          b.classList.toggle('right', correct);
+          b.classList.toggle('wrong', chosen && !correct);
+          b.classList.toggle('missed', correct && !chosen);
           b.disabled = true;
         }
       });
@@ -332,8 +340,9 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       if (s.mode === 'learn' && it.checked) return;
       s.answer(oi);
       if (s.mode === 'learn') {
-        s.check();
-        this.reveal(true);
+        this.paintAnswers();
+        const cb = $('#check');
+        if (cb) cb.disabled = !it.answer;
       } else {
         this.paintAnswers();
         this.paintNav();
@@ -341,16 +350,28 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       }
     }
 
+    confirm() {
+      const s = this.session;
+      const it = s.current;
+      if (s.mode !== 'learn' || it.checked || !it.answer) return;
+      s.check();
+      this.reveal(true);
+    }
+
     reveal(animate) {
       const s = this.session;
       const it = s.current;
       const q = it.q;
-      const ok = it.answer === q.c;
+      const ok = Session.isRight(q, it.answer);
       const status = it.answer == null ? 'blank' : ok ? 'right' : 'wrong';
       this.paintAnswers();
+      const cb = $('#check');
+      if (cb) cb.hidden = true;
       if (animate) {
-        const sel = $(`.ans[data-oi="${it.answer}"]`);
-        if (sel) sel.classList.add(ok ? 'pop' : 'shake');
+        for (const oi of it.answer || []) {
+          const sel = $(`.ans[data-oi="${oi}"]`);
+          if (sel) sel.classList.add(Session.correctSet(q).includes(oi) ? 'pop' : 'shake');
+        }
       }
       $('#art').innerHTML = Scene.render(q.explainScene || q.scene, 'explain');
       const ex = $('#explain');
@@ -366,10 +387,10 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
     explainHtml(q, status, ans) {
       const head = status === 'right' ? `✔ ${t('correct')}` : status === 'wrong' ? `✖ ${t('wrong')}` : `○ ${t('blank')}`;
       return `<div class="ex-head"><b>${head}</b>${q.ref ? `<span class="ref">${t('ref')}: ${esc(q.ref)}</span>` : ''}${Rules.refLinks(q.ref).map((l) => `<a class="ref ref-link" href="${l.href}">📖 ${esc(l.label)}</a>`).join('')}<button class="btn tiny ghost replay">↻ ${t('replay')}</button></div>
-        ${status !== 'right' ? `<div class="ex-ans"><span>${t('rightAnswer')}:</span> <b>${esc(pick(q.a[q.c]))}</b></div>` : ''}
-        ${status === 'wrong' ? `<div class="ex-ans bad"><span>${t('yourAnswer')}:</span> ${esc(pick(q.a[ans]))}</div>` : ''}
+        ${status !== 'right' ? `<div class="ex-ans"><span>${t('rightAnswer')}:</span> ${Session.correctSet(q).map((i) => `<b>✔ ${esc(pick(q.a[i]))}</b>`).join('<br>')}</div>` : ''}
+        ${status === 'wrong' ? `<div class="ex-ans bad"><span>${t('yourAnswer')}:</span> ${(ans || []).map((i) => esc(pick(q.a[i]))).join('; ')}</div>` : ''}
         <p>${esc(pick(q.why))}</p>
-        <button class="btn small ask-ai" data-qid="${esc(q.id)}" data-ans="${ans == null ? '' : ans}">🤖 ${t('askAi')}</button>`;
+        <button class="btn small ask-ai" data-qid="${esc(q.id)}" data-ans="${ans == null ? '' : ans.join(',')}">🤖 ${t('askAi')}</button>`;
     }
 
     skip() {
@@ -436,7 +457,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       if (k >= '1' && k <= '4') {
         const b = $$('.ans')[Number(k) - 1];
         if (b && !b.disabled) b.click();
-      } else if (k === 'ArrowRight' || k === 'Enter') this.move(1);
+      } else if (k === 'Enter' && this.session.mode === 'learn' && !this.session.current.checked && this.session.current.answer) this.confirm();
+      else if (k === 'ArrowRight' || k === 'Enter') this.move(1);
       else if (k === 'ArrowLeft') this.move(-1);
     }
 
@@ -485,14 +507,14 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
 
     drawReview(filter) {
       const s = this.session;
-      const list = s.items.map((it, i) => ({ it, i, st: it.answer == null ? 'blank' : it.answer === it.q.c ? 'right' : 'wrong' }))
+      const list = s.items.map((it, i) => ({ it, i, st: it.answer == null ? 'blank' : Session.isRight(it.q, it.answer) ? 'right' : 'wrong' }))
         .filter((x) => filter === 'all' || x.st === filter || (filter === 'wrong' && x.st === 'blank'));
       const rv = $('#review');
       rv.innerHTML = list.map(({ it, i, st }) => `
         <details class="rv ${st}" data-i="${i}">
           <summary><span class="rv-n">${i + 1}</span><span class="rv-ic">${st === 'right' ? '✔' : st === 'wrong' ? '✖' : '○'}</span><span class="rv-q">${esc(pick(it.q.q))}</span><span class="rv-t">${topicName(it.q.topic)}</span></summary>
           <div class="rv-body"><div class="rv-art"></div><div class="rv-side">
-            <div class="answers static">${it.order.map((oi, k) => `<div class="ans ${oi === it.q.c ? 'right' : ''} ${it.answer === oi && oi !== it.q.c ? 'wrong' : ''} ${it.answer === oi ? 'sel' : ''}"><span class="let">${LETTERS[k]}</span><span class="txt">${esc(pick(it.q.a[oi]))}</span></div>`).join('')}</div>
+            <div class="answers static">${it.order.map((oi, k) => `<div class="ans ${Session.correctSet(it.q).includes(oi) ? 'right' : ''} ${it.answer && it.answer.includes(oi) && !Session.correctSet(it.q).includes(oi) ? 'wrong' : ''} ${it.answer && it.answer.includes(oi) ? 'sel' : ''}"><span class="let">${LETTERS[k]}</span><span class="txt">${esc(pick(it.q.a[oi]))}</span></div>`).join('')}</div>
             <div class="explain ${st}">${this.explainHtml(it.q, st, it.answer)}</div>
           </div></div>
         </details>`).join('') || `<p class="muted">—</p>`;
