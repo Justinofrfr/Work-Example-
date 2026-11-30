@@ -120,7 +120,7 @@
     },
     {
       id: 'rsk-014', topic: 'risk',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 130, to: 'stop', stopX: 220, n: 1 }, { kind: 'bus', school: true, color: 'yellow', x: 380, y: 240 }, { kind: 'ped', at: [440, 290], color: 'blue' }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 130, to: 'stop', stopX: 220, n: 1 }, { kind: 'bus', school: true, color: 'yellow', x: 380, y: 240 }, { kind: 'ped', at: [440, 260], color: 'blue' }] },
       q: t('A yellow school bus has stopped with its orange lights flashing. What must you do?', 'Sustojo geltonas mokyklinis autobusas su mirksinčiomis oranžinėmis šviesomis. Ką privalote daryti?'),
       a: [t('Slow down and, if necessary, stop to let the children pass', 'Sulėtinti greitį, prireikus sustoti ir praleisti vaikus'), t('Overtake quickly before children come out', 'Greitai aplenkti, kol vaikai neišėjo'), t('Sound the horn to warn the children', 'Signalizuoti garsu, kad vaikai saugotųsi')],
       c: 0,
@@ -129,7 +129,7 @@
     },
     {
       id: 'rsk-015', topic: 'risk',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 150, to: 'stop', stopX: 250, n: 1 }, { kind: 'ped', cane: true, at: [330, 270], rot: -90, walk: true }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 150, to: 'stop', stopX: 250, n: 1 }, { kind: 'ped', cane: true, at: [330, 214], rot: -90, walk: true }] },
       q: t('A person with a white cane is crossing the road away from any pedestrian crossing. What must you do?', 'Per kelį ne pėsčiųjų perėjoje eina žmogus su balta lazdele. Ką privalote daryti?'),
       a: [t('Give way – everywhere, not only at crossings', 'Praleisti – visur, ne tik perėjoje'), t('Nothing – he is not on a crossing', 'Nieko – jis ne perėjoje'), t('Sound the horn so he hears you', 'Signalizuoti garsu, kad jus išgirstų')],
       c: 0,
