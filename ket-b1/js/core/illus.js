@@ -3,8 +3,9 @@ KET.define('Illus', ['Signs'], (Signs) => {
   const L = () => document.documentElement.lang || 'en';
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : (v[L()] || v.en || ''));
 
-  const bg = (a = '#eaf2ff', b = '#cfe0f7') =>
-    `<defs><linearGradient id="ilBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#ilBg)"/>` +
+  let bgId = 0;
+  const bg = (a = '#eaf2ff', b = '#cfe0f7', id = 'ilBg' + (++bgId)) =>
+    `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>` +
     `<g opacity=".08" fill="#0b3d91">${Array.from({ length: 12 }, (_, i) => `<circle cx="${(i * 131) % 600}" cy="${(i * 71) % 400}" r="${20 + (i % 4) * 14}"/>`).join('')}</g>`;
 
   const chip = (x, y, text, color = '#111') => {
@@ -121,7 +122,7 @@ KET.define('Illus', ['Signs'], (Signs) => {
           return `<rect x="-2" y="-150" width="4" height="${big ? 20 : 10}" fill="#d9e1ec" transform="rotate(${a})"/>` +
             (big ? `<text transform="rotate(${a}) translate(0,-112) rotate(${-a})" y="6" text-anchor="middle" font-family="Inter,Arial" font-weight="700" font-size="15" fill="#d9e1ec">${i * 10}</text>` : '');
         }).join('') +
-        `<g class="needle" style="--ang:${ang}deg"><rect x="-3" y="-130" width="6" height="140" rx="3" fill="#ff4b3a"/></g><circle r="14" fill="#d9e1ec"/>` +
+        `<g transform="rotate(${ang})"><animateTransform attributeName="transform" type="rotate" from="-120" to="${ang}" dur="1.2s" fill="freeze"/><rect x="-3" y="-130" width="6" height="140" rx="3" fill="#ff4b3a"/></g><circle r="14" fill="#d9e1ec"/>` +
         `<text y="80" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="30" fill="#fff">${v}</text><text y="102" text-anchor="middle" font-family="Inter,Arial" font-size="14" fill="#8b97a8">km/h</text></g>`;
     },
 

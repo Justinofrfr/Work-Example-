@@ -482,7 +482,7 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       const y = hy + (H - hy) * t;
       const half = (roadTop + (roadBot - roadTop) * t) / 2;
       const x = sg.side === 'left' ? vx - half - 30 * (0.4 + t) : vx + half + 30 * (0.4 + t);
-      const size = 24 + 90 * t;
+      const size = sg.size || 24 + 90 * t;
       s += signPost(x, y, sg.s, sg.key || sg.side || 'right', size);
     }
     if (scene.light) {

@@ -35,7 +35,7 @@ KET.define('Vehicles', [], () => {
       `<g fill="#fff6c9"><rect x="${L / 2 - 2.5}" y="${-W / 2 + 2.5}" width="2.5" height="4.5" rx="1"/><rect x="${L / 2 - 2.5}" y="${W / 2 - 7}" width="2.5" height="4.5" rx="1"/></g>` +
       `<g fill="#b3141c"><rect x="${-L / 2}" y="${-W / 2 + 2.5}" width="2.2" height="4.5" rx="1"/><rect x="${-L / 2}" y="${W / 2 - 7}" width="2.2" height="4.5" rx="1"/></g>` +
       (opt.taxi ? `<rect x="-6" y="-3" width="9" height="6" rx="1" fill="#ffd400" stroke="#333" stroke-width=".5"/>` : '') +
-      signals(L, W, opt.signal) +
+      signals(L, W, opt.hazard ? 'H' : opt.signal) +
       (opt.brake ? `<g fill="#ff1f2b" class="glow"><rect x="${-L / 2 - 1}" y="${-W / 2 + 2}" width="3" height="5.5" rx="1"/><rect x="${-L / 2 - 1}" y="${W / 2 - 7.5}" width="3" height="5.5" rx="1"/></g>` : '') +
       (opt.beam ? `<path d="M${L / 2},${-W / 2 + 4} L${L / 2 + 70},${-W / 2 - 14} L${L / 2 + 70},${W / 2 + 14} L${L / 2},${W / 2 - 4} Z" fill="url(#beamGrad)" opacity="${opt.beam === 'high' ? 0.85 : 0.5}"/>` : '');
   }
@@ -50,7 +50,7 @@ KET.define('Vehicles', [], () => {
       `<rect x="-10" y="${-W / 2 + 3.5}" width="12" height="${W - 7}" rx="2.5" fill="${shade(body, -25)}"/>` +
       `<g fill="#fff6c9"><rect x="${L / 2 - 2}" y="${-W / 2 + 2}" width="2" height="3.5"/><rect x="${L / 2 - 2}" y="${W / 2 - 5.5}" width="2" height="3.5"/></g>` +
       `<text x="-4" y="3" font-size="6" font-family="Arial" font-weight="700" fill="#fff" transform="rotate(90 -4 0)">B1</text>` +
-      signals(L, W, opt.signal);
+      signals(L, W, opt.hazard ? 'H' : opt.signal);
   }
 
   function longVeh(kind, color, opt = {}) {
