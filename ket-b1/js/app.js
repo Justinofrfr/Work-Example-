@@ -495,7 +495,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
           <div class="tabs">${[['all', 'fAll'], ['wrong', 'fWrong'], ['blank', 'fBlank'], ['right', 'fRight']].map(([k, l], i) => `<button class="tab ${i === (r.mistakes ? 1 : 0) ? 'on' : ''}" data-f="${k}">${t(l)}</button>`).join('')}</div>
           <div class="review" id="review"></div>
         </section>`;
-      $$('[data-count]').forEach((el) => Fx.countUp(el, Number(el.dataset.count)));
+      $$('[data-count]').forEach((el) => Fx.countUp(el, Number(el.dataset.count), 900, el.dataset.suffix || ''));
       if (r.pass && exam) setTimeout(() => Fx.confetti(), 350);
       $('#again').addEventListener('click', () => {
         if (exam) this.session = Session.buildExam(this.bank);
