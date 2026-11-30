@@ -12,7 +12,7 @@
     },
     {
       id: 'saf-002', topic: 'safety',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, kind: 'quad', x: 480, y: 232, hazard: true }, { x: 520, y: 232, color: 'green', hazard: true }], items: [{ type: 'triangle', x: 150, y: 232 }, { type: 'dim', x1: 165, x2: 450, y: 300, text: '? m' }], hl: ['triangle'] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, kind: 'quad', x: 440, y: 226, hazard: true }, { x: 510, y: 226, color: 'green', hazard: true }], items: [{ type: 'triangle', x: 150, y: 226 }, { type: 'dim', x1: 165, x2: 450, y: 300, text: '? m' }], hl: ['triangle'] },
       q: t('Outside a settlement your quadricycle was involved in a minor accident. Which statements about marking the scene are correct?', 'Ne gyvenvietėje jūsų keturratis pateko į nedidelį eismo įvykį. Kurie teiginiai apie įvykio vietos žymėjimą teisingi?'),
       a: [
         t('Hazard warning lights must be switched on', 'Privaloma įjungti avarinę šviesos signalizaciją'),
@@ -227,7 +227,7 @@
     },
     {
       id: 'saf-105', topic: 'safety',
-      scene: { type: 'road', center: 'broken', town: false, weather: 'night', v: [{ id: 'A', you: true, x: 320, y: 262, hazard: true }, { kind: 'ped', at: [360, 290], color: 'orange' }], items: [{ type: 'text', x: 300, y: 40, text: 'Neapšviestas kelias / unlit road', w: 220 }] },
+      scene: { type: 'road', center: 'broken', town: false, weather: 'night', v: [{ id: 'A', you: true, x: 300, y: 236, hazard: true }, { kind: 'ped', at: [345, 262], color: 'yellow' }], items: [{ type: 'text', x: 300, y: 40, text: 'Neapšviestas kelias / unlit road', w: 220 }] },
       q: t('At night you stop on an unlit stretch of road outside a car park and get out. Which statements are correct?', 'Naktį sustojote neapšviestame kelio ruože ne stovėjimo aikštelėje ir išlipate. Kurie teiginiai teisingi?'),
       a: [
         t('The hazard warning lights must be on', 'Privaloma įjungti avarinę šviesos signalizaciją'),
