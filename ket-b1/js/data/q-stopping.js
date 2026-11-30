@@ -146,7 +146,7 @@
       id: 'stp-015', topic: 'stopping',
       scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 208, signal: 'R' }, { x: 240, y: 234, color: 'grey' }, { x: 300, y: 234, color: 'blue' }, { x: 360, y: 234, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: 'Antra eilė? / second row?', w: 180 }] },
       q: t('Which vehicles may be parked in two rows if this does not hinder traffic?', 'Kurias transporto priemones leidžiama statyti dviem eilėmis, jei tai nekliudo eismui?'),
-      a: [t('A motorcycle without a trailer', 'Motociklą be priekabos'), t('A moped by the kerb', 'Mopedą prie bortelio'), t('A quadricycle, briefly', 'Keturratį trumpam'), t('A car with hazards on', 'Automobilį su avarine')],
+      a: [t('A motorcycle without a trailer', 'Motociklą be priekabos'), t('A moped next to the kerb', 'Mopedą šalia bortelio'), t('A quadricycle for a short stop', 'Keturratį trumpam sustojus'), t('A car with hazard lights on', 'Automobilį su įjungta avarine')],
       c: [0, 1],
       why: t('Vehicles stop and park on the carriageway only in a single row (p.144). Only motorcycles without a trailer, mopeds, bicycles and e-scooters may stand in two rows if this does not hinder traffic (p.145). Quadricycles and cars are not on that list – hazard lights or a short stop do not change it.',
         'Transporto priemonėms sustoti ir stovėti važiuojamojoje dalyje leidžiama viena eile (144 p.). Tik motociklus be priekabos, mopedus, dviračius ir elektrines mikrojudumo priemones leidžiama statyti dviem eilėmis, jei tai nekliudo eismui (145 p.). Keturračių ir automobilių šiame sąraše nėra – avarinė signalizacija ar trumpas sustojimas to nekeičia.'),
@@ -164,7 +164,7 @@
     },
     {
       id: 'stp-101', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 110 }, { type: 'busstop', x: 500 }, { type: 'text', x: 165, y: 232, text: 'A', w: 26 }, { type: 'dim', x1: 126, x2: 152, y: 285, text: '3 m' }, { type: 'text', x: 290, y: 232, text: 'B', w: 26 }, { type: 'text', x: 430, y: 232, text: 'C', w: 26 }, { type: 'dim', x1: 444, x2: 460, y: 285, text: '10 m' }, { type: 'text', x: 290, y: 178, text: 'D', w: 26 }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė · 1+1 juosta', w: 180 }], v: [{ x: 40, color: 'grey' }, { x: 560, dir: 'W', kind: 'bus' }] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 110 }, { type: 'busstop', x: 500 }, { type: 'text', x: 185, y: 232, text: 'A', w: 26 }, { type: 'dim', x1: 126, x2: 172, y: 285, text: '3 m' }, { type: 'text', x: 290, y: 232, text: 'B', w: 26 }, { type: 'text', x: 360, y: 232, text: 'C', w: 26 }, { type: 'dim', x1: 375, x2: 458, y: 285, text: '10 m' }, { type: 'text', x: 290, y: 178, text: 'D', w: 26 }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė · 1+1 juosta', w: 180 }], v: [{ x: 40, color: 'grey' }, { x: 560, dir: 'W', kind: 'bus' }] },
       q: t('A town street, one lane in each direction; buses use the stop. At which marked points is stopping forbidden?', 'Gyvenvietės gatvė, po vieną juostą kiekviena kryptimi; stotele naudojasi autobusai. Kuriuose pažymėtuose taškuose sustoti draudžiama?'),
       a: [t('Point A, 3 m after the crossing', 'Taške A, 3 m už perėjos'), t('Point B, in the middle of the block', 'Taške B, kvartalo viduryje'), t('Point C, 10 m before the bus stop', 'Taške C, 10 m prieš stotelę'), t('Point D, on the left side of the street', 'Taške D, kairėje gatvės pusėje')],
       c: [0, 2],
@@ -174,7 +174,7 @@
     },
     {
       id: 'stp-102', topic: 'stopping',
-      scene: { type: 'road', center: 'solid', items: [{ type: 'zebra', x: 250 }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė', w: 100 }], v: [{ id: 'A', x: 205, y: 232, color: 'grey' }, { id: 'B', x: 420, y: 232, color: 'green' }, { id: 'C', x: 470, y: 208, color: 'blue', hazard: true }, { id: 'D', x: 90, dir: 'W', y: 168, color: 'yellow' }] },
+      scene: { type: 'road', center: 'solid', items: [{ type: 'zebra', x: 250 }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė', w: 100 }], v: [{ id: 'A', x: 205, y: 232, color: 'grey' }, { id: 'B', x: 420, y: 232, color: 'green' }, { id: 'C', x: 425, y: 207, color: 'blue', hazard: true }, { id: 'D', x: 90, dir: 'W', y: 168, color: 'yellow' }] },
       q: t('The centre line is solid. Which parked drivers break the rules?', 'Ašinė linija ištisinė. Kurie sustoję vairuotojai pažeidžia KET?'),
       a: [t('A – just before the pedestrian crossing', 'A – prieš pat pėsčiųjų perėją'), t('B – at the kerb, well after the crossing', 'B – prie bortelio, toli už perėjos'), t('C – beside B with hazard lights on', 'C – šalia B, įjungęs avarinę signalizaciją'), t('D – at the edge of the oncoming side', 'D – priešpriešinės pusės krašte')],
       c: [0, 2],
