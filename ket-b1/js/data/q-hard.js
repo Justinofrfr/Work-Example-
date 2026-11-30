@@ -477,9 +477,9 @@
         type: 'road', lanes: [3, 0], center: 'none', edge: false,
         v: [
           { kind: 'ambulance', siren: true, x: 60, dir: 'E', y: 244, path: 'M60,244 L760,244', n: 2 },
-          { id: 'B', x: 300, dir: 'E', lane: 2, color: 'green', to: 'left', toY: 212, n: 1 },
-          { id: 'A', x: 260, dir: 'E', lane: 1, you: true, to: 'right', toY: 282, n: 1 },
-          { id: 'C', x: 420, dir: 'E', lane: 0, color: 'blue', to: 'right', toY: 318, n: 1 }
+          { id: 'B', x: 300, dir: 'E', lane: 2, color: 'green', path: 'M300,222 C350,222 340,212 400,212', n: 1 },
+          { id: 'A', x: 260, dir: 'E', lane: 1, you: true, path: 'M260,266 C310,266 300,284 360,284', n: 1 },
+          { id: 'C', x: 420, dir: 'E', lane: 0, color: 'blue', path: 'M420,310 C470,310 460,320 520,320', n: 1 }
         ],
         caption: cap('Three lanes in your direction; an ambulance with siren behind', 'Trys juostos jūsų kryptimi; iš paskos – greitoji su sirena')
       },
@@ -502,7 +502,7 @@
       id: 'hrd-038', topic: 'priority', ref: 'KET p.3.14',
       scene: {
         type: 'x', gravel: ['W', 'E', 'N'],
-        v: [{ id: 'A', arm: 'S', to: 'S', you: true, kind: 'quad', n: 2 }, { id: 'B', arm: 'W', to: 'S', color: 'green', n: 1 }],
+        v: [{ id: 'A', arm: 'S', to: 'S', you: true, kind: 'quad', n: 1 }, { id: 'B', arm: 'W', to: 'S', color: 'green', n: 2 }],
         caption: cap('Your road: gravel, with only a short asphalt stretch before the junction', 'Jūsų kelias – žvyrkelis, tik prieš sankryžą trumpas asfalto ruožas')
       },
       q: t('Your gravel road has a short asphalt stretch right before the junction; the crossing road is gravel. B comes from your left. Who goes first?', 'Jūsų žvyrkelis prieš pat sankryžą turi trumpą asfalto ruožą; kertamas kelias – žvyrkelis. B atvažiuoja iš kairės. Kas važiuoja pirmas?'),
@@ -513,7 +513,7 @@
     },
     {
       id: 'hrd-039', topic: 'priority', ref: 'KET p.159',
-      scene: { type: 'x', walk: false, weather: 'snow', v: [{ id: 'A', arm: 'S', to: 'S', you: true }, { id: 'B', arm: 'W', to: 'S', color: 'green' }], caption: cap('Snow covers both roads · no priority signs', 'Abu keliai apsnigti · pirmumo ženklų nėra') },
+      scene: { type: 'x', walk: false, weather: 'snow', v: [{ id: 'A', arm: 'S', to: 'S', you: true, n: 2 }, { id: 'B', arm: 'W', to: 'S', color: 'green', n: 1 }], caption: cap('Snow covers both roads · no priority signs', 'Abu keliai apsnigti · pirmumo ženklų nėra') },
       q: t('Both roads are under snow, you cannot tell their surface, and there are no priority signs. What must you do?', 'Abu keliai apsnigti, negalite nustatyti jų dangos, pirmumo ženklų nėra. Ką privalote daryti?'),
       a: [t('Act as if I were on the secondary road', 'Elgtis taip, lyg važiuočiau šalutiniu keliu'), t('Go first, because B is on my left', 'Važiuoti pirmas, nes B kairėje'), t('Use the horn and go first', 'Duoti garso signalą ir važiuoti pirmas')],
       c: 0,

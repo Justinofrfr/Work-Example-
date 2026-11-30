@@ -1,6 +1,6 @@
 KET.define('I18n', ['Config'], (Config) => {
   const S = {
-    brand: ['KET B1 Trainer', 'KET B1 treniruoklis'],
+    brand: ['CustomEKET', 'CustomEKET'],
     tagline: ['Lithuanian theory exam prep · category B1 (from 16)', 'Teorijos egzamino pasiruošimas · B1 kategorija (nuo 16 m.)'],
     navHome: ['Home', 'Pradžia'], navLearn: ['Learn', 'Mokytis'], navExam: ['Exam', 'Egzaminas'], navGuide: ['What you need', 'Ko reikia'], navStats: ['Progress', 'Progresas'],
     learnTitle: ['Learning test', 'Mokomasis testas'],
