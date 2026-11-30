@@ -473,10 +473,14 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
           <div class="res-head">
             <div class="ready big">
               <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg ${r.pass ? 'ok' : 'low'}" style="--p:${pct}"/></svg>
-              <div class="ready-num"><b data-count="${r.right}">0</b><small>/ ${r.total}</small></div>
+              <div class="ready-num"><b data-count="${pct}" data-suffix="%">0</b><small>${r.right} / ${r.total}</small></div>
             </div>
             <div class="res-copy">
               ${exam ? `<div class="stamp ${r.pass ? 'ok' : 'bad'}">${r.pass ? t('passed') : t('failed')}</div><p>${r.pass ? t('passNote') : t('failNote')}</p>` : `<div class="stamp ok">${t('learnDone')}</div>`}
+              <div class="pct-bar"><i style="--w:${pct}%" class="${pct >= Config.exam.passRatio * 100 ? 'ok' : 'low'}"></i><span class="pct-mark" style="--m:${Config.exam.passRatio * 100}%">${Config.exam.passRatio * 100} %</span></div>
+              <p class="pct-note">${I18n.lang === 'lt'
+                ? `Rezultatas: <b>${pct} %</b> (${r.right} iš ${r.total} teisingai, klaidų: ${r.total - r.right}). Norint išlaikyti, reikia ne mažiau kaip ${Config.exam.passRatio * 100} % – ${Math.ceil(r.total * Config.exam.passRatio)} iš ${r.total}, t. y. galima ne daugiau kaip ${r.total - Math.ceil(r.total * Config.exam.passRatio)} klaidų.`
+                : `Score: <b>${pct}%</b> (${r.right} of ${r.total} correct, ${r.total - r.right} mistakes). To pass you need at least ${Config.exam.passRatio * 100}% – ${Math.ceil(r.total * Config.exam.passRatio)} of ${r.total}, i.e. at most ${r.total - Math.ceil(r.total * Config.exam.passRatio)} mistakes.`}</p>
               <div class="res-stats">
                 <div><b>${r.right}</b><span>${t('correct')}</span></div>
                 <div><b>${r.wrong}</b><span>${t('wrong')}</span></div>
