@@ -1,4 +1,4 @@
-KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs', 'Tutor', 'Theme'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs, Tutor, Theme) => {
+KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs', 'Tutor', 'Theme', 'Rules'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs, Tutor, Theme, Rules) => {
   const { t, pick } = I18n;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -39,6 +39,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
             <a href="#home" data-nav="home">${t('navHome')}</a>
             <a href="#learn" data-nav="learn">${t('navLearn')}</a>
             <a href="#exam" data-nav="exam">${t('navExam')}</a>
+            <a href="#rules" data-nav="rules">${I18n.lang === 'lt' ? 'KET knyga' : 'Rule book'}</a>
             <a href="#guide" data-nav="guide">${t('navGuide')}</a>
           </nav>
           <div class="lang">${Config.languages.map((l) => `<button class="lang-btn ${I18n.lang === l ? 'on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
@@ -66,7 +67,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
 
     route(keep) {
       const h = (location.hash || '#home').replace(/^#\/?/, '') || 'home';
-      const [name] = h.split('/');
+      const [first] = h.split('/');
+      const name = first.startsWith('rules') ? 'rules' : first;
       $$('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
       if (name !== 'quiz' && name !== 'result') this.stopTimer();
       Tutor.close();
@@ -78,6 +80,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         case 'learn': return this.viewLearnSetup();
         case 'exam': return this.viewExamIntro();
         case 'guide': return this.viewGuide();
+        case 'rules': return Rules.render(view, first.length > 6 ? first.slice(6) : '');
         case 'quiz': return this.session ? this.viewQuiz() : (location.hash = '#home');
         case 'result': return this.session && this.session.result ? this.viewResult() : (location.hash = '#home');
         default: return this.viewHome();
@@ -362,7 +365,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
 
     explainHtml(q, status, ans) {
       const head = status === 'right' ? `✔ ${t('correct')}` : status === 'wrong' ? `✖ ${t('wrong')}` : `○ ${t('blank')}`;
-      return `<div class="ex-head"><b>${head}</b>${q.ref ? `<span class="ref">${t('ref')}: ${esc(q.ref)}</span>` : ''}<button class="btn tiny ghost replay">↻ ${t('replay')}</button></div>
+      return `<div class="ex-head"><b>${head}</b>${q.ref ? `<span class="ref">${t('ref')}: ${esc(q.ref)}</span>` : ''}${Rules.refLinks(q.ref).map((l) => `<a class="ref ref-link" href="${l.href}">📖 ${esc(l.label)}</a>`).join('')}<button class="btn tiny ghost replay">↻ ${t('replay')}</button></div>
         ${status !== 'right' ? `<div class="ex-ans"><span>${t('rightAnswer')}:</span> <b>${esc(pick(q.a[q.c]))}</b></div>` : ''}
         ${status === 'wrong' ? `<div class="ex-ans bad"><span>${t('yourAnswer')}:</span> ${esc(pick(q.a[ans]))}</div>` : ''}
         <p>${esc(pick(q.why))}</p>

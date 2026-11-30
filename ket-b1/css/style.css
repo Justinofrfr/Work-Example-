@@ -310,6 +310,39 @@ body { overflow-x: clip; }
 @keyframes needle { from { transform: rotate(-120deg); } }
 .fx-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
 
+/* ---------- rule book ---------- */
+.rb-head { display: grid; grid-template-columns: 1fr minmax(260px, 380px); gap: 1rem; align-items: end; }
+.rb-search { display: flex; align-items: center; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .2rem .8rem; }
+.rb-search input { flex: 1; border: 0; background: none; color: var(--text); font: inherit; font-size: 16px; padding: .6rem 0; outline: none; }
+.rb-tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0; }
+.rb-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.rb-toc { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .5rem; }
+.rb-toc a { display: block; padding: .45rem .6rem; border-radius: 8px; color: var(--text); font-size: .85rem; line-height: 1.35; }
+.rb-toc a:hover { background: var(--card2); }
+.rb-toc a b { color: var(--accent2); margin-right: .2rem; }
+.rb-toc a em { display: block; font-style: normal; color: var(--muted); font-size: .75rem; }
+.rb-body { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.4rem 2rem; line-height: 1.6; }
+.rb-body h2 { font-size: 1.15rem; margin: 1.6rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.rb-body h2:first-child { border-top: 0; margin-top: .4rem; }
+.rb-body h2 span { color: var(--accent2); margin-right: .3rem; }
+.rb-pt, .rb-txt { margin: .45rem 0; scroll-margin-top: 90px; border-radius: 8px; padding: .1rem .3rem; }
+.rb-num { font-weight: 800; color: var(--accent2); margin-right: .2rem; }
+.rb-sign { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: .8rem; align-items: center; padding: .6rem .3rem; border-bottom: 1px dashed var(--line); scroll-margin-top: 90px; border-radius: 8px; }
+.rb-sign p { margin: .2rem 0 0; color: var(--muted); }
+.rb-sign-img { display: grid; place-content: center; }
+.rb-noimg { width: 56px; height: 56px; border-radius: 12px; border: 2px dashed var(--line); display: grid; place-content: center; color: var(--muted); font-weight: 800; }
+.rb-hit { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.rb-hit small { color: var(--muted); }
+.rb-body mark { background: color-mix(in srgb, var(--accent) 55%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.flash { animation: flash 2.2s ease-out; }
+@keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 35%, transparent); } 100% { background: transparent; } }
+.ref-link { color: var(--accent2); text-decoration: none; }
+.ref-link:hover { text-decoration: underline; }
+@media (max-width: 980px) {
+  .rb-head, .rb-grid { grid-template-columns: 1fr; }
+  .rb-toc { position: relative; top: 0; max-height: 220px; }
+}
+
 /* ---------- settings ---------- */
 .settings { position: relative; }
 .gear { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 1.15rem; cursor: pointer; transition: transform .3s; }
