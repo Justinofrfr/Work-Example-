@@ -255,7 +255,7 @@
     },
     {
       id: 'veh-106', topic: 'vehicle',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, kind: 'quad', x: 260, lane: 1, to: 'S' }, { x: 360, lane: 0, color: 'grey', to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Lengvasis keturratis / light quadricycle', w: 280 }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, kind: 'quad', x: 260, lane: 0, to: 'S' }, { x: 360, lane: 1, color: 'grey', to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Lengvasis keturratis / light quadricycle', w: 280 }] },
       q: t('Which statements about a light quadricycle are correct?', 'Kurie teiginiai apie lengvąjį keturratį teisingi?'),
       a: [
         t('Its maximum design speed is not over 45 km/h', 'Jo didžiausiasis projektinis greitis – ne didesnis kaip 45 km/h'),

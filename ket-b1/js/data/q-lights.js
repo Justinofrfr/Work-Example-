@@ -125,7 +125,7 @@
     },
     {
       id: 'lig-009', topic: 'lights', ref: 'KET p.150.4, 165',
-      scene: { type: 'view', light: { state: 'red', t: 0.3 }, caption: t('No stop line, no “Stop line” sign', 'Nėra „Stop“ linijos ir ženklo „„Stop“ linija“') },
+      scene: { type: 'view', light: { state: 'red', t: 0.3 }, caption: t('No stop line, no “Stop line” sign', 'Nėra „Stop“ linijos nei ją nurodančio ženklo') },
       q: t('Where must you stop on red here?', 'Kur čia privalote sustoti degant raudonam?'),
       a: [
         t('In front of the traffic light itself', 'Prieš patį šviesoforą, jo neprivažiavę'),
@@ -135,7 +135,7 @@
       ],
       c: [0, 1],
       why: t('Correct: without a stop line or a “Stop line” sign you stop in front of the traffic light, the crossing or adjoining carriageway, the pedestrian crossing or cycle crossing, without hindering others (p.165). Wrong: stopping on a pedestrian crossing is forbidden (p.150.4); stopping beyond the light means you have already passed a red signal.',
-        'Teisinga: nesant „Stop“ linijos ar ženklo „„Stop“ linija“, sustojama prieš šviesoforą, kertamą ar prisijungiančią važiuojamąją dalį, pėsčiųjų perėją ar dviračių pervažą, netrukdant kitiems (165 p.). Neteisinga: sustoti pėsčiųjų perėjoje draudžiama (150.4 p.); sustoję už šviesoforo jau būtumėte pravažiavę raudoną signalą.')
+        'Teisinga: nesant „Stop“ linijos ar ją nurodančio kelio ženklo, sustojama prieš šviesoforą, kertamą ar prisijungiančią važiuojamąją dalį, pėsčiųjų perėją ar dviračių pervažą, netrukdant kitiems (165 p.). Neteisinga: sustoti pėsčiųjų perėjoje draudžiama (150.4 p.); sustoję už šviesoforo jau būtumėte pravažiavę raudoną signalą.')
     },
     {
       id: 'lig-010', topic: 'lights', ref: 'KET p.161, 162',
@@ -337,7 +337,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a driver who entered on a permitting signal may continue in the intended direction whatever the signal; but if there is a “Stop line” sign and/or stop line in front of further lights inside the junction, each light must be obeyed (p.162). Wrong: inner lights do apply when they have a stop line; stopping in the middle is not required.',
-        'Teisinga: įvažiavęs pagal leidžiamąjį signalą vairuotojas gali važiuoti numatyta kryptimi, kad ir koks būtų signalas; tačiau jei sankryžoje prieš kitus šviesoforus yra ženklas „„Stop“ linija“ ir (ar) „Stop“ linija, reikia paisyti kiekvieno šviesoforo (162 p.). Neteisinga: vidiniai šviesoforai su „Stop“ linija galioja; stovėti viduryje nereikalaujama.')
+        'Teisinga: įvažiavęs pagal leidžiamąjį signalą vairuotojas gali važiuoti numatyta kryptimi, kad ir koks būtų signalas; tačiau jei sankryžoje prieš kitus šviesoforus yra „Stop“ linija ar ją nurodantis kelio ženklas, reikia paisyti kiekvieno šviesoforo (162 p.). Neteisinga: vidiniai šviesoforai su „Stop“ linija galioja; stovėti viduryje nereikalaujama.')
     },
     {
       id: 'lig-104', topic: 'lights', ref: 'KET p.155, 167',
