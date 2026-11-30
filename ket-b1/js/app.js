@@ -1,4 +1,4 @@
-KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs', 'Tutor'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs, Tutor) => {
+KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs', 'Tutor', 'Theme'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs, Tutor, Theme) => {
   const { t, pick } = I18n;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -15,6 +15,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       this.timer = null;
       this.learnOpts = { topics: Config.topics.map((x) => x.id), count: Config.learn.defaultCount, mistakesOnly: false };
       I18n.setLang(Store.lang);
+      Theme.apply();
       document.addEventListener('keydown', (e) => this.onKey(e));
       window.addEventListener('hashchange', () => this.route());
       document.addEventListener('click', (e) => {
@@ -41,14 +42,26 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
             <a href="#guide" data-nav="guide">${t('navGuide')}</a>
           </nav>
           <div class="lang">${Config.languages.map((l) => `<button class="lang-btn ${I18n.lang === l ? 'on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
+          <div class="settings"><button class="gear" id="gear" aria-label="${I18n.lang === 'lt' ? 'Nustatymai' : 'Settings'}" aria-expanded="false">⚙</button><div class="set-pop" id="setPop" hidden></div></div>
         </header>
         <main id="view" class="view"></main>`;
-      $$('.lang-btn').forEach((b) => b.addEventListener('click', () => {
-        Store.lang = b.dataset.lang;
-        I18n.setLang(b.dataset.lang);
+      const setLang = (l) => {
+        Store.lang = l;
+        I18n.setLang(l);
         this.renderShell();
         this.route(true);
-      }));
+      };
+      $$('.lang-btn').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+      const pop = $('#setPop'), gear = $('#gear');
+      gear.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = pop.hidden;
+        pop.hidden = !open;
+        gear.setAttribute('aria-expanded', String(open));
+        if (open) { pop.innerHTML = Theme.panelHtml(); Theme.bind(pop, setLang); }
+      });
+      pop.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', () => { if (!pop.hidden) { pop.hidden = true; gear.setAttribute('aria-expanded', 'false'); } });
     }
 
     route(keep) {

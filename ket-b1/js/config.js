@@ -1,7 +1,7 @@
 KET.define('Config', [], () => Object.freeze({
   appName: 'KET B1',
   storageKey: 'ketb1.v1',
-  defaultLang: 'en',
+  defaultLang: 'lt',
   languages: ['en', 'lt'],
 
   exam: Object.freeze({
