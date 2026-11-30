@@ -4,7 +4,7 @@
   KET.addQuestions([
     {
       id: 'stp-001', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 420 }, { type: 'dim', x1: 330, x2: 402, y: 290, text: '? m' }], v: [{ id: 'A', you: true, x: 300, to: 'S', y: 262, signal: 'R' }], hl: ['zebra'] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 420 }, { type: 'dim', x1: 330, x2: 402, y: 290, text: '? m' }], v: [{ id: 'A', you: true, x: 300, y: 232, signal: 'R' }], hl: ['zebra'] },
       q: t('How close before a pedestrian crossing is stopping forbidden?', 'Arčiau kaip kokiu atstumu prieš pėsčiųjų perėją draudžiama sustoti?'),
       a: m(3, 5, 10, 15), c: 1,
       why: t('Stopping is forbidden on a pedestrian crossing and within 5 m before it. On roads with one lane in each direction it is also forbidden within 5 m after it. A stopped car there hides pedestrians from other drivers.', 'Sustoti draudžiama pėsčiųjų perėjose ir arčiau kaip 5 m prieš jas, o keliuose su viena juosta kiekviena kryptimi – ir arčiau kaip 5 m už jų. Sustojęs automobilis užstoja pėsčiuosius.'),
@@ -12,7 +12,7 @@
     },
     {
       id: 'stp-002', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 300 }, { type: 'dim', x1: 318, x2: 380, y: 290, text: '5 m' }], v: [{ id: 'A', you: true, x: 400, to: 'S', y: 262 }] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 300 }, { type: 'dim', x1: 318, x2: 380, y: 290, text: '5 m' }], v: [{ id: 'A', you: true, x: 400, y: 232 }] },
       q: t('The road has one lane in each direction. May you stop 3 m after the pedestrian crossing?', 'Kelyje po vieną juostą kiekviena kryptimi. Ar galite sustoti 3 m už pėsčiųjų perėjos?'),
       a: [t('Yes – only the area before the crossing is restricted', 'Taip – draudžiama tik prieš perėją'), t('No – on such roads stopping is also forbidden within 5 m after the crossing', 'Ne – tokiuose keliuose draudžiama sustoti ir arčiau kaip 5 m už perėjos'), t('Yes, with hazard lights on', 'Taip, įjungus avarinę signalizaciją')],
       c: 1,
@@ -29,7 +29,7 @@
     },
     {
       id: 'stp-004', topic: 'stopping',
-      scene: { type: 'rail', center: 'broken', town: false, items: [{ type: 'rail', x: 470 }, { type: 'dim', x1: 320, x2: 432, y: 290, text: '? m' }], v: [{ id: 'A', you: true, x: 290, y: 262, to: 'S', signal: 'R' }], hl: ['rail'] },
+      scene: { type: 'rail', center: 'broken', town: false, items: [{ type: 'rail', x: 470 }, { type: 'dim', x1: 320, x2: 432, y: 290, text: '? m' }], v: [{ id: 'A', you: true, x: 290, y: 232, signal: 'R' }], hl: ['rail'] },
       q: t('How close to a railway level crossing is stopping and parking forbidden?', 'Arčiau kaip kokiu atstumu nuo geležinkelio pervažos draudžiama sustoti ir stovėti?'),
       a: m(10, 25, 50, 100), c: 2,
       why: t('Stopping and parking are forbidden on level crossings and within 50 m of them. (100 m is the overtaking ban before crossings; 10 m is where you stop before the first rail when there is no line or barrier.)', 'Sustoti ir stovėti draudžiama pervažose ir arčiau kaip 50 m nuo jų. (100 m – lenkimo draudimas prieš pervažą, 10 m – kur sustojama iki pirmojo bėgio, kai nėra linijos ar užtvaro.)'),
@@ -37,7 +37,7 @@
     },
     {
       id: 'stp-005', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 420 }, { type: 'dim', x1: 300, x2: 378, y: 300, text: '? m' }], v: [{ id: 'A', you: true, x: 270, y: 262, to: 'S', signal: 'R' }], hl: ['busstop'] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 420 }, { type: 'dim', x1: 300, x2: 378, y: 300, text: '? m' }], v: [{ id: 'A', you: true, x: 270, y: 232, signal: 'R' }], hl: ['busstop'] },
       q: t('How close to a public transport stop is stopping forbidden if you would hinder buses?', 'Arčiau kaip kokiu atstumu nuo maršrutinio transporto stotelės draudžiama sustoti, jei trukdytumėte autobusams?'),
       a: m(5, 10, 15, 30), c: 2,
       why: t('Stopping is forbidden within 15 m of the stop area (or the stop sign) where it would obstruct route vehicles.', 'Draudžiama sustoti arčiau kaip 15 m nuo stotelės aikštelės (ar ženklo), jei tai trukdytų maršrutiniam transportui.'),
@@ -45,7 +45,7 @@
     },
     {
       id: 'stp-006', topic: 'stopping',
-      scene: { type: 'road', center: 'solid', v: [{ id: 'A', you: true, x: 300, y: 252, signal: 'R' }], items: [{ type: 'dim', x1: 300, x2: 300, y: 200, text: '' }, { type: 'text', x: 300, y: 222, text: '< 3 m', w: 70 }] },
+      scene: { type: 'road', center: 'solid', v: [{ id: 'A', you: true, x: 300, y: 232, signal: 'R' }], items: [{ type: 'text', x: 400, y: 216, text: '< 3 m', w: 70 }] },
       q: t('The gap between your stopped car and the solid centre line would be less than 3 m. May you stop here?', 'Tarpas tarp jūsų sustojusio automobilio ir ištisinės linijos būtų mažesnis kaip 3 m. Ar galite čia sustoti?'),
       a: [t('Yes, for up to 5 minutes', 'Taip, iki 5 minučių'), t('No – stopping is forbidden there', 'Ne – sustoti draudžiama'), t('Yes, if the hazard lights are on', 'Taip, jei įjungta avarinė signalizacija')],
       c: 1,
@@ -80,7 +80,7 @@
     },
     {
       id: 'stp-010', topic: 'stopping',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', items: [{ type: 'text', x: 300, y: 266, text: 'A  (BUS)', w: 90 }, { type: 'sign', x: 120, s: ['busLane'] }], v: [{ id: 'A', you: true, x: 420, lane: 0, signal: 'R', to: 'S' }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', items: [{ type: 'text', x: 300, y: 266, text: 'A  (BUS)', w: 90 }, { type: 'sign', x: 120, s: ['busLane'] }], v: [{ id: 'A', you: true, x: 420, lane: 0, signal: 'R' }] },
       q: t('May you stop in a lane reserved for route vehicles (marked "A") to drop off a passenger?', 'Ar galite sustoti maršrutiniam transportui skirtoje juostoje (pažymėtoje „A“) išleisti keleivį?'),
       a: [t('Yes, for a short moment', 'Taip, trumpam'), t('No – stopping in it is forbidden', 'Ne – joje sustoti draudžiama'), t('Yes, outside rush hours', 'Taip, ne piko metu')],
       c: 1,
@@ -89,7 +89,7 @@
     },
     {
       id: 'stp-011', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', town: false, weather: 'night', v: [{ id: 'A', you: true, x: 300, y: 262, hazard: true }] },
+      scene: { type: 'road', center: 'broken', town: false, weather: 'night', v: [{ id: 'A', you: true, x: 300, y: 232, hazard: true }] },
       q: t('At night on an unlit road you have to stop briefly. What is required?', 'Naktį neapšviestame kelyje turite trumpam sustoti. Ko reikia?'),
       a: [t('Hazard warning lights on', 'Įjungti avarinę šviesos signalizaciją'), t('Only parking lights', 'Tik gabaritinių šviesų'), t('Nothing special', 'Nieko ypatingo')],
       c: 0,
@@ -98,7 +98,7 @@
     },
     {
       id: 'stp-012', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 320, dir: 'W', y: 148, signal: 'L' }], items: [{ type: 'text', x: 300, y: 40, text: 'Gyvenvietė · 1+1 juosta / town · 1 lane each way', w: 330 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 320, dir: 'W', y: 166, signal: 'L' }], items: [{ type: 'text', x: 300, y: 40, text: 'Gyvenvietė · 1+1 juosta / town · 1 lane each way', w: 330 }] },
       q: t('In town, on a road with one lane in each direction, may you stop on the left side of the road?', 'Gyvenvietėje, kelyje su viena juosta kiekviena kryptimi, ar galite sustoti kairėje kelio pusėje?'),
       a: [t('Yes', 'Taip'), t('No, only on the right', 'Ne, tik dešinėje'), t('Only on one-way roads', 'Tik vienos krypties keliuose')],
       c: 0,
@@ -107,7 +107,7 @@
     },
     {
       id: 'stp-013', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'side', x: 360, y: 262, w: 70, h: 32, fill: '#8d9198' }, { type: 'text', x: 395, y: 320, text: 'Įvažiavimas / driveway', w: 160 }, { type: 'dim', x1: 300, x2: 355, y: 340, text: '5 m' }], v: [{ id: 'A', you: true, x: 300, y: 262, signal: 'R' }] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'side', x: 360, y: 244, w: 70, h: 26, fill: '#8d9198' }, { type: 'text', x: 395, y: 320, text: 'Įvažiavimas / driveway', w: 160 }, { type: 'dim', x1: 300, x2: 355, y: 340, text: '5 m' }], v: [{ id: 'A', you: true, x: 300, y: 232, signal: 'R' }] },
       q: t('Can you stop right next to the entrance of a yard on your side of the road?', 'Ar galite sustoti prie pat įvažiavimo į kiemą savo kelio pusėje?'),
       a: [t('Yes, if nobody is driving out', 'Taip, jei niekas neišvažiuoja'), t('No – not at a driveway and within 5 m of it on that side', 'Ne – prie įvažiavimo ir arčiau kaip 5 m nuo jo toje pusėje draudžiama'), t('Yes, for up to 1 minute', 'Taip, iki 1 minutės')],
       c: 1,
@@ -116,7 +116,7 @@
     },
     {
       id: 'stp-014', topic: 'stopping',
-      scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, items: [{ type: 'sign', x: 120, s: ['speed:70'] }], v: [{ id: 'A', you: true, x: 330, lane: 0, signal: 'R', to: 'S' }] },
+      scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, items: [{ type: 'sign', x: 120, s: ['speed:70'] }], v: [{ id: 'A', you: true, x: 330, lane: 0, signal: 'R' }] },
       q: t('A road has two lanes in your direction and a 70 km/h limit. May you stop at its edge outside a marked place?', 'Kelyje dvi juostos jūsų kryptimi, leidžiamas greitis 70 km/h. Ar galite sustoti prie krašto ne tam pažymėtoje vietoje?'),
       a: [t('Yes, with the hazard lights on', 'Taip, įjungus avarinę signalizaciją'), t('No – it is forbidden on such roads except at marked places', 'Ne – tokiuose keliuose draudžiama, išskyrus pažymėtas vietas'), t('Yes, if no sign forbids it', 'Taip, jei ženklas nedraudžia')],
       c: 1,
@@ -125,7 +125,7 @@
     },
     {
       id: 'stp-015', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 270, signal: 'R' }, { x: 230, y: 290, color: 'grey' }, { x: 380, y: 290, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: '2-a eilė? / second row?', w: 170 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 208, signal: 'R' }, { x: 240, y: 234, color: 'grey' }, { x: 300, y: 234, color: 'blue' }, { x: 360, y: 234, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: '2-a eilė? / second row?', w: 170 }] },
       q: t('All parking spaces along the kerb are taken. May you stop next to them in a second row?', 'Visos vietos prie krašto užimtos. Ar galite sustoti šalia jų antra eile?'),
       a: [t('Yes, for a short stop', 'Taip, trumpam'), t('No – on the carriageway you may stop only in a single row', 'Ne – važiuojamojoje dalyje sustoti leidžiama tik viena eile'), t('Yes, with hazard lights on', 'Taip, įjungus avarinę signalizaciją')],
       c: 1,
@@ -134,7 +134,7 @@
     },
     {
       id: 'stp-016', topic: 'stopping',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 300, rot: 0 }], items: [{ type: 'text', x: 300, y: 340, text: 'Šaligatvis / pavement', w: 160 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 256 }], items: [{ type: 'text', x: 300, y: 340, text: 'Šaligatvis / pavement', w: 160 }] },
       q: t('No sign allows it. May you park with two wheels on the pavement?', 'Ženklai to neleidžia. Ar galite stovėti dviem ratais užvažiavę ant šaligatvio?'),
       a: [t('Yes, if pedestrians can still pass', 'Taip, jei pėstieji gali praeiti'), t('No – stopping on pavements is forbidden unless signs allow it', 'Ne – sustoti ant šaligatvių draudžiama, jei tai neleidžia ženklai'), t('Yes, at night', 'Taip, naktį')],
       c: 1,

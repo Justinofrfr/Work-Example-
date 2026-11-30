@@ -3,7 +3,7 @@
   KET.addQuestions([
     {
       id: 'saf-001', topic: 'safety',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 450, y: 262, hazard: true }], items: [{ type: 'triangle', x: 230, y: 262 }, { type: 'dim', x1: 245, x2: 420, y: 300, text: '? m' }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė / settlement', w: 180 }], hl: ['triangle'] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 450, y: 232, hazard: true }], items: [{ type: 'triangle', x: 230, y: 232 }, { type: 'dim', x1: 245, x2: 420, y: 300, text: '? m' }, { type: 'text', x: 300, y: 40, text: 'Gyvenvietė / settlement', w: 180 }], hl: ['triangle'] },
       q: t('In a settlement your car broke down where stopping is forbidden and the hazard lights do not work. How far behind the car must the warning triangle be placed?', 'Gyvenvietėje automobilis sugedo ten, kur sustoti draudžiama, avarinė signalizacija neveikia. Kokiu atstumu už automobilio reikia pastatyti avarinio sustojimo ženklą?'),
       a: [t('At least 10 m', 'Ne mažiau kaip 10 m'), t('At least 25 m', 'Ne mažiau kaip 25 m'), t('At least 50 m', 'Ne mažiau kaip 50 m'), t('At least 100 m', 'Ne mažiau kaip 100 m')],
       c: 1,
@@ -12,7 +12,7 @@
     },
     {
       id: 'saf-002', topic: 'safety',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 480, y: 262, hazard: true }], items: [{ type: 'triangle', x: 150, y: 262 }, { type: 'dim', x1: 165, x2: 450, y: 300, text: '? m' }], hl: ['triangle'] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 480, y: 232, hazard: true }], items: [{ type: 'triangle', x: 150, y: 232 }, { type: 'dim', x1: 165, x2: 450, y: 300, text: '? m' }], hl: ['triangle'] },
       q: t('Outside a settlement you had a minor accident and set up the warning triangle. At least how far from the car?', 'Ne gyvenvietėje įvyko nedidelis eismo įvykis, statote avarinio sustojimo ženklą. Ne arčiau kaip kokiu atstumu nuo automobilio?'),
       a: [t('25 m', '25 m'), t('50 m', '50 m'), t('100 m', '100 m'), t('150 m', '150 m')],
       c: 1,
@@ -48,7 +48,7 @@
     },
     {
       id: 'saf-006', topic: 'safety',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, kind: 'quad', x: 260, y: 262 }, { x: 330, y: 290, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: 'Įbrėžimas, savininko nėra / scratch, owner absent', w: 310 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, kind: 'quad', x: 260, y: 232 }, { x: 330, y: 290, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: 'Įbrėžimas, savininko nėra / scratch, owner absent', w: 310 }] },
       q: t('While parking you scratched an empty parked car. The owner is not around. What must you do?', 'Statydami keturratį įbrėžėte stovintį automobilį, savininko nėra. Ką privalote daryti?'),
       a: [t('Inform the owner immediately, or the police if that is impossible', 'Nedelsiant pranešti savininkui, o jei neįmanoma – policijai'), t('Leave – the damage is small', 'Išvažiuoti – žala nedidelė'), t('Wait one hour, then leave', 'Palaukti valandą ir išvažiuoti')],
       c: 0,
@@ -102,7 +102,7 @@
     },
     {
       id: 'saf-012', topic: 'safety',
-      scene: { type: 'road', center: 'solid', town: false, v: [{ id: 'A', you: true, x: 300, y: 262, hazard: true }], items: [{ type: 'text', x: 300, y: 40, text: 'Sugedo / breakdown', w: 140 }] },
+      scene: { type: 'road', center: 'solid', town: false, v: [{ id: 'A', you: true, x: 300, y: 232, hazard: true }], items: [{ type: 'text', x: 300, y: 40, text: 'Sugedo / breakdown', w: 140 }] },
       q: t('When must the hazard warning lights be switched on?', 'Kada privaloma įjungti avarinę šviesos signalizaciją?'),
       a: [t('After a forced stop where stopping is forbidden, after an accident, when dazzled or when being towed', 'Priverstinai sustojus, kur sustoti draudžiama, įvykus eismo įvykiui, kai akina ar velkama'), t('Whenever you park in town', 'Visada stovint mieste'), t('When driving in rain', 'Važiuojant lyjant')],
       c: 0,

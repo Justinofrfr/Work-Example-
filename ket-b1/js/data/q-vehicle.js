@@ -91,7 +91,7 @@
     },
     {
       id: 'veh-011', topic: 'vehicle',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 262, hazard: true }, { kind: 'police', x: 400, y: 262, lights: true }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 232, hazard: true }, { kind: 'police', x: 400, y: 232, lights: true }] },
       q: t('A police officer stops you and asks for your documents. What must you do?', 'Policijos pareigūnas jus sustabdo ir prašo dokumentų. Ką privalote daryti?'),
       a: [t('Stop and hand them over without getting out of the vehicle', 'Sustoti ir pateikti juos neišlipdamas iš transporto priemonės'), t('Get out and bring them to the police car', 'Išlipti ir nunešti į policijos automobilį'), t('Only show them through the closed window', 'Tik parodyti pro uždarytą langą')],
       c: 0,

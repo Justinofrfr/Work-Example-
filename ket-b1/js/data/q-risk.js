@@ -3,7 +3,7 @@
   KET.addQuestions([
     {
       id: 'rsk-001', topic: 'risk',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 140, to: 'stop', stopX: 230, n: 1 }, { x: 300, y: 300, color: 'grey' }, { x: 360, y: 300, color: 'green' }, { kind: 'ball', at: [330, 262] }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 140, to: 'stop', stopX: 230, n: 1 }, { x: 300, y: 258, color: 'grey' }, { x: 360, y: 258, color: 'green' }, { kind: 'ball', at: [332, 232] }] },
       q: t('A ball rolls onto the road from between parked cars. What should you expect and do?', 'Iš tarp stovinčių automobilių į kelią išrieda kamuolys. Ko tikėtis ir kaip elgtis?'),
       a: [t('A child may run after it – slow down and be ready to stop', 'Paskui jį gali išbėgti vaikas – lėtinu ir esu pasiruošęs sustoti'), t('Swerve round the ball and keep going', 'Apvažiuoju kamuolį ir važiuoju toliau'), t('Sound the horn and keep the speed', 'Signalizuoju garsu ir nemažinu greičio')],
       c: 0,
@@ -111,7 +111,7 @@
     },
     {
       id: 'rsk-013', topic: 'risk',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 380 }], v: [{ id: 'A', you: true, x: 160, to: 'stop', stopX: 230, n: 1 }, { kind: 'bus', x: 380, y: 262, hazard: true }, { kind: 'ped', at: [326, 250], color: 'orange', walk: true }] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 380 }], v: [{ id: 'A', you: true, x: 160, to: 'stop', stopX: 230, n: 1 }, { kind: 'bus', x: 380, y: 240, hazard: true }, { kind: 'ped', at: [326, 250], color: 'orange', walk: true }] },
       q: t('A bus has stopped at a stop ahead. What is the main danger?', 'Priekyje stotelėje sustojo autobusas. Koks didžiausias pavojus?'),
       a: [t('Passengers may step out in front of or behind the bus without looking', 'Keleiviai gali išeiti priešais ar už autobuso nesidairydami'), t('The bus may reverse', 'Autobusas gali važiuoti atbulomis'), t('There is no danger', 'Pavojaus nėra')],
       c: 0,
@@ -120,7 +120,7 @@
     },
     {
       id: 'rsk-014', topic: 'risk',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 130, to: 'stop', stopX: 220, n: 1 }, { kind: 'bus', school: true, color: 'yellow', x: 380, y: 262 }, { kind: 'ped', at: [440, 290], color: 'blue' }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 130, to: 'stop', stopX: 220, n: 1 }, { kind: 'bus', school: true, color: 'yellow', x: 380, y: 240 }, { kind: 'ped', at: [440, 290], color: 'blue' }] },
       q: t('A yellow school bus has stopped with its orange lights flashing. What must you do?', 'Sustojo geltonas mokyklinis autobusas su mirksinčiomis oranžinėmis šviesomis. Ką privalote daryti?'),
       a: [t('Slow down and, if necessary, stop to let the children pass', 'Sulėtinti greitį, prireikus sustoti ir praleisti vaikus'), t('Overtake quickly before children come out', 'Greitai aplenkti, kol vaikai neišėjo'), t('Sound the horn to warn the children', 'Signalizuoti garsu, kad vaikai saugotųsi')],
       c: 0,
