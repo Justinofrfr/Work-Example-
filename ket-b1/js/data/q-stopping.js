@@ -136,7 +136,7 @@
       id: 'stp-016', topic: 'stopping',
       scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 256 }], items: [{ type: 'text', x: 300, y: 340, text: 'Šaligatvis / pavement', w: 160 }] },
       q: t('No sign allows it. May you park with two wheels on the pavement?', 'Ženklai to neleidžia. Ar galite stovėti dviem ratais užvažiavę ant šaligatvio?'),
-      a: [t('Yes, if pedestrians can still pass', 'Taip, jei pėstieji gali praeiti'), t('No – stopping on pavements is forbidden unless signs allow it', 'Ne – sustoti ant šaligatvių draudžiama, jei tai neleidžia ženklai'), t('Yes, at night', 'Taip, naktį')],
+      a: [t('Yes, if pedestrians can still pass', 'Taip, jei pėstieji gali praeiti'), t('No – stopping on pavements is forbidden unless signs allow it', 'Ne – sustoti ant šaligatvių draudžiama, jei to neleidžia ženklai'), t('Yes, at night', 'Taip, naktį')],
       c: 1,
       why: t('Stopping and parking on pavements (sidewalks), lawns and playgrounds is forbidden, unless road signs allow it.', 'Sustoti ir stovėti ant šaligatvių, vejų, žaidimų aikštelių draudžiama, jei to neleidžia kelio ženklai.'),
       ref: 'KET p.150.5'

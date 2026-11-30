@@ -106,8 +106,8 @@
       q: t('You drive on an asphalt road; B comes from a gravel road. There are no signs. Who goes first?', 'Važiuojate asfaltuotu keliu, B – žvyrkeliu. Ženklų nėra. Kas važiuoja pirmas?'),
       a: [t('B, because it is on your right', 'B, nes jis iš dešinės'), t('You (A)', 'Jūs (A)')],
       c: 1,
-      why: t('A road with a hard surface (asphalt, concrete, stone) is the main road with respect to a gravel or dirt road. So the right-hand rule does not apply here – B must give way to you.',
-        'Kelias su danga (asfaltas, betonas, akmenys) yra pagrindinis žvyrkelio ar gruntkelio atžvilgiu. Todėl dešinės rankos taisyklė čia netaikoma – B privalo duoti kelią jums.')
+      why: t('A road with a hard surface (asphalt, concrete, paving stones) is the main road with respect to a gravel road or a road without any surface. So the right-hand rule does not apply here – B must give way to you.',
+        'Kelias su kietąja danga (asfaltas, betonas, grindinys) yra pagrindinis kelio su biriąja danga (žvyrkelio) ar kelio be dangos atžvilgiu. Todėl dešinės rankos taisyklė čia netaikoma – B privalo duoti kelią jums.')
     },
     {
       id: 'pri-012', topic: 'priority', ref: 'KET p.3.14, 159',
@@ -197,7 +197,7 @@
       a: [t('Change to the right lane', 'Persirikiuojate į dešiniąją juostą'), t('Move as far left as possible and stop', 'Pasitraukiate kuo arčiau kairės ir sustojate'), t('Keep driving at the same speed', 'Važiuojate toliau tuo pačiu greičiu')],
       c: 1,
       why: t('This forms an “emergency corridor”: vehicles in the leftmost lane move as far left as possible and stop; vehicles in the other lanes move right and stop. The gap in between is left for the emergency vehicle.',
-        'Taip sudaromas „gelbėjimo koridorius“: kairiausios juostos transporto priemonės pasitraukia kuo kairiau ir sustoja, kitų juostų – į dešinę ir sustoja. Tarp jų lieka laisvas tarpas specialiajai transporto priemonei.')
+        'Taip sudaromas „avarinis koridorius“: kairiausios juostos transporto priemonės pasitraukia kuo kairiau ir sustoja, kitų juostų – į dešinę ir sustoja. Tarp jų lieka laisvas tarpas specialiajai transporto priemonei.')
     },
     {
       id: 'pri-022', topic: 'priority', ref: 'KET p.188, 155',
@@ -257,10 +257,10 @@
       id: 'pri-028', topic: 'priority', ref: 'KET p.31',
       scene: { type: 'road', lanes: [2, 1], items: [{ type: 'zebra', x: 400 }, { type: 'sign', x: 450, s: ['pedCrossing'], key: 'ped' }], v: [{ id: 'A', x: 170, lane: 1, you: true, to: 'S', n: 2 }, { id: 'B', x: 340, lane: 0, kind: 'truck', brake: true }, { at: [400, 302], rot: -90, kind: 'ped', walk: true, path: 'M400,302 L400,140', n: 1 }] },
       q: t('The truck in the right lane has stopped in front of the crossing. What do you do?', 'Dešiniojoje juostoje prieš perėją sustojo sunkvežimis. Ką darote?'),
-      a: [t('Pass the truck – your lane is free', 'Aplenkiate sunkvežimį – jūsų juosta laisva'), t('Also stop or slow down and go only when sure nobody is on the crossing', 'Taip pat sustojate arba sulėtinate ir važiuojate tik įsitikinę, kad perėjoje nėra pėsčiųjų'), t('Sound the horn and continue', 'Signalizuojate ir važiuojate')],
+      a: [t('Pass the truck – your lane is free', 'Aplenkiate sunkvežimį – jūsų juosta laisva'), t('Also stop and move on only when sure nobody is on the crossing', 'Taip pat sustojate ir važiuojate tik įsitikinę, kad perėjoje nėra pėsčiųjų'), t('Sound the horn and continue', 'Signalizuojate ir važiuojate')],
       c: 1,
-      why: t('If a vehicle in front of an unregulated crossing has slowed or stopped, drivers in other lanes must also stop or slow down. The truck may be hiding a pedestrian.',
-        'Jei prieš nereguliuojamą perėją kita transporto priemonė sulėtino ar sustojo, kitomis juostomis važiuojantys taip pat privalo sustoti ar sulėtinti. Sunkvežimis gali užstoti pėsčiąjį.')
+      why: t('If a vehicle has stopped in front of a pedestrian crossing, drivers going in the same direction must also stop and move on only when sure there is no pedestrian on the crossing (if it only slowed down, they must slow down or stop). The truck may be hiding a pedestrian.',
+        'Jei prieš pėsčiųjų perėją sustojo transporto priemonė, ta pačia kryptimi važiuojantis vairuotojas taip pat privalo sustoti ir vėl važiuoti tik įsitikinęs, kad perėjoje nėra pėsčiojo (jei ji tik sulėtino – sulėtinti arba sustoti). Sunkvežimis gali užstoti pėsčiąjį.')
     },
     {
       id: 'pri-029', topic: 'priority', ref: 'KET p.27',
@@ -287,7 +287,7 @@
       a: [t('Continue – he is not on a crossing', 'Važiuojate – jis ne perėjoje'), t('Give way to him', 'Duodate jam kelią'), t('Warn him with the horn', 'Įspėjate garso signalu')],
       c: 1,
       why: t('Drivers must give way to a blind pedestrian using a white cane (and to a person in a wheelchair) everywhere, not only at pedestrian crossings.',
-        'Vairuotojai privalo duoti kelią akliesiems pėstiesiems su baltąja lazdele (ir neįgaliesiems vežimėliuose) visur, ne tik pėsčiųjų perėjose.')
+        'Vairuotojai privalo praleisti asmenis su regos negalia, signalizuojančius balta lazdele (ir asmenis su negalia, važiuojančius per kelią vežimėliu), visur, ne tik pėsčiųjų perėjose.')
     },
     {
       id: 'pri-032', topic: 'priority', ref: 'KET p.170',

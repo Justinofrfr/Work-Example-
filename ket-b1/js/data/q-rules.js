@@ -27,7 +27,7 @@
       a: [t('Overtake quickly while the oncoming lane is clear', 'Greitai aplenksiu, kol priešpriešinė juosta laisva'), t('Stay behind it – crossing the solid line to overtake is forbidden', 'Važiuosiu paskui – kirsti ištisinę liniją lenkiant draudžiama'), t('Overtake using the right shoulder', 'Aplenksiu kelkraščiu iš dešinės')],
       c: 1,
       why: t('Overtaking is forbidden where directions are separated by a solid line (marking 1.1). Passing on the right via the shoulder is also forbidden.', 'Lenkti draudžiama, kai priešingų krypčių srautus skiria ištisinė linija (ženklinimas 1.1). Apvažiuoti iš dešinės kelkraščiu taip pat draudžiama.'),
-      ref: 'KET p.140.6, p.125'
+      ref: 'KET p.140.7, p.125'
     },
     {
       id: 'rul-004', topic: 'rules',
@@ -35,8 +35,8 @@
       q: t('The centre line is solid on the far side and broken on your side. The oncoming lane is clear and visibility is good. May you overtake?', 'Linija iš tolimosios pusės ištisinė, o iš jūsų pusės – brūkšninė. Priešpriešinė juosta laisva, matomumas geras. Ar galite lenkti?'),
       a: [t('Yes – you may cross it from the broken-line side', 'Taip – ją kirsti galima iš brūkšninės linijos pusės'), t('No – any solid line forbids overtaking', 'Ne – bet kokia ištisinė linija draudžia lenkti'), t('Only with the hazard lights on', 'Tik įjungus avarinę šviesos signalizaciją')],
       c: 0,
-      why: t('Marking 1.10 (solid + broken) may be crossed only from the broken side. Overtaking is forbidden only when the solid line is on your side. Here the broken line is next to you, so you may overtake and return.', 'Ženklinimą 1.10 (ištisinė + brūkšninė) kirsti galima tik iš brūkšninės linijos pusės. Lenkti draudžiama, kai ištisinė linija yra jūsų pusėje. Čia prie jūsų brūkšninė, todėl lenkti galima.'),
-      ref: 'KET p.140.6, Annex 3 (1.10)'
+      why: t('Marking 1.10 (solid + broken) may be crossed from the broken side (from the solid side only to finish overtaking or passing an obstacle). Overtaking is forbidden only when the solid line is on your side. Here the broken line is next to you, so you may overtake and return.', 'Ženklinimą 1.10 (ištisinė + brūkšninė) kirsti galima iš brūkšninės linijos pusės (iš ištisinės – tik baigiant lenkti ar apvažiuoti). Lenkti draudžiama, kai ištisinė linija yra jūsų pusėje. Čia prie jūsų brūkšninė, todėl lenkti galima.'),
+      ref: 'KET p.140.7, Annex 3 (1.10)'
     },
     {
       id: 'rul-005', topic: 'rules',
@@ -179,7 +179,7 @@
       q: t('What must the distance between the towing and the towed vehicle be when a flexible tow rope is used?', 'Koks turi būti atstumas tarp velkančios ir velkamos transporto priemonių, kai vilkimui naudojamas lankstus lynas?'),
       a: [t('1–3 m', '1–3 m'), t('4–6 m', '4–6 m'), t('8–10 m', '8–10 m')],
       c: 1,
-      why: t('With a flexible tow rope the gap must be 4–6 m and the rope must be marked with bright flags (or be brightly coloured). A rigid tow bar may be at most 4 m.', 'Velkant lanksčiu lynu atstumas turi būti 4–6 m, lynas pažymimas ryškiomis vėliavėlėmis (arba būti ryškiaspalvis). Standžios jungties ilgis – ne didesnis kaip 4 m.'),
+      why: t('With a flexible tow rope the gap must be 4–6 m and the rope must be marked with bright flags (or be brightly coloured). A rigid tow bar may be at most 4 m.', 'Lanksčios vilkties ilgis turi būti 4–6 m, ji pažymima ryškiaspalvėmis vėliavėlėmis (arba turi būti ryškios spalvos). Standžios vilkties ilgis – ne didesnis kaip 4 m.'),
       ref: 'KET p.215'
     },
     {
@@ -188,7 +188,7 @@
       q: t('The road is partly covered with ice and snow. Your friend’s car broke down. How may you tow it?', 'Kelias iš dalies apledėjęs ir apsnigtas. Sugedo draugo automobilis. Kaip galite jį vilkti?'),
       a: [t('With a flexible tow rope, carefully', 'Lanksčiu lynu, atsargiai'), t('Not with a rope – use a rigid tow bar or a platform', 'Ne lynu – standžia jungtimi arba ant platformos'), t('With a rope, but without a driver in the towed car', 'Lynu, bet velkamajame automobilyje be vairuotojo')],
       c: 1,
-      why: t('Towing with a flexible connection is forbidden when the road is even partly snowy or icy – the towed car could slide into you. Towing a vehicle without a driver in it is forbidden too.', 'Velkant lanksčia jungtimi, kai kelias bent iš dalies apsnigtas ar apledėjęs, vilkti draudžiama – velkamas automobilis gali atsitrenkti. Taip pat draudžiama vilkti be vairuotojo velkamoje transporto priemonėje.'),
+      why: t('Towing with a flexible connection is forbidden when the road is even partly snowy or icy – the towed car could slide into you. Towing a vehicle without a driver in it is forbidden too.', 'Vilkti lanksčia vilktimi draudžiama, kai bent dalis važiuojamosios dalies apsnigta ar apledėjusi – velkamas automobilis gali atsitrenkti. Taip pat draudžiama vilkti be vairuotojo velkamoje transporto priemonėje.'),
       ref: 'KET p.217'
     },
     {

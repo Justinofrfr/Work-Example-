@@ -5,7 +5,7 @@
     {
       id: 'veh-001', topic: 'vehicle',
       scene: { type: 'illus', name: 'alcohol', val: '? ‰', label: t('Experienced car driver', 'Patyręs automobilio vairuotojas') },
-      q: t('From what blood alcohol level is an experienced car driver (more than 2 years) considered drunk?', 'Nuo kokio girtumo laipsnio patyręs automobilio vairuotojas (stažas daugiau nei 2 metai) laikomas neblaiviu?'),
+      q: t('What is the highest alcohol concentration allowed for an experienced car driver (more than 2 years)?', 'Kokia didžiausia leidžiama alkoholio koncentracija patyrusiam automobilio vairuotojui (stažas daugiau nei 2 metai)?'),
       a: pm('0.2', '0.4', '0.5', '0.8'), c: 1,
       why: t('The general limit is 0.4 ‰: more than that counts as drunk driving. Novice drivers, drivers of all quadricycles, mopeds and motorcycles and professional drivers have a 0 ‰ limit.', 'Bendra riba – 0,4 ‰. Pradedantiesiems, visų rūšių keturračių, mopedų, motociklų ir profesionaliems vairuotojams leidžiama 0 ‰.'),
       ref: 'SEAKĮ art. 2 (neblaivumas)'
@@ -33,7 +33,7 @@
       a: [t('A driver of A, A1, A2, B or B1 vehicles with less than 2 years’ driving experience', 'A, A1, A2, B, B1 kategorijų vairuotojas, kurio vairavimo stažas iki 2 metų'), t('Any driver under 21', 'Bet kuris jaunesnis kaip 21 metų vairuotojas'), t('A driver with less than 1 year’s experience', 'Vairuotojas, kurio stažas iki 1 metų')],
       c: 0,
       why: t('A novice driver is someone who has the right to drive A, A1, A2, B or B1 vehicles and has less than two years of driving experience. Lower speeds and a 0 ‰ alcohol limit apply.', 'Pradedantysis vairuotojas – asmuo, įgijęs teisę vairuoti A, A1, A2, B, B1 kategorijos transporto priemonę ir turintis stažą iki dvejų metų.'),
-      ref: 'SEAKĮ art. 2 p.53'
+      ref: 'SEAKĮ art. 2.53'
     },
     {
       id: 'veh-005', topic: 'vehicle',
@@ -116,7 +116,7 @@
       q: t('This green lamp is on. Which lights are switched on?', 'Dega ši žalia lemputė. Kokios šviesos įjungtos?'),
       a: [t('Dipped beams', 'Artimosios šviesos'), t('High beams', 'Tolimosios šviesos'), t('Rear fog light', 'Galinis rūko žibintas')],
       c: 0,
-      why: t('Green lamp with rays slanting down = dipped beams. In daytime you must drive with dipped beams or daytime running lights; in the dark with dipped or high beams.', 'Žalia lemputė su žemyn pakreiptais spinduliais – artimosios šviesos. Dieną privaloma važiuoti su artimosiomis ar dienos žibintais, tamsiu paros metu – su artimosiomis ar tolimosiomis.'),
+      why: t('Green lamp with rays slanting down = dipped beams. In daytime you must drive with dipped beams or daytime running lights; in the dark with dipped or high beams.', 'Žalia lemputė su žemyn pakreiptais spinduliais – artimosios šviesos. Dieną privaloma važiuoti su artimosiomis ar dienos žibintais, tamsiuoju paros metu – su artimosiomis ar tolimosiomis.'),
       ref: 'KET p.94, p.97'
     },
     {

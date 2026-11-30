@@ -31,7 +31,7 @@
     {
       id: 'rsk-004', topic: 'risk',
       scene: { type: 'view', weather: 'fog', center: 'broken', objects: [{ t: 0.3, color: 'grey' }] },
-      q: t('You drive in thick fog. Which lights may you use?', 'Važiuojate tirštame rūke. Kokias šviesas galite naudoti?'),
+      q: t('You drive in thick fog. Which lights are the best choice?', 'Važiuojate tirštame rūke. Kokias šviesas geriausia naudoti?'),
       a: [t('Dipped beams together with front and rear fog lights', 'Artimąsias šviesas kartu su priekiniais ir galiniais rūko žibintais'), t('Only parking lights so as not to dazzle', 'Tik gabaritines šviesas, kad neakintų'), t('High beams – they reach further', 'Tolimąsias – jos šviečia toliau')],
       c: 0,
       why: t('In bad visibility you must drive with dipped (or high) beams, and fog lights may be used. In fog high beams reflect back from the droplets and blind you, so dipped beams + fog lights work best.', 'Esant blogam matomumui privaloma važiuoti su artimosiomis (ar tolimosiomis) šviesomis, galima naudoti rūko žibintus. Rūke tolimosios atsispindi ir akina patį vairuotoją.'),
@@ -133,7 +133,7 @@
       q: t('A person with a white cane is crossing the road away from any pedestrian crossing. What must you do?', 'Per kelį ne pėsčiųjų perėjoje eina žmogus su balta lazdele. Ką privalote daryti?'),
       a: [t('Give way – everywhere, not only at crossings', 'Praleisti – visur, ne tik perėjoje'), t('Nothing – he is not on a crossing', 'Nieko – jis ne perėjoje'), t('Sound the horn so he hears you', 'Signalizuoti garsu, kad jus išgirstų')],
       c: 0,
-      why: t('Everywhere (even outside pedestrian crossings) a driver must let through a visually impaired person signalling with a white cane, and a person in a wheelchair crossing the road.', 'Visur (net ir ne pėsčiųjų perėjoje) vairuotojas privalo praleisti asmenį su regos negalia, signalizuojantį balta lazdele, ar asmenį neįgaliojo vežimėlyje.'),
+      why: t('Everywhere (even outside pedestrian crossings) a driver must let through a visually impaired person signalling with a white cane, and a person in a wheelchair crossing the road.', 'Visur (net ir ne pėsčiųjų perėjoje) vairuotojas privalo praleisti asmenį su regos negalia, signalizuojantį balta lazdele, ar asmenį su negalia, važiuojantį per kelią vežimėliu.'),
       ref: 'KET p.35'
     },
     {

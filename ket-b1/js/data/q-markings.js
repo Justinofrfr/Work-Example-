@@ -288,8 +288,8 @@ KET.addQuestions([
     ],
     "c": 0,
     "why": {
-      "en": "Combined line 1.10 (solid next to broken) may be crossed only from the broken side. The broken line is next to your lane, so you may overtake when it is safe. Oncoming drivers on the solid side may not cross it.",
-      "lt": "Dvigubą liniją 1.10 (ištisinė šalia brūkšninės) leidžiama kirsti tik iš brūkšninės pusės. Brūkšninė yra jūsų juostos pusėje, todėl, jei saugu, lenkti galite. Priešpriešiais važiuojantieji iš ištisinės pusės jos kirsti negali."
+      "en": "Combined line 1.10 (solid next to broken) may be crossed from the broken side; from the solid side only to finish overtaking or passing an obstacle. The broken line is next to your lane, so you may overtake when it is safe. Oncoming drivers on the solid side may not cross it to start overtaking.",
+      "lt": "Dvigubą liniją 1.10 (ištisinė šalia brūkšninės) leidžiama kirsti iš brūkšninės pusės, o iš ištisinės – tik baigiant lenkti arba apvažiuoti. Brūkšninė yra jūsų juostos pusėje, todėl, jei saugu, lenkti galite. Priešpriešiais važiuojantieji iš ištisinės pusės jos kirsti, kad pradėtų lenkti, negali."
     },
     "ref": "KET p.140.7; Annex 3, marking 1.10"
   },
@@ -365,8 +365,8 @@ KET.addQuestions([
     ],
     "c": 1,
     "why": {
-      "en": "Line 1.10 may be crossed only from the broken side. Here the solid line is next to your lane, so overtaking is forbidden (p.140.7). The broken side is meant for oncoming drivers.",
-      "lt": "1.10 liniją leidžiama kirsti tik iš brūkšninės pusės. Čia ištisinė linija yra jūsų juostos pusėje, todėl lenkti draudžiama (140.7 p.). Brūkšninė pusė skirta priešpriešiais važiuojantiems."
+      "en": "Line 1.10 may be crossed from the broken side; from the solid side only when finishing overtaking or passing an obstacle. Here the solid line is next to your lane, so overtaking is forbidden (p.140.7). The broken side is meant for oncoming drivers.",
+      "lt": "1.10 liniją leidžiama kirsti iš brūkšninės pusės, o iš ištisinės – tik baigiant lenkti ar apvažiuoti. Čia ištisinė linija yra jūsų juostos pusėje, todėl lenkti draudžiama (140.7 p.). Brūkšninė pusė skirta priešpriešiais važiuojantiems."
     },
     "ref": "KET p.140.7; Annex 3, marking 1.10"
   },
@@ -448,8 +448,8 @@ KET.addQuestions([
     ],
     "c": 2,
     "why": {
-      "en": "Line 1.10 is crossed from its broken side. Seen from the oncoming lane where you are now, the broken line is on your side, so you may and should return to the right lane. Line 1.10 is used exactly so that drivers finishing an overtake can return.",
-      "lt": "1.10 linija kertama iš brūkšninės pusės. Iš priešpriešinės juostos, kurioje dabar esate, brūkšninė linija yra jūsų pusėje, todėl grįžti į dešiniąją juostą galite ir turite. Būtent tam, kad baigiantys lenkti galėtų grįžti, ši linija ir naudojama."
+      "en": "Line 1.10 may be crossed from its broken side (and from the solid side only when finishing overtaking or passing an obstacle). Seen from the oncoming lane where you are now, the broken line is on your side, so you may and should return to the right lane. Line 1.10 is used exactly so that drivers finishing an overtake can return.",
+      "lt": "1.10 liniją leidžiama kirsti iš brūkšninės pusės (iš ištisinės – tik baigiant lenkti ar apvažiuoti). Iš priešpriešinės juostos, kurioje dabar esate, brūkšninė linija yra jūsų pusėje, todėl grįžti į dešiniąją juostą galite ir turite. Būtent tam, kad baigiantys lenkti galėtų grįžti, ši linija ir naudojama."
     },
     "ref": "KET Annex 3, marking 1.10"
   },
@@ -613,7 +613,7 @@ KET.addQuestions([
       "en": "The broken yellow line 1.9 marks places where parking is forbidden. A short stop for boarding passengers or loading is allowed. Stopping too is forbidden only by the solid yellow line 1.4.",
       "lt": "Geltona brūkšninė linija 1.9 žymi vietas, kur draudžiama stovėti. Trumpai sustoti keleiviams laipinti ar kroviniui krauti leidžiama. Sustoti draudžia tik geltona ištisinė linija 1.4."
     },
-    "ref": "KET p.2.80; Annex 3, marking 1.9"
+    "ref": "SEAKĮ art. 2.79–2.80; KET Annex 3, marking 1.9"
   },
   {
     "id": "mrk-010",

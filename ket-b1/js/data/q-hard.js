@@ -240,8 +240,8 @@
         lights: [{ arm: 'S', state: 'green' }],
         v: [
           { id: 'A', arm: 'S', to: 'S', you: true },
-          { at: [324, 62], rot: -90, color: 'grey', brake: true },
-          { at: [324, 8], rot: -90, kind: 'truck', color: 'white', brake: true }
+          { at: [324, 112], rot: -90, color: 'grey', brake: true },
+          { at: [324, 36], rot: -90, kind: 'truck', color: 'white', brake: true }
         ],
         caption: cap('A traffic jam right after the intersection', 'Iškart už sankryžos – spūstis')
       },

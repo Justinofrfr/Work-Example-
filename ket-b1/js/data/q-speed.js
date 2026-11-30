@@ -29,7 +29,7 @@
     {
       id: 'spd-004', topic: 'speed',
       scene: { type: 'illus', name: 'novice' },
-      q: t('You have had your licence for 6 months. What is your maximum speed on an asphalt road outside a settlement?', 'Vairuotojo pažymėjimą turite 6 mėnesius. Kokiu didžiausiu greičiu galite važiuoti asfaltuotu keliu ne gyvenvietėje?'),
+      q: t('You drive a car and have had your licence for 6 months. What is your maximum speed on an asphalt road outside a settlement?', 'Vairuojate automobilį, vairuotojo pažymėjimą turite 6 mėnesius. Kokiu didžiausiu greičiu galite važiuoti asfaltuotu keliu ne gyvenvietėje?'),
       a: opts(70, 80, 90, 100), c: 1,
       why: t('Novice drivers (less than 2 years’ experience) may drive at most 80 km/h on asphalt/concrete roads, 70 km/h on other roads, 90 km/h on expressways and 100 km/h on motorways.', 'Pradedantieji vairuotojai (stažas iki 2 metų) asfaltuotais ir betonuotais keliais gali važiuoti ne greičiau kaip 80 km/h, kitais keliais – 70 km/h, greitkeliais – 90 km/h, automagistralėmis – 100 km/h.'),
       ref: 'KET p.131.2'
@@ -63,7 +63,7 @@
       scene: { type: 'illus', name: 'tow', kind: 'rope', val: '? km/h' },
       q: t('What is the maximum speed when towing with a flexible tow rope?', 'Kokiu didžiausiu greičiu leidžiama vilkti lanksčiu lynu?'),
       a: opts(30, 50, 70, 90), c: 1,
-      why: t('When towing, the limit is 50 km/h with a flexible rope and 70 km/h with a rigid tow bar.', 'Velkant lanksčia jungtimi leidžiama važiuoti ne greičiau kaip 50 km/h, standžia jungtimi – 70 km/h.'),
+      why: t('When towing, the limit is 50 km/h with a flexible rope and 70 km/h with a rigid tow bar.', 'Velkant lanksčia vilktimi leidžiama važiuoti ne greičiau kaip 50 km/h, standžia vilktimi – 70 km/h.'),
       ref: 'KET p.131.5'
     },
     {
@@ -95,7 +95,7 @@
     {
       id: 'spd-012', topic: 'speed',
       scene: { type: 'view', center: 'broken', signs: [{ s: ['speed:90'], side: 'right', t: 0.45 }] },
-      q: t('You are a novice driver (1 year). This sign stands on an asphalt road outside a settlement. How fast may you drive?', 'Esate pradedantysis vairuotojas (1 metai). Šis ženklas stovi asfaltuotame kelyje ne gyvenvietėje. Kokiu greičiu galite važiuoti?'),
+      q: t('You are a novice driver (1 year) driving a car. This sign stands on an asphalt road outside a settlement. How fast may you drive?', 'Esate pradedantysis vairuotojas (1 metai) ir vairuojate automobilį. Šis ženklas stovi asfaltuotame kelyje ne gyvenvietėje. Kokiu greičiu galite važiuoti?'),
       a: opts(70, 80, 90), c: 1,
       why: t('A sign may allow a higher speed, but a driver may never exceed the maximum set for him in KET. For a novice on an asphalt road that is 80 km/h.', 'Ženklai gali leisti didesnį greitį, tačiau vairuotojas negali viršyti jam KET nustatyto didžiausio greičio. Pradedančiajam asfaltuotame kelyje tai 80 km/h.'),
       ref: 'KET p.131.2, p.132'
@@ -103,9 +103,9 @@
     {
       id: 'spd-013', topic: 'speed',
       scene: { type: 'illus', name: 'tow', kind: 'bar', val: '? km/h' },
-      q: t('What is the maximum speed when towing with a rigid tow bar?', 'Kokiu didžiausiu greičiu leidžiama vilkti standžia jungtimi?'),
+      q: t('What is the maximum speed when towing with a rigid tow bar?', 'Kokiu didžiausiu greičiu leidžiama vilkti standžia vilktimi?'),
       a: opts(50, 60, 70, 90), c: 2,
-      why: t('With a rigid tow bar the limit is 70 km/h; with a flexible rope 50 km/h. A rigid bar may be at most 4 m long.', 'Velkant standžia jungtimi leidžiama ne greičiau kaip 70 km/h, lanksčia – 50 km/h. Standžios jungties ilgis – ne didesnis kaip 4 m.'),
+      why: t('With a rigid tow bar the limit is 70 km/h; with a flexible rope 50 km/h. A rigid bar may be at most 4 m long.', 'Velkant standžia vilktimi leidžiama ne greičiau kaip 70 km/h, lanksčia – 50 km/h. Standžios vilkties ilgis – ne didesnis kaip 4 m.'),
       ref: 'KET p.131.5, p.215'
     },
     {

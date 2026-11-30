@@ -1003,7 +1003,7 @@ KET.addQuestions([
       "en": "B is sign 333 “No parking”: it bans parking but allows stopping, i.e. stopping only for as long as needed to load or let out passengers. A is sign 332 “No stopping” (a red X): it bans even a short stop.",
       "lt": "B – ženklas Nr. 333 „Stovėti draudžiama“: draudžia stovėti, bet leidžia sustoti (sustojimas – tik tiek, kiek reikia keleiviams laipinti ar kroviniui krauti). A – ženklas Nr. 332 „Sustoti draudžiama“ (raudonas X): draudžia net trumpai sustoti."
     },
-    "ref": "KET p.2.80; Annex 1, signs 332, 333"
+    "ref": "SEAKĮ art. 2.79–2.80; KET Annex 1, signs 332, 333"
   },
   {
     "id": "sig-019",
@@ -1991,8 +1991,8 @@ KET.addQuestions([
     },
     "a": [
       {
-        "en": "At the sign or, if there is no sign, no closer than 10 m to the nearest rail",
-        "lt": "Prie ženklo arba, jei ženklo nėra, ne arčiau kaip 10 m iki artimiausio bėgio"
+        "en": "No closer than 10 m to the nearest rail",
+        "lt": "Ne arčiau kaip 10 m iki artimiausio bėgio"
       },
       {
         "en": "Right before the first rail",
@@ -2200,7 +2200,7 @@ KET.addQuestions([
     "c": 1,
     "why": {
       "en": "On motorways and expressways it is forbidden to reverse and to make U-turns, except at specially marked turning places. Stopping or parking outside designated areas and towing with a flexible rope are also banned. Lane changes are allowed when safe.",
-      "lt": "Automagistralėse ir greitkeliuose draudžiama važiuoti atbuline eiga ir apsisukti, išskyrus specialiai pažymėtas apsisukimo vietas. Taip pat draudžiama sustoti ar stovėti ne tam skirtose vietose ir vilkti lanksčiąja jungtimi. Persirikiuoti, kai saugu, leidžiama."
+      "lt": "Automagistralėse ir greitkeliuose draudžiama važiuoti atbuline eiga ir apsisukti, išskyrus specialiai pažymėtas apsisukimo vietas. Taip pat draudžiama sustoti ar stovėti ne tam skirtose vietose ir vilkti lanksčia vilktimi. Persirikiuoti, kai saugu, leidžiama."
     },
     "ref": "KET p.174.2–174.5"
   },

@@ -49,7 +49,7 @@
     {
       id: 'saf-006', topic: 'safety',
       scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, kind: 'quad', x: 260, y: 232 }, { x: 330, y: 290, color: 'green' }], items: [{ type: 'text', x: 300, y: 330, text: 'Įbrėžimas, savininko nėra / scratch, owner absent', w: 310 }] },
-      q: t('While parking you scratched an empty parked car. The owner is not around. What must you do?', 'Statydami keturratį įbrėžėte stovintį automobilį, savininko nėra. Ką privalote daryti?'),
+      q: t('While parking your quadricycle you scratched an empty parked car. The owner is not around. What must you do?', 'Statydami keturratį įbrėžėte stovintį automobilį, savininko nėra. Ką privalote daryti?'),
       a: [t('Inform the owner immediately, or the police if that is impossible', 'Nedelsiant pranešti savininkui, o jei neįmanoma – policijai'), t('Leave – the damage is small', 'Išvažiuoti – žala nedidelė'), t('Wait one hour, then leave', 'Palaukti valandą ir išvažiuoti')],
       c: 0,
       why: t('If an accident causes only property damage and the injured party is not at the scene, you must immediately inform them, or the police if that is impossible.', 'Jei padaryta tik turtinė žala ir nukentėjusiojo vietoje nėra, privalu nedelsiant jam pranešti, o jei neįmanoma – policijai.'),
