@@ -236,7 +236,7 @@
     },
     {
       id: 'rsk-102', topic: 'risk',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 160, to: 'stop', stopX: 260, n: 1, hazard: true }], items: [{ type: 'side', x: 320, y: 236, w: 140, h: 14, fill: '#6b4226' }, { type: 'text', x: 390, y: 290, text: 'Nuvirtęs medis / fallen tree', w: 200 }] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 160, to: 'stop', stopX: 260, n: 1, hazard: true }], items: [{ type: 'side', x: 320, y: 202, w: 16, h: 44, fill: '#6b4226', rx: 6 }, { type: 'text', x: 390, y: 290, text: 'Nuvirtęs medis / fallen tree', w: 200 }] },
       q: t('You notice a fallen tree lying across the road. What are your duties?', 'Pastebėjote ant kelio nuvirtusį medį. Kokios jūsų pareigos?'),
       a: [
         t('Remove it yourself if you are able to', 'Pašalinti kliūtį, jei galite tai padaryti'),
@@ -250,7 +250,7 @@
     },
     {
       id: 'rsk-103', topic: 'risk',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 140, to: 'S', n: 1 }, { id: 'B', x: 480, dir: 'W', to: 'S', n: 2, color: 'green' }], items: [{ type: 'sign', x: 90, s: ['w_descent'] }, { type: 'side', x: 300, y: 270, w: 60, h: 22, fill: '#f08a1c' }, { type: 'text', x: 300, y: 40, text: 'A – žemyn / downhill · B – įkalnėn / uphill', w: 300 }] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 140, to: 'stop', stopX: 230, n: 2 }, { id: 'B', x: 480, dir: 'W', to: 'S', n: 1, color: 'green' }], items: [{ type: 'sign', x: 90, s: ['w_descent'] }, { type: 'side', x: 290, y: 208, w: 40, h: 30, fill: '#f08a1c', rx: 4 }, { type: 'text', x: 300, y: 40, text: 'A – žemyn / downhill · B – įkalnėn / uphill', w: 300 }] },
       q: t('On a descent marked with a sign, an obstacle stands in your lane (A, going downhill). Car B is coming uphill and passing is difficult. Who must give way?', 'Ženklu pažymėtoje nuokalnėje kliūtis yra jūsų (A, važiuojančio žemyn) juostoje. Įkalnėn važiuoja automobilis B, prasilenkti sunku. Kas privalo duoti kelią?'),
       a: [
         t('You (A), going downhill', 'Jūs (A), važiuojantis žemyn'),
