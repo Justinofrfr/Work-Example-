@@ -429,9 +429,9 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       arms = `<rect x="${-len - 9}" y="-4" width="${len}" height="8" rx="4" fill="#26324a"/><rect x="9" y="-4" width="${len}" height="8" rx="4" fill="#26324a"/>` +
         `<circle cx="${-len - 9}" cy="0" r="4.6" fill="#fff"/><circle cx="${len + 9}" cy="0" r="4.6" fill="#fff"/>`;
     } else if (pose === 'forward') {
-      arms = `<rect x="-14" y="-4" width="6" height="8" rx="3" fill="#26324a"/><rect x="${-4 - 9}" y="4" width="8" height="30" rx="4" fill="#26324a" transform="translate(23,0)"/><circle cx="14" cy="36" r="4.6" fill="#fff"/><rect x="12" y="34" width="4" height="16" rx="2" fill="#f4f4f4" stroke="#111" stroke-width=".6"/><rect x="12" y="40" width="4" height="4" fill="#111"/>`;
+      arms = `<rect x="8" y="-4" width="6" height="8" rx="3" fill="#26324a"/><rect x="-18" y="4" width="8" height="30" rx="4" fill="#26324a"/><circle cx="-14" cy="36" r="4.6" fill="#fff"/><rect x="-16" y="34" width="4" height="16" rx="2" fill="#f4f4f4" stroke="#111" stroke-width=".6"/><rect x="-16" y="40" width="4" height="4" fill="#111"/>`;
     } else if (pose === 'up') {
-      arms = `<rect x="-14" y="-4" width="6" height="8" rx="3" fill="#26324a"/><circle cx="12" cy="0" r="7.5" fill="#26324a"/><circle cx="12" cy="0" r="4.6" fill="#fff" stroke="#26324a" stroke-width="1"/><rect x="10.5" y="-12" width="3" height="10" fill="#f4f4f4" stroke="#111" stroke-width=".5"/>`;
+      arms = `<rect x="8" y="-4" width="6" height="8" rx="3" fill="#26324a"/><circle cx="-12" cy="0" r="7.5" fill="#26324a"/><circle cx="-12" cy="0" r="4.6" fill="#fff" stroke="#26324a" stroke-width="1"/><rect x="-13.5" y="-12" width="3" height="10" fill="#f4f4f4" stroke="#111" stroke-width=".5"/>`;
     }
     return `<g data-hl="controller" transform="translate(${CX},${CY}) rotate(${face}) scale(1.55)">` +
       `<circle r="34" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 4"/>` +
@@ -440,8 +440,7 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       `<rect x="-8" y="2" width="16" height="5" rx="2" fill="#c8f03c" opacity=".95"/>` +
       `<circle r="7.5" fill="#f4f6f8" stroke="#1d2a44" stroke-width="1.4"/><circle r="3.5" fill="#1d2a44"/>` +
       `<path d="M-6,6 L6,6 L0,13 Z" fill="#1d2a44"/>` +
-      `<text y="54" text-anchor="middle" font-family="Inter,Arial" font-size="9" font-weight="700" fill="#fff" transform="rotate(${-face} 0 54)"></text>` +
-      `</g>`;
+            `</g>`;
   }
 
   /* ---------- driver view (perspective) ---------- */
@@ -547,6 +546,7 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
     const groups = [...new Set(vs.map((v) => v.n).filter((n) => n > 0))].sort((a, b) => a - b);
     const slot = 2.3, lead = 0.8;
     const total = Math.max(Config.scene.loopSeconds, lead + groups.length * slot + 1.5);
+    const motion = {};
     for (const v of vs) {
       const st = placeStatic(v, scene);
       const draw = Vehicles.draw(v);
@@ -556,7 +556,9 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
         const gi = groups.indexOf(v.n);
         const t0 = (lead + gi * slot) / total, t1 = Math.min(0.97, (lead + gi * slot + slot * 1.4) / total);
         objs += `<path class="trail" d="${path}" fill="none" stroke="${v.you ? '#ff5a4f' : '#5fd0ff'}" stroke-width="3" stroke-dasharray="6 6" opacity=".55"/>`;
-        objs += `<g class="veh moving" data-hl="v:${v.id || ''}">${draw}<animateMotion dur="${total}s" repeatCount="indefinite" rotate="auto" keyPoints="0;0;1;1" keyTimes="0;${t0.toFixed(3)};${t1.toFixed(3)};1" calcMode="linear" path="${path}"/></g>`;
+        const anim = `dur="${total}s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;${t0.toFixed(3)};${t1.toFixed(3)};1" calcMode="linear" path="${path}"`;
+        motion[v.id] = anim;
+        objs += `<g class="veh moving" data-hl="v:${v.id || ''}">${draw}<animateMotion ${anim} rotate="auto"/></g>`;
       } else {
         objs += `<g class="veh" data-hl="v:${v.id || ''}" transform="translate(${f(st.x)},${f(st.y)}) rotate(${f(st.h)})">${draw}</g>`;
       }
@@ -566,8 +568,9 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       const st = placeStatic(v, scene);
       const lx = st.x + (v.lx || 0) + (scene.type === 'road' || scene.type === 'rail' ? 0 : 0);
       const ly = st.y + (v.ly != null ? v.ly : -24);
-      if (explain && v.n > 0 && groups.length > 1) objs += orderBadge(lx, ly, groups.indexOf(v.n) + 1, v.you);
-      else objs += label(lx, ly, v.id, v.you);
+      const tag = explain && v.n > 0 && groups.length > 1 ? orderBadge(0, v.ly != null ? v.ly : -24, groups.indexOf(v.n) + 1, v.you) : label(0, v.ly != null ? v.ly : -24, v.id, v.you);
+      if (motion[v.id]) objs += `<g>${tag}<animateMotion ${motion[v.id]}/></g>`;
+      else objs += `<g transform="translate(${f(lx)},${f(ly - (v.ly != null ? v.ly : -24))})">${tag}</g>`;
     }
     if (scene.controller) objs += officer(scene.controller);
     let weather = '';
@@ -577,7 +580,7 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       if (scene.weather === 'rain') weather = rainLayer();
       if (scene.weather === 'snow') weather = `<rect width="${W}" height="${H}" fill="#fff" opacity=".18"/>` + snowLayer();
     }
-    const hl = explain && scene.hl ? highlightCss(scene.hl) : '';
+    const hl = explain ? highlightCss(scene.hl) : '';
     const capt = scene.caption ? caption(scene.caption) : '';
     return `<svg class="scene ${explain ? 'is-explain' : ''}" viewBox="0 0 ${W} ${H}" role="img">${DEFS}${hl}${base}${objs}${weather}${capt}</svg>`;
   }
@@ -594,8 +597,9 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
 
   const KET_LANG = () => document.documentElement.lang || 'en';
 
+  const DEFAULT_HL = '[data-hl^="sign:"],[data-hl^="light:"],[data-hl="controller"],[data-hl="zebra"],[data-hl="raillights"],[data-hl="barrier"],[data-hl="triangle"],[data-hl="busstop"]';
   function highlightCss(list) {
-    const sel = list.map((h) => `[data-hl="${h}"]`).join(',');
+    const sel = list ? list.map((h) => `[data-hl="${h}"]`).join(',') : DEFAULT_HL;
     return `<style>${sel}{animation:hlPulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}</style>`;
   }
 
@@ -641,7 +645,7 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
         s += `<g><rect x="${x - 22}" y="350" width="44" height="26" rx="13" fill="#111" opacity=".85"/><text x="${x}" y="368" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="14" fill="#fff">${scene.labels[i]}</text></g>`;
       }
     });
-    const hl = explain && scene.hl ? highlightCss(scene.hl) : '';
+    const hl = explain ? highlightCss(scene.hl) : '';
     return `<svg class="scene" viewBox="0 0 ${W} ${H}" role="img">${DEFS}${hl}${s}</svg>`;
   }
 
