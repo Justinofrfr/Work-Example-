@@ -1,4 +1,4 @@
-KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs) => {
+KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide', 'Signs', 'Tutor'], (Config, I18n, Store, Session, Scene, Fx, Guide, Signs, Tutor) => {
   const { t, pick } = I18n;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -20,6 +20,11 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       document.addEventListener('click', (e) => {
         const b = e.target.closest('.btn, .ans');
         if (b) Fx.ripple(b, e);
+        const ai = e.target.closest('.ask-ai');
+        if (ai) {
+          const q = this.bank.find((x) => x.id === ai.dataset.qid);
+          if (q) Tutor.open(q, ai.dataset.ans === '' ? null : Number(ai.dataset.ans));
+        }
       });
     }
 
@@ -28,12 +33,12 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
     renderShell() {
       document.body.innerHTML = `
         <header class="topbar">
-          <a class="brand" href="#/home"><span class="brand-mark">${Signs.standalone('main', 30)}</span><span><b>${t('brand')}</b><small>${t('tagline')}</small></span></a>
+          <a class="brand" href="#home"><span class="brand-mark">${Signs.standalone('main', 30)}</span><span><b>${t('brand')}</b><small>${t('tagline')}</small></span></a>
           <nav class="nav">
-            <a href="#/home" data-nav="home">${t('navHome')}</a>
-            <a href="#/learn" data-nav="learn">${t('navLearn')}</a>
-            <a href="#/exam" data-nav="exam">${t('navExam')}</a>
-            <a href="#/guide" data-nav="guide">${t('navGuide')}</a>
+            <a href="#home" data-nav="home">${t('navHome')}</a>
+            <a href="#learn" data-nav="learn">${t('navLearn')}</a>
+            <a href="#exam" data-nav="exam">${t('navExam')}</a>
+            <a href="#guide" data-nav="guide">${t('navGuide')}</a>
           </nav>
           <div class="lang">${Config.languages.map((l) => `<button class="lang-btn ${I18n.lang === l ? 'on' : ''}" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div>
         </header>
@@ -47,10 +52,11 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
     }
 
     route(keep) {
-      const h = (location.hash || '#/home').slice(2);
+      const h = (location.hash || '#home').replace(/^#\/?/, '') || 'home';
       const [name] = h.split('/');
       $$('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === name));
       if (name !== 'quiz' && name !== 'result') this.stopTimer();
+      Tutor.close();
       const view = $('#view');
       view.classList.remove('enter');
       void view.offsetWidth;
@@ -59,8 +65,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         case 'learn': return this.viewLearnSetup();
         case 'exam': return this.viewExamIntro();
         case 'guide': return this.viewGuide();
-        case 'quiz': return this.session ? this.viewQuiz() : (location.hash = '#/home');
-        case 'result': return this.session && this.session.result ? this.viewResult() : (location.hash = '#/home');
+        case 'quiz': return this.session ? this.viewQuiz() : (location.hash = '#home');
+        case 'result': return this.session && this.session.result ? this.viewResult() : (location.hash = '#home');
         default: return this.viewHome();
       }
     }
@@ -85,8 +91,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
             <h1>${I18n.lang === 'lt' ? 'Išlaikyk <span>KET</span> teoriją iš pirmo karto' : 'Pass the <span>KET</span> theory exam first time'}</h1>
             <p>${t('tagline')} · <b>${this.bank.length}</b> ${t('bankSize')}</p>
             <div class="hero-cta">
-              <a class="btn primary big" href="#/exam">${t('examTitle')} →</a>
-              <a class="btn ghost big" href="#/learn">${t('learnTitle')}</a>
+              <a class="btn primary big" href="#exam">${t('examTitle')} →</a>
+              <a class="btn ghost big" href="#learn">${t('learnTitle')}</a>
             </div>
             <p class="muted small">${t('disclaimer')}</p>
           </div>
@@ -94,8 +100,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         </section>
 
         <section class="mode-grid">
-          <a class="mode-card learn" href="#/learn"><div class="mode-ico">🎓</div><h2>${t('learnTitle')}</h2><p>${t('learnDesc')}</p><span class="btn small">${t('startLearn')} →</span></a>
-          <a class="mode-card exam" href="#/exam"><div class="mode-ico">⏱️</div><h2>${t('examTitle')}</h2><p>${t('examDesc')}</p><span class="btn small primary">${t('startExam')} →</span></a>
+          <a class="mode-card learn" href="#learn"><div class="mode-ico">🎓</div><h2>${t('learnTitle')}</h2><p>${t('learnDesc')}</p><span class="btn small">${t('startLearn')} →</span></a>
+          <a class="mode-card exam" href="#exam"><div class="mode-ico">⏱️</div><h2>${t('examTitle')}</h2><p>${t('examDesc')}</p><span class="btn small primary">${t('startExam')} →</span></a>
         </section>
 
         <section class="stats-grid">
@@ -185,7 +191,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       const s = Session.buildLearn(this.bank, opts);
       if (!s.total) { alert(t('noMistakes')); return; }
       this.session = s;
-      location.hash = '#/quiz';
+      location.hash = '#quiz';
     }
 
     /* ---------------- EXAM INTRO ---------------- */
@@ -208,7 +214,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         </section>`;
       $('#go').addEventListener('click', () => {
         this.session = Session.buildExam(this.bank);
-        location.hash = '#/quiz';
+        location.hash = '#quiz';
       });
     }
 
@@ -346,7 +352,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       return `<div class="ex-head"><b>${head}</b>${q.ref ? `<span class="ref">${t('ref')}: ${esc(q.ref)}</span>` : ''}<button class="btn tiny ghost replay">↻ ${t('replay')}</button></div>
         ${status !== 'right' ? `<div class="ex-ans"><span>${t('rightAnswer')}:</span> <b>${esc(pick(q.a[q.c]))}</b></div>` : ''}
         ${status === 'wrong' ? `<div class="ex-ans bad"><span>${t('yourAnswer')}:</span> ${esc(pick(q.a[ans]))}</div>` : ''}
-        <p>${esc(pick(q.why))}</p>`;
+        <p>${esc(pick(q.why))}</p>
+        <button class="btn small ask-ai" data-qid="${esc(q.id)}" data-ans="${ans == null ? '' : ans}">🤖 ${t('askAi')}</button>`;
     }
 
     skip() {
@@ -384,7 +391,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
     finish() {
       this.stopTimer();
       this.session.finish();
-      location.hash = '#/result';
+      location.hash = '#result';
     }
 
     startTimer() {
@@ -407,7 +414,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
     stopTimer() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
 
     onKey(e) {
-      if (!this.session || !location.hash.startsWith('#/quiz')) return;
+      if (!this.session || !/^#\/?quiz/.test(location.hash)) return;
       if (e.target.closest('input, textarea')) return;
       const k = e.key;
       if (k >= '1' && k <= '4') {
@@ -438,7 +445,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
                 <div><b>${r.blank}</b><span>${t('blank')}</span></div>
                 ${exam ? `<div><b>${fmtTime(r.used)}</b><span>${t('timeUsed')}</span></div>` : ''}
               </div>
-              <div class="row"><button class="btn primary" id="again">${t('again')}</button><a class="btn ghost" href="#/home">${t('home')}</a></div>
+              <div class="row"><button class="btn primary" id="again">${t('again')}</button><a class="btn ghost" href="#home">${t('home')}</a></div>
             </div>
           </div>
           <div class="topic-break">${Object.entries(r.topics).map(([k, [a, b]]) => `<span class="tb ${a === b ? 'ok' : a / b >= 0.8 ? 'mid' : 'low'}">${topicName(k)} <b>${a}/${b}</b></span>`).join('')}</div>
@@ -451,7 +458,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       $('#again').addEventListener('click', () => {
         if (exam) this.session = Session.buildExam(this.bank);
         else this.session = Session.buildLearn(this.bank, this.learnOpts);
-        location.hash = '#/quiz';
+        location.hash = '#quiz';
       });
       $$('.tab').forEach((b) => b.addEventListener('click', () => {
         $$('.tab').forEach((x) => x.classList.toggle('on', x === b));

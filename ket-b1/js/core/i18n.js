@@ -37,6 +37,7 @@ KET.define('I18n', ['Config'], (Config) => {
     ref: ['Rule', 'Taisyklė'], replay: ['Replay', 'Kartoti'],
     learnDone: ['Session complete', 'Sesija baigta'],
     pickTopic: ['Select at least one topic', 'Pasirinkite bent vieną temą'],
+    askAi: ['Ask the AI tutor to explain or show it', 'Paklauskite AI mokytojo – paaiškins ar parodys'],
     navigator: ['Questions', 'Klausimai'], answered: ['answered', 'atsakyta']
   };
 

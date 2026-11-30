@@ -514,8 +514,9 @@ KET.define('Scene', ['Signs', 'Vehicles', 'Config', 'Illus'], (Signs, Vehicles, 
       `<rect x="-8" y="-8" width="16" height="5" fill="#f4f4f4"/><rect x="-20" y="0" width="7" height="5" fill="#111"/><rect x="13" y="0" width="7" height="5" fill="#111"/>`;
   }
 
-  const rainLayer = () => `<g class="rain" stroke="rgba(210,225,255,.55)" stroke-width="1.2">${Array.from({ length: 70 }, (_, i) => `<line x1="${(i * 61) % 600}" y1="${(i * 37) % 400}" x2="${(i * 61) % 600 - 6}" y2="${(i * 37) % 400 + 16}"/>`).join('')}</g>`;
-  const snowLayer = () => `<g class="snow" fill="#fff">${Array.from({ length: 80 }, (_, i) => `<circle cx="${(i * 67) % 600}" cy="${(i * 43) % 400}" r="${1 + (i % 3)}"/>`).join('')}</g>`;
+  const rainLayer = () => `<g class="rain" stroke="rgba(210,225,255,.55)" stroke-width="1.2">${Array.from({ length: 80 }, (_, i) => { const x = f(rnd(i, 5) * 600), y = f(rnd(i, 6) * 400); return `<line x1="${x}" y1="${y}" x2="${x - 6}" y2="${y + 16}"/>`; }).join('')}</g>`;
+  const rnd = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const snowLayer = () => `<g class="snow" fill="#fff">${Array.from({ length: 90 }, (_, i) => `<circle cx="${f(rnd(i, 1) * 600)}" cy="${f(rnd(i, 2) * 400)}" r="${f(1 + rnd(i, 3) * 2.2)}" opacity="${f(.6 + rnd(i, 4) * .4)}"/>`).join('')}</g>`;
 
   /* ---------- illustrations ---------- */
 
