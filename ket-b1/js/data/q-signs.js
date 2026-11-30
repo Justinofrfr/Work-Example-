@@ -1404,19 +1404,19 @@ KET.addQuestions([
     },
     "a": [
       {
-        "en": "B",
-        "lt": "B"
-      },
-      {
         "en": "A",
         "lt": "A"
+      },
+      {
+        "en": "B",
+        "lt": "B"
       },
       {
         "en": "Neither",
         "lt": "Nė vienas"
       }
     ],
-    "c": 1,
+    "c": 0,
     "why": {
       "en": "A is warning sign 111 “Roundabout”, placed in advance of the junction. B is mandatory sign 410, which stands at the junction and orders you to drive in the arrows’ direction.",
       "lt": "A – įspėjamasis ženklas Nr. 111 „Žiedinė sankryža“, statomas iš anksto. B – nukreipiamasis ženklas Nr. 410 „Eismas ratu“, statomas prie pat sankryžos ir liepiantis važiuoti rodyklių kryptimi."
@@ -1930,15 +1930,15 @@ KET.addQuestions([
         "lt": "A"
       },
       {
-        "en": "Both",
-        "lt": "Abu"
-      },
-      {
         "en": "B",
         "lt": "B"
+      },
+      {
+        "en": "Both",
+        "lt": "Abu"
       }
     ],
-    "c": 2,
+    "c": 1,
     "why": {
       "en": "B (a locomotive, sign 102) warns of a level crossing without a barrier. A (a fence, sign 101) warns of a crossing with a lifting barrier. At either crossing the train always has priority.",
       "lt": "B (garvežys, ženklas Nr. 102) įspėja apie pervažą be pakeliamojo užtvaro. A (tvorelė, Nr. 101) – apie pervažą su užtvaru. Abiem atvejais traukinys visada turi pirmenybę."

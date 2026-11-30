@@ -3,7 +3,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LETTERS = ['A', 'B', 'C', 'D'];
+  const LETTERS = ['1', '2', '3', '4'];
   const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const topicName = (id) => { const tp = Config.topics.find((x) => x.id === id); return tp ? pick(tp) : id; };
 

@@ -134,10 +134,10 @@ KET.define('Signs', [], () => {
 
     residential: () =>
       blueSquare(
-        `<path d="M-24,4 L-14,-6 L-4,4 L-4,16 L-24,16 Z" fill="#fff"/>` +
-        `<rect x="-18" y="8" width="5" height="8" fill="${BLUE}"/>` +
-        `<g transform="translate(6,1) scale(0.55)">${person('#fff')}</g><g transform="translate(16,5) scale(0.4)">${person('#fff')}</g>` +
-        `<circle cx="11" cy="13" r="2.4" fill="#fff"/><g transform="translate(14,19) scale(0.42)">${carIcon('#fff')}</g>`, 62, 50),
+        `<path d="M-24,2 L-14,-8 L-4,2 L-4,14 L-24,14 Z" fill="#fff"/>` +
+        `<rect x="-18" y="6" width="5" height="8" fill="${BLUE}"/>` +
+        `<g transform="translate(5,-4) scale(0.5)">${person('#fff')}</g><g transform="translate(15,-1) scale(0.36)">${person('#fff')}</g>` +
+        `<circle cx="10" cy="8" r="2.2" fill="#fff"/><g transform="translate(13,15) scale(0.36)">${carIcon('#fff')}</g>`, 62, 50),
 
     residentialEnd: () =>
       defs.residential() + `<path d="M-30,24 L30,-24" stroke="${RED}" stroke-width="4"/>`,
@@ -147,7 +147,7 @@ KET.define('Signs', [], () => {
         `<rect x="-20" y="-20" width="40" height="5" rx="2"/><rect x="-16" y="-15" width="3" height="5"/><rect x="13" y="-15" width="3" height="5"/></g>`, 56, 56, color || '#0a7d3b'),
 
     busLane: () =>
-      blueSquare(`<rect x="-3" y="-22" width="2" height="44" fill="#fff"/><text x="12" y="6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="#fff">BUS</text><path d="M-14,-12 L-8,-20 L-2,-12 L-6,-12 L-6,12 L-10,12 L-10,-12 Z" fill="#fff" transform="translate(-4,6)"/>`),
+      blueSquare(`<rect x="-3" y="-22" width="2" height="44" fill="#fff"/><text x="11" y="5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#fff">BUS</text><path d="M-14,-12 L-8,-20 L-2,-12 L-6,-12 L-6,12 L-10,12 L-10,-12 Z" fill="#fff" transform="translate(-4,6)"/>`),
 
     w_minor: () => tri(`<rect x="-4" y="-22" width="8" height="40" fill="${INK}"/><rect x="-18" y="-3" width="36" height="5" fill="${INK}"/>`),
     w_minorR: () => tri(`<rect x="-4" y="-22" width="8" height="40" fill="${INK}"/><rect x="0" y="-3" width="18" height="5" fill="${INK}"/>`),
