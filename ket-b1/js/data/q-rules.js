@@ -4,6 +4,7 @@
     {
       id: 'rul-001', topic: 'rules',
       scene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 400 }, { type: 'sign', x: 360, s: ['pedCrossing'] }], v: [{ id: 'A', you: true, x: 160, to: 'ov', signal: 'L', n: 1 }, { id: 'B', kind: 'truck', x: 290, to: 'S' }], hl: ['zebra'] },
+      explainScene: { type: 'road', center: 'broken', items: [{ type: 'zebra', x: 400 }, { type: 'sign', x: 360, s: ['pedCrossing'] }], v: [{ id: 'A', you: true, x: 160, to: 'S', n: 1 }, { id: 'B', kind: 'truck', x: 290, to: 'S', n: 1 }], hl: ['zebra'] },
       q: t('You want to overtake the truck. A pedestrian crossing is just ahead and nobody is on it. May you overtake here?', 'Norite aplenkti sunkvežimį. Priekyje – pėsčiųjų perėja, joje nieko nėra. Ar galite čia lenkti?'),
       a: [t('Yes, because the crossing is empty', 'Taip, nes perėjoje nieko nėra'), t('Yes, if the oncoming lane is clear', 'Taip, jeigu priešpriešinė juosta laisva'), t('No, overtaking on a pedestrian crossing is forbidden', 'Ne, lenkti pėsčiųjų perėjoje draudžiama')],
       c: 2,
@@ -48,7 +49,7 @@
     },
     {
       id: 'rul-006', topic: 'rules',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 140, to: 'S' }, { id: 'B', x: 280, signal: 'L', to: 'turnL', turnX: 420, n: 1 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 140, to: 'S', n: 2 }, { id: 'B', x: 280, signal: 'L', to: 'turnL', turnX: 420, n: 1 }] },
       q: t('The car ahead is signalling left and has moved towards the centre to turn. What should you do?', 'Priekyje važiuojantis automobilis rodo kairįjį posūkį ir pasislinko į kairę. Kaip elgsitės?'),
       a: [t('Overtake it on the left', 'Aplenksiu jį iš kairės'), t('Pass it on the right or wait until it turns', 'Apvažiuosiu iš dešinės arba palauksiu, kol jis pasuks'), t('Sound the horn so it lets you through', 'Signalizuosiu garsu, kad praleistų')],
       c: 1,
@@ -84,7 +85,7 @@
     },
     {
       id: 'rul-010', topic: 'rules',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', items: [{ type: 'side', x: 430, y: 202, w: 170, h: 42, fill: '#f08a1c' }, { type: 'text', x: 515, y: 224, text: 'Darbai / works', w: 120 }], v: [{ id: 'A', you: true, x: 250, lane: 1, to: 'S', n: 2 }, { id: 'B', x: 330, lane: 0, signal: 'L', to: 'left', n: 1, color: 'green' }, { id: 'C', x: 240, lane: 0, color: 'grey' }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', items: [{ type: 'side', x: 430, y: 246, w: 170, h: 40, fill: '#f08a1c' }, { type: 'text', x: 515, y: 268, text: 'Darbai / works', w: 120 }], v: [{ id: 'A', you: true, x: 250, lane: 1, to: 'S', n: 2 }, { id: 'B', x: 330, lane: 0, signal: 'L', to: 'left', n: 1, color: 'green' }, { id: 'C', x: 240, lane: 0, color: 'grey' }] },
       q: t('The right lane is closed ahead and a queue has formed. Car B (first in the queue) signals to move into your lane. What must you do?', 'Priekyje dešinioji juosta uždaryta, susidarė eilė. Pirmasis eilėje automobilis B rodo, kad nori persirikiuoti į jūsų juostą. Ką privalote daryti?'),
       a: [t('Let car B (the first in the queue) move in', 'Leisti automobiliui B (pirmajam eilėje) persirikiuoti'), t('Keep going – you are in the free lane and have priority', 'Važiuoti toliau – jūs laisvoje juostoje ir turite pirmenybę'), t('Let all cars from the queue in', 'Praleisti visus eilės automobilius')],
       c: 0,
@@ -165,7 +166,7 @@
     },
     {
       id: 'rul-019', topic: 'rules',
-      scene: { type: 'road', town: false, center: 'broken', v: [{ id: 'A', you: true, x: 120, to: 'S' }, { id: 'B', kind: 'car', x: 270, hazard: true, to: 'S', color: 'grey' }], items: [{ type: 'text', x: 300, y: 330, text: '→ velkamas / towed', w: 150 }] },
+      scene: { type: 'illus', name: 'tow', kind: 'bar', val: '?' },
       q: t('A car is being towed. Which lights must it have on, at any time of day?', 'Velkamas automobilis. Kokias šviesas jis privalo turėti įjungtas bet kuriuo paros metu?'),
       a: [t('Hazard warning lights', 'Avarinę šviesos signalizaciją'), t('Rear fog light', 'Galinį rūko žibintą'), t('Only dipped beams', 'Tik artimąsias šviesas')],
       c: 0,
@@ -265,7 +266,7 @@
     },
     {
       id: 'rul-030', topic: 'rules',
-      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 400 }], v: [{ id: 'A', you: true, x: 180, to: 'S', n: 2 }, { id: 'B', kind: 'bus', x: 400, signal: 'L', to: 'S', y: 262, n: 1 }], hl: ['busstop'] },
+      scene: { type: 'road', center: 'broken', items: [{ type: 'busstop', x: 400 }], v: [{ id: 'A', you: true, x: 160, to: 'S', n: 2 }, { id: 'B', kind: 'bus', x: 400, signal: 'L', to: 'left', toY: 222, y: 240, n: 1 }], hl: ['busstop'] },
       q: t('In town, a bus is pulling out from a marked stop. What must you do?', 'Gyvenvietėje autobusas pradeda važiuoti iš pažymėtos stotelės. Ką privalote daryti?'),
       a: [t('Give way to the bus', 'Duoti kelią autobusui'), t('Keep going – the bus must wait for a gap', 'Važiuoti – autobusas turi laukti tarpo'), t('Overtake it quickly on the left', 'Greitai jį aplenkti iš kairės')],
       c: 0,
@@ -274,7 +275,8 @@
     },
     {
       id: 'rul-031', topic: 'rules',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', town: false, v: [{ id: 'A', you: true, x: 300, lane: 1, to: 'S', n: 2 }, { id: 'C', x: 300, lane: 0, color: 'grey', to: 'S', n: 2 }, { id: 'S', kind: 'police', siren: true, x: 90, lane: 1, to: 'S', n: 1 }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', town: false, v: [{ id: 'A', you: true, x: 300, lane: 1, to: 'S' }, { id: 'C', x: 300, lane: 0, color: 'grey', to: 'S' }, { id: 'S', kind: 'police', siren: true, x: 90, lane: 1, to: 'S' }] },
+      explainScene: { type: 'road', lanes: [2, 1], center: 'solid', town: false, v: [{ id: 'A', you: true, x: 330, y: 207 }, { id: 'C', x: 330, y: 282, color: 'grey' }, { id: 'S', kind: 'police', siren: true, x: 60, y: 244, to: 'S', n: 1 }] },
       q: t('There are two lanes in your direction and you are in the left one. A police car with blue lights and siren approaches from behind. What should you do?', 'Jūsų kryptimi dvi juostos, jūs – kairiojoje. Iš paskos artėja policijos automobilis su mėlynais švyturėliais ir garso signalu. Kaip elgsitės?'),
       a: [t('Move as far left as possible in your lane and stop', 'Pasitraukti kuo kairiau ir sustoti'), t('Change to the right lane', 'Persirikiuoti į dešiniąją juostą'), t('Keep going at the same speed', 'Važiuoti toliau tuo pačiu greičiu')],
       c: 0,
@@ -283,7 +285,7 @@
     },
     {
       id: 'rul-032', topic: 'rules',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, dir: 'W', to: 'S', n: 1, signal: 'R' }, { id: 'B', x: 450, dir: 'W', color: 'grey' }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 320, y: 268 }, { kind: 'ped', at: [250, 236], walk: true }, { x: 160, color: 'grey', to: 'S' }], items: [{ type: 'text', x: 320, y: 330, text: '← atbulomis / reversing', w: 170 }] },
       q: t('You are reversing out of a parking spot. Whom must you give way to?', 'Važiuojate atbulomis iš stovėjimo vietos. Kam privalote duoti kelią?'),
       a: [t('Only to pedestrians', 'Tik pėstiesiems'), t('Only to vehicles on your right', 'Tik transporto priemonėms iš dešinės'), t('To all other road users', 'Visiems kitiems eismo dalyviams')],
       c: 2,
@@ -292,7 +294,7 @@
     },
     {
       id: 'rul-033', topic: 'rules',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, kind: 'quad', x: 260, to: 'S', y: 258 }, { x: 140, color: 'grey', to: 'S' }, { x: 60, color: 'green', to: 'S' }] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, kind: 'quad', x: 280, to: 'S', y: 234 }, { x: 160, color: 'grey', to: 'S' }, { x: 80, color: 'green', to: 'S' }] },
       q: t('You drive much slower than the speed limit and several cars have queued behind you. What should you do?', 'Važiuojate kur kas lėčiau už leidžiamą greitį, už jūsų susidarė automobilių eilė. Kaip elgsitės?'),
       a: [t('Nothing – they must wait', 'Nieko – jie turi laukti'), t('Keep as far right as possible and let them pass', 'Pasitrauksiu kuo labiau į dešinę ir praleisiu'), t('Turn on the hazard lights and keep going', 'Įjungsiu avarinę signalizaciją ir važiuosiu')],
       c: 1,
