@@ -53,7 +53,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "The centre line is a single solid line. May you overtake the lorry?",
-      "lt": "Ašinė linija – vienguba ištisinė. Ar galite aplenkti sunkvežimį?"
+      "lt": "Ašinė linija – vienguba ištisinė. Ar galite lenkti sunkvežimį?"
     },
     "a": [
       {
@@ -72,7 +72,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "The narrow solid line 1.1 separates opposite flows and forbids driving in the oncoming lane on that section. Overtaking is forbidden where markings 1.1, 1.3, 1.4, 1.10 (from the solid side) or 1.15 separate the directions (p.140).",
-      "lt": "Siaura ištisinė linija 1.1 skiria priešingų krypčių srautus ir draudžia tame ruože važiuoti priešpriešinio eismo juosta. Lenkti draudžiama, kai kryptis skiria 1.1, 1.3, 1.4, 1.10 (iš ištisinės pusės) ar 1.15 ženklinimas (140 p.)."
+      "lt": "Siaura ištisinė linija 1.1 skiria priešingų krypčių srautus ir draudžia tame ruože važiuoti priešpriešinio eismo juosta. Lenkti draudžiama, kai priešingų krypčių srautus skiria 1.1, 1.3, 1.4, 1.10 (iš ištisinės linijos pusės) ar 1.15 ženklinimas (140.7 p.)."
     },
     "ref": "KET p.140; Annex 3, marking 1.1"
   },
@@ -143,13 +143,13 @@ KET.addQuestions([
       },
       {
         "en": "Only with the horn sounded continuously",
-        "lt": "Tik nuolat signalizuojant garsu"
+        "lt": "Tik nuolat duodant garso signalą"
       }
     ],
     "c": 1,
     "why": {
       "en": "Broken line 1.5 (dashes three times shorter than gaps) may be crossed from both sides. Before overtaking, still check that nobody behind has started to overtake you, the vehicle ahead is not signalling left, and you can return safely (p.136).",
-      "lt": "Brūkšninę liniją 1.5 (brūkšniai tris kartus trumpesni už tarpus) leidžiama kirsti iš abiejų pusių. Prieš lenkdami vis tiek įsitikinkite, kad jūsų niekas nepradėjo lenkti, priekyje esantis nerodo kairio posūkio ir galėsite saugiai grįžti (136 p.)."
+      "lt": "Brūkšninę liniją 1.5 (brūkšniai tris kartus trumpesni už tarpus) leidžiama kirsti iš abiejų pusių. Prieš lenkdami vis tiek įsitikinkite, kad jūsų niekas nepradėjo lenkti, priekyje važiuojantis nerodo posūkio į kairę signalo ir galėsite saugiai grįžti (136 p.)."
     },
     "ref": "KET p.136; Annex 3, marking 1.5"
   },
@@ -430,7 +430,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "You have just overtaken the lorry and are still in the oncoming lane. May you cross this line to return to your lane?",
-      "lt": "Ką tik aplenkėte sunkvežimį ir dar esate priešpriešinėje juostoje. Ar galite kirsti šią liniją, kad grįžtumėte į savo juostą?"
+      "lt": "Ką tik baigėte lenkti sunkvežimį ir dar esate priešpriešinio eismo juostoje. Ar galite kirsti šią liniją, kad grįžtumėte į savo juostą?"
     },
     "a": [
       {
@@ -539,7 +539,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "A solid yellow line runs along the edge of the road. May you stop there to let a passenger out?",
-      "lt": "Kelio krašte nubrėžta geltona ištisinė linija. Ar galite ten sustoti išlaipinti keleivį?"
+      "lt": "Kelio krašte nubrėžta geltona ištisinė linija. Ar galite ten sustoti, kad išlaipintumėte keleivį?"
     },
     "a": [
       {
@@ -558,7 +558,7 @@ KET.addQuestions([
     "c": 1,
     "why": {
       "en": "The solid yellow line 1.4 marks places where stopping and parking are forbidden, so even a short stop for a passenger is not allowed. The broken yellow line 1.9 forbids only parking.",
-      "lt": "Geltona ištisinė linija 1.4 žymi vietas, kur uždrausta sustoti ir stovėti, todėl net trumpai sustoti keleiviui negalima. Geltona brūkšninė linija 1.9 draudžia tik stovėti."
+      "lt": "Geltona ištisinė linija 1.4 žymi vietas, kur uždrausta sustoti ir stovėti, todėl net trumpam sustoti keleiviui išlaipinti negalima. Geltona brūkšninė linija 1.9 draudžia tik stovėti."
     },
     "ref": "KET Annex 3, marking 1.4"
   },
@@ -710,7 +710,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "May you drive across the hatched area to change lanes or overtake?",
-      "lt": "Ar galite važiuoti per užbrūkšniuotą plotą, kad persirikiuotumėte ar aplenktumėte?"
+      "lt": "Ar galite važiuoti per užbrūkšniuotą plotą, kad persirikiuotumėte ar lenktumėte?"
     },
     "a": [
       {
@@ -775,7 +775,7 @@ KET.addQuestions([
     "c": 2,
     "why": {
       "en": "The wide transverse line 1.11 (STOP line) shows where you must stop for a STOP sign at an unregulated junction, or for a prohibiting traffic light or controller signal. With no line you stop before the light, the crossing road or the pedestrian crossing (p.165).",
-      "lt": "Plati skersinė linija 1.11 („Stop“ linija) rodo, kur privalote sustoti esant ženklui „Stop“ (nereguliuojamoje sankryžoje) arba draudžiamajam šviesoforo ar reguliuotojo signalui. Kai linijos nėra, stojama prieš šviesoforą, kertamąjį kelią ar perėją (165 p.)."
+      "lt": "Plati skersinė linija 1.11 („Stop“ linija) rodo, kur privalote sustoti esant ženklui „Stop“ (nereguliuojamoje sankryžoje) arba draudžiamajam šviesoforo ar reguliuotojo signalui. Kai linijos nėra, sustojama prieš šviesoforą, kertamą važiuojamąją dalį ar perėją (165 p.)."
     },
     "ref": "KET p.165; Annex 3, marking 1.11"
   },
@@ -953,7 +953,7 @@ KET.addQuestions([
       },
       {
         "en": "Whichever is closer to the centre",
-        "lt": "Ta, kuri arčiau kelio vidurio"
+        "lt": "Tomis, kurios arčiau kelio vidurio"
       },
       {
         "en": "The yellow line",
@@ -1031,7 +1031,7 @@ KET.addQuestions([
       },
       {
         "en": "Yes, if you signal in good time",
-        "lt": "Taip, jei laiku parodysite posūkį"
+        "lt": "Taip, jei laiku įjungsite posūkio signalą"
       },
       {
         "en": "Yes, because both lanes go the same way",
