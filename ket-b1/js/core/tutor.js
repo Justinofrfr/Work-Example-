@@ -24,14 +24,68 @@ Optional on any scene: "caption":"short text", "hl":["sign:S","light:E","v:A"] t
     }
 
     async init() {
-      if (!window.claude || typeof window.claude.use !== 'function') return;
-      try {
-        this.sample = await window.claude.use('sample');
-      } catch (e) {
-        this.sample = null;
+      this.mode = null;
+      if (window.claude && typeof window.claude.use === 'function') {
+        try { this.sample = await window.claude.use('sample'); } catch (e) { this.sample = null; }
+        if (this.sample) this.mode = 'sample';
       }
-      this.ready = !!this.sample;
+      if (!this.mode && /^https?:$/.test(location.protocol)) {
+        try {
+          const r = await fetch(Config.tutor.endpoint, { method: 'GET', headers: { Accept: 'application/json' } });
+          const j = r.ok ? await r.json() : null;
+          if (j && j.enabled) this.mode = 'http';
+        } catch (e) { /* no backend */ }
+      }
+      this.ready = !!this.mode;
       document.documentElement.classList.toggle('has-tutor', this.ready);
+    }
+
+    async askHttp(history, scenes, pics, body, log) {
+      const context = this.context(this.q, this.answerIdx);
+      const msgs = this.api || [];
+      msgs.push({ role: 'user', content: history[history.length - 1].content });
+      let shown = '';
+      for (let round = 0; round < Config.tutor.maxRounds; round++) {
+        const r = await fetch(Config.tutor.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ context, messages: tail(msgs, Config.tutor.maxTurns) }),
+          signal: this.ctl.signal
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) throw { code: j.error === 'rate_limited' ? 'rate_limited' : j.error === 'not_configured' ? 'not_granted' : 'upstream_error', text: shown };
+        const content = Array.isArray(j.content) ? j.content : [];
+        msgs.push({ role: 'assistant', content });
+        const results = [];
+        for (const b of content) {
+          if (b.type === 'text' && b.text) { shown += (shown ? '\n\n' : '') + b.text; body.innerHTML = formatText(shown); }
+          if (b.type === 'tool_use') {
+            let out = 'shown', err = false;
+            try { out = this.showScene(b.input, scenes, pics, log); } catch (e) { out = String(e.message || e); err = true; }
+            results.push({ type: 'tool_result', tool_use_id: b.id, content: out, ...(err ? { is_error: true } : {}) });
+          }
+        }
+        if (j.stop_reason !== 'tool_use' || !results.length) break;
+        msgs.push({ role: 'user', content: results });
+      }
+      if (msgs[msgs.length - 1].role === 'user') msgs.pop();
+      this.api = msgs;
+      if (!shown) throw { code: 'empty_completion' };
+      return shown;
+    }
+
+    showScene(input, scenes, pics, log) {
+      const s = input && input.scene;
+      if (!s || typeof s !== 'object' || typeof s.type !== 'string') throw new Error('scene.type is required');
+      if (scenes.length >= 3) throw new Error('At most 3 pictures');
+      clean(s, 0);
+      let html;
+      try { html = Scene.render(s, 'explain'); } catch (e) { throw new Error('Render failed: ' + e.message); }
+      if (!html) throw new Error('Unknown scene type');
+      scenes.push(s);
+      pics.insertAdjacentHTML('beforeend', `<div class="tu-pic">${html}</div>`);
+      log.scrollTop = log.scrollHeight;
+      return 'shown';
     }
 
     get available() { return this.ready; }
@@ -58,7 +112,7 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
 
     open(q, answerIdx) {
       if (!this.ready) return;
-      if (this.q !== q) { this.turns = []; this.q = q; this.answerIdx = answerIdx; }
+      if (this.q !== q) { this.turns = []; this.api = []; this.q = q; this.answerIdx = answerIdx; }
       this.render();
       this.el.classList.add('open');
       setTimeout(() => this.el.querySelector('textarea').focus(), 200);
@@ -111,7 +165,7 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
 
     async ask(text) {
       text = String(text || '').trim();
-      if (!text || !this.sample || this.busy) return;
+      if (!text || !this.mode || this.busy) return;
       this.busy = true;
       const log = this.el.querySelector('.tu-log');
       this.turns.push({ role: 'user', content: text });
@@ -130,21 +184,14 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
         name: 'show_scene',
         description: 'Draw a top-down road picture for the learner using the site engine (the scene JSON format described in the instructions). Returns "shown" or an error message to fix.',
         inputSchema: { type: 'object', properties: { scene: { type: 'object', description: 'Scene JSON' } }, required: ['scene'] },
-        execute: (input) => {
-          const s = input && input.scene;
-          if (!s || typeof s !== 'object' || typeof s.type !== 'string') throw new Error('scene.type is required');
-          clean(s, 0);
-          if (scenes.length >= 3) throw new Error('At most 3 pictures');
-          let html;
-          try { html = Scene.render(s, 'explain'); } catch (e) { throw new Error('Render failed: ' + e.message); }
-          if (!html) throw new Error('Unknown scene type');
-          scenes.push(s);
-          pics.insertAdjacentHTML('beforeend', `<div class="tu-pic">${html}</div>`);
-          log.scrollTop = log.scrollHeight;
-          return 'shown';
-        }
+        execute: (input) => this.showScene(input, scenes, pics, log)
       }];
       try {
+        if (this.mode === 'http') {
+          const textOut = await this.askHttp(this.turns, scenes, pics, body, log);
+          this.turns.push({ role: 'assistant', content: textOut, scenes });
+          return;
+        }
         const limits = await this.sample.limits().catch(() => null);
         const res = await this.sample(input, {
           signal: this.ctl.signal,
@@ -157,6 +204,7 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
         const code = e && e.code;
         if (e && e.text) body.innerHTML = formatText(e.text);
         else body.innerHTML = '';
+        if (this.mode === 'http' && this.api && this.api.length && this.api[this.api.length - 1].role === 'user') this.api.pop();
         if (code === 'not_granted' || code === 'sampling_disabled' || code === 'not_declared' || code === 'capability_disabled') {
           this.ready = false;
           document.documentElement.classList.remove('has-tutor');
@@ -183,6 +231,12 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
       else if (typeof v === 'number') o[k] = Number.isFinite(v) ? Math.max(-2000, Math.min(2000, v)) : 0;
       else if (v && typeof v === 'object') clean(v, depth + 1);
     }
+  }
+
+  function tail(msgs, n) {
+    let i = Math.max(0, msgs.length - n);
+    while (i < msgs.length && !(msgs[i].role === 'user' && typeof msgs[i].content === 'string')) i++;
+    return msgs.slice(i);
   }
 
   function escapeHtml(s) {

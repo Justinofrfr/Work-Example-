@@ -36,6 +36,12 @@ KET.define('Config', [], () => Object.freeze({
     readyPassStreak: 3
   }),
 
+  tutor: Object.freeze({
+    endpoint: '/api/tutor',
+    maxRounds: 4,
+    maxTurns: 20
+  }),
+
   scene: Object.freeze({
     playExplainAnimation: true,
     loopSeconds: 7
