@@ -134,12 +134,12 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
         ? ['Paaiškink paprasčiau', 'Parodyk vaizdžiai', 'Kodėl mano atsakymas neteisingas?', 'Duok panašų pavyzdį']
         : ['Explain it more simply', 'Show it visually', 'Why is my answer wrong?', 'Give me a similar example'];
       this.el.innerHTML = `
-        <div class="tu-head"><span class="tu-ava">🤖</span><div><b>${lt ? 'AI mokytojas' : 'AI tutor'}</b><small>${lt ? 'Klausk apie šį klausimą' : 'Ask about this question'}</small></div><button class="tu-x" aria-label="close">✕</button></div>
+        <div class="tu-head"><span class="tu-ava">🤖</span><div><b>${lt ? 'DI mokytojas' : 'AI tutor'}</b><small>${lt ? 'Klauskite apie šį klausimą' : 'Ask about this question'}</small></div><button class="tu-x" aria-label="close">✕</button></div>
         <div class="tu-q">${escapeHtml(pick(this.q.q))}</div>
         <div class="tu-log" aria-live="polite"></div>
         <div class="tu-chips">${chips.map((c) => `<button class="chip">${c}</button>`).join('')}</div>
         <form class="tu-form"><textarea rows="2" placeholder="${lt ? 'Užduokite klausimą…' : 'Ask a question…'}"></textarea><button class="btn primary" type="submit">➤</button></form>
-        <p class="tu-note">${lt ? 'Atsakymus generuoja AI – tikrinkite su KET.' : 'Answers are AI-generated — check against the KET.'}</p>`;
+        <p class="tu-note">${lt ? 'Atsakymus generuoja dirbtinis intelektas – tikrinkite pagal KET.' : 'Answers are AI-generated — check against the KET.'}</p>`;
       this.el.querySelector('.tu-x').addEventListener('click', () => this.close());
       const ta = this.el.querySelector('textarea');
       this.el.querySelector('.tu-form').addEventListener('submit', (e) => { e.preventDefault(); this.ask(ta.value); ta.value = ''; });
@@ -208,7 +208,7 @@ Picture shown with the question (scene JSON): ${JSON.stringify(q.scene).slice(0,
         if (code === 'not_granted' || code === 'sampling_disabled' || code === 'not_declared' || code === 'capability_disabled') {
           this.ready = false;
           document.documentElement.classList.remove('has-tutor');
-          body.insertAdjacentHTML('beforeend', `<em>${I18n.lang === 'lt' ? 'AI mokytojas šiame lange nepasiekiamas.' : 'The AI tutor is not available in this view.'}</em>`);
+          body.insertAdjacentHTML('beforeend', `<em>${I18n.lang === 'lt' ? 'DI mokytojas šiame lange nepasiekiamas.' : 'The AI tutor is not available in this view.'}</em>`);
         } else if (code === 'rate_limited') {
           body.insertAdjacentHTML('beforeend', `<em>${I18n.lang === 'lt' ? 'Per daug užklausų – pabandykite vėliau.' : 'Too many requests — try again a bit later.'}</em>`);
         } else if (code !== 'cancelled') {

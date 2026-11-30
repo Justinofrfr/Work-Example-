@@ -15,7 +15,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "What does this sign require of you?",
-      "lt": "Ką reikalauja šis kelio ženklas?"
+      "lt": "Ko reikalauja šis kelio ženklas?"
     },
     "a": [
       {
@@ -240,7 +240,7 @@ KET.addQuestions([
       },
       {
         "en": "You (A), because B is on your left",
-        "lt": "Jūs (A), nes B yra iš kairės"
+        "lt": "Jūs (A), nes B yra kairėje"
       },
       {
         "en": "Both may go at the same time",
@@ -250,7 +250,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "You face a “Give way” sign, so you must let through every vehicle on the main road, from the left as well as from the right. “Vehicles from the left wait” is only true at equal intersections without priority signs.",
-      "lt": "Jums pastatytas ženklas „Duoti kelią“, todėl privalote praleisti visas pagrindiniu keliu važiuojančias transporto priemones – ir iš kairės, ir iš dešinės. Kad iš kairės važiuojantis laukia, galioja tik lygiareikšmių kelių sankryžoje be pirmumo ženklų."
+      "lt": "Jums pastatytas ženklas „Duoti kelią“, todėl privalote praleisti visas pagrindiniu keliu važiuojančias transporto priemones – ir iš kairės, ir iš dešinės. Taisyklė, kad iš kairės artėjantis praleidžia esantį dešinėje, galioja tik lygiareikšmių kelių sankryžoje be pirmumo ženklų."
     },
     "ref": "KET p.154; Annex 1, sign 203"
   },
@@ -284,7 +284,7 @@ KET.addQuestions([
       },
       {
         "en": "The road marked as the main road ends here; you no longer have priority because of it",
-        "lt": "Čia baigiasi pagrindiniu pažymėtas kelias; ši pirmenybė jums nebegalioja"
+        "lt": "Čia baigiasi kelias, pažymėtas kaip pagrindinis; pirmenybė jums nebegalioja"
       },
       {
         "en": "You are entering a main road and must give way",
@@ -380,7 +380,7 @@ KET.addQuestions([
       },
       {
         "en": "Two-way traffic begins; give way to oncoming vehicles",
-        "lt": "Prasideda dvipusis eismas – duokite kelią priešpriešiniams"
+        "lt": "Prasideda dvipusis eismas – duokite kelią priešpriešiais važiuojantiems"
       },
       {
         "en": "One-way road; oncoming traffic is prohibited",
@@ -649,7 +649,7 @@ KET.addQuestions([
     "c": 1,
     "why": {
       "en": "Sign 325 “No overtaking” bans overtaking, but it makes an exception for single vehicles (or single combinations) moving slower than 30 km/h. You still need a clear oncoming lane and a line you are allowed to cross.",
-      "lt": "Ženklas Nr. 325 „Lenkti draudžiama“ draudžia lenkti, išskyrus pavienes transporto priemones (junginius), važiuojančias lėčiau nei 30 km/h. Vis tiek turite įsitikinti, kad priešpriešinė juosta laisva ir kad ženklinimas leidžia ją kirsti."
+      "lt": "Ženklas Nr. 325 „Lenkti draudžiama“ draudžia lenkti, išskyrus pavienes transporto priemones (junginius), važiuojančias lėčiau nei 30 km/h. Vis tiek turite įsitikinti, kad priešpriešinio eismo juosta laisva ir kad ženklinimas leidžia ją kirsti."
     },
     "ref": "KET Annex 1, sign 325"
   },
@@ -771,7 +771,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "The “Speed limit” sign (329) has a zone of validity that ends at the nearest intersection behind it marked with priority signs, including the intersection area. You do not need an “End of speed limit” sign to end it. After the intersection the general limits of p.131 apply to your vehicle.",
-      "lt": "Ženklo „Ribotas greitis“ (Nr. 329) galiojimo zona baigiasi artimiausioje už jo esančioje pirmumo ženklais pažymėtoje sankryžoje (įskaitant jos plotą). Ženklo „Greičio ribojimo pabaiga“ tam nereikia. Už sankryžos jūsų transporto priemonei galioja bendrieji 131 p. greičiai."
+      "lt": "Ženklo „Ribotas greitis“ (Nr. 329) galiojimo zona baigiasi artimiausioje už jo esančioje pirmumo ženklais pažymėtoje sankryžoje (įskaitant jos plotą). Ženklo „Greičio ribojimo pabaiga“ tam nereikia. Už sankryžos jūsų transporto priemonei galioja bendrieji greičio apribojimai."
     },
     "ref": "KET Annex 1, III ch., p.5; sign 329"
   },
@@ -813,7 +813,7 @@ KET.addQuestions([
       },
       {
         "en": "Through the whole settlement up to the first traffic light",
-        "lt": "Per visą gyvenvietę iki pirmo šviesoforo"
+        "lt": "Per visą gyvenvietę iki pirmojo šviesoforo"
       }
     ],
     "c": 1,
@@ -982,7 +982,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "Under which sign may you briefly stop to let a passenger out?",
-      "lt": "Ties kuriuo ženklu galite trumpam sustoti išlaipinti keleivį?"
+      "lt": "Ties kuriuo ženklu galite trumpam sustoti, kad išlaipintumėte keleivį?"
     },
     "a": [
       {
@@ -1001,7 +1001,7 @@ KET.addQuestions([
     "c": 2,
     "why": {
       "en": "B is sign 333 “No parking”: it bans parking but allows stopping, i.e. stopping only for as long as needed to load or let out passengers. A is sign 332 “No stopping” (a red X): it bans even a short stop.",
-      "lt": "B – ženklas Nr. 333 „Stovėti draudžiama“: draudžia stovėti, bet leidžia sustoti (sustojimas – tik tiek, kiek reikia keleiviams laipinti ar kroviniui krauti). A – ženklas Nr. 332 „Sustoti draudžiama“ (raudonas X): draudžia net trumpai sustoti."
+      "lt": "B – ženklas Nr. 333 „Stovėti draudžiama“: draudžia stovėti, bet leidžia sustoti (sustojimas – tik tiek, kiek reikia keleiviams laipinti ar kroviniui krauti). A – ženklas Nr. 332 „Sustoti draudžiama“ (raudonas X): draudžia net trumpam sustoti."
     },
     "ref": "SEAKĮ art. 2.79–2.80; KET Annex 1, signs 332, 333"
   },
@@ -1052,7 +1052,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "Sign 323 “No left turn” applies at the intersection where it stands, and the KET expressly states that it does not prohibit U-turns. You may turn around if nothing else forbids it.",
-      "lt": "Ženklas Nr. 323 „Sukti į kairę draudžiama“ galioja toje sankirtoje, prieš kurią pastatytas, ir KET aiškiai nurodo, kad jis nedraudžia apsisukti. Jei kas kita nedraudžia, apsisukti galite."
+      "lt": "Ženklas Nr. 323 „Sukti į kairę draudžiama“ galioja toje važiuojamųjų dalių sankirtoje, prieš kurią pastatytas, ir KET aiškiai nurodo, kad jis nedraudžia apsisukti. Jei to nedraudžia kiti ženklai ar taisyklės, apsisukti galite."
     },
     "ref": "KET Annex 1, sign 323"
   },
@@ -1154,7 +1154,7 @@ KET.addQuestions([
     "c": 2,
     "why": {
       "en": "Sign 401 “Ahead only” placed before an intersection allows only straight travel and applies to that intersection. Route transport is exempt.",
-      "lt": "Prieš sankryžą pastatytas ženklas Nr. 401 „Važiuoti tiesiai“ leidžia važiuoti tik tiesiai ir galioja toje sankirtoje, prieš kurią pastatytas. Maršrutiniam transportui jis netaikomas."
+      "lt": "Prieš sankryžą pastatytas ženklas Nr. 401 „Važiuoti tiesiai“ leidžia važiuoti tik tiesiai ir galioja toje važiuojamųjų dalių sankirtoje, prieš kurią pastatytas. Maršrutiniam transportui jis netaikomas."
     },
     "ref": "KET Annex 1, sign 401"
   },
@@ -1354,7 +1354,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "What does this blue round sign require?",
-      "lt": "Ką reikalauja šis mėlynas apvalus ženklas?"
+      "lt": "Ko reikalauja šis mėlynas apvalus ženklas?"
     },
     "a": [
       {
@@ -1363,7 +1363,7 @@ KET.addQuestions([
       },
       {
         "en": "Give way to everyone on the roundabout",
-        "lt": "Duoti kelią visiems, esantiems žiede"
+        "lt": "Duoti kelią visiems, važiuojantiems žiedu"
       },
       {
         "en": "Turn around at this place",
@@ -1479,7 +1479,7 @@ KET.addQuestions([
       },
       {
         "en": "Only taxis may",
-        "lt": "Gali tik taksi"
+        "lt": "Sustoti gali tik taksi"
       },
       {
         "en": "Yes, on one-way roads in settlements stopping on the left is allowed",
@@ -1544,26 +1544,26 @@ KET.addQuestions([
     },
     "q": {
       "en": "A pedestrian is standing at the kerb waiting to cross. What must you do?",
-      "lt": "Pėstysis stovi prie važiuojamosios dalies krašto ir laukia galimybės pereiti. Ką privalote daryti?"
+      "lt": "Pėsčiasis stovi prie važiuojamosios dalies krašto ir laukia galimybės pereiti. Ką privalote daryti?"
     },
     "a": [
       {
         "en": "Slow down or stop and let the pedestrian cross",
-        "lt": "Sulėtinti greitį arba sustoti ir praleisti pėstįjį"
+        "lt": "Sulėtinti greitį arba sustoti ir praleisti pėsčiąjį"
       },
       {
         "en": "Continue: the pedestrian has not stepped onto the road yet",
-        "lt": "Važiuoti toliau – pėstysis dar neįžengė į kelią"
+        "lt": "Važiuoti toliau – pėsčiasis dar neįžengė į kelią"
       },
       {
         "en": "Sound the horn to warn the pedestrian",
-        "lt": "Duoti garso signalą, kad įspėtumėte pėstįjį"
+        "lt": "Duoti garso signalą, kad įspėtumėte pėsčiąjį"
       }
     ],
     "c": 0,
     "why": {
       "en": "Sign 533 “Pedestrian crossing” and the zebra mark an unregulated crossing. You must slow down or stop for a pedestrian who has entered, is stepping onto, or is standing right at the edge waiting to cross. Using the horn in a settlement is allowed only to prevent an accident.",
-      "lt": "Ženklas Nr. 533 „Pėsčiųjų perėja“ ir „zebras“ žymi nereguliuojamą perėją. Privalote sulėtinti greitį ar sustoti ir praleisti pėstįjį, kuris įžengė, žengia arba stovi prie pat krašto laukdamas galimybės įžengti. Garso signalą gyvenvietėje leidžiama naudoti tik siekiant išvengti eismo įvykio."
+      "lt": "Ženklas Nr. 533 „Pėsčiųjų perėja“ ir „zebras“ žymi nereguliuojamą perėją. Privalote sulėtinti greitį ar sustoti ir praleisti pėsčiąjį, kuris įžengė, žengia arba stovi prie pat krašto laukdamas galimybės įžengti. Garso signalą gyvenvietėje leidžiama naudoti tik siekiant išvengti eismo įvykio."
     },
     "ref": "KET p.30, p.88; Annex 1, sign 533"
   },
@@ -1682,7 +1682,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "In a settlement, at what distance after this sign does the dangerous section usually begin?",
-      "lt": "Gyvenvietėje, kokiu atstumu už šio ženklo paprastai prasideda pavojingas ruožas?"
+      "lt": "Kokiu atstumu už šio ženklo gyvenvietėje paprastai prasideda pavojingas ruožas?"
     },
     "a": [
       {
@@ -1730,7 +1730,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "Outside a settlement, how far ahead is the bend this sign warns about?",
-      "lt": "Ne gyvenvietėje, kokiu atstumu yra vingis, apie kurį įspėja šis ženklas?"
+      "lt": "Kokiu atstumu ne gyvenvietėje yra vingis, apie kurį įspėja šis ženklas?"
     },
     "a": [
       {
@@ -1784,7 +1784,7 @@ KET.addQuestions([
       },
       {
         "en": "The plate shows the length of the works zone",
-        "lt": "Lentelė rodo darbų zonos ilgį"
+        "lt": "Ties ženklu; lentelė rodo darbų zonos ilgį"
       },
       {
         "en": "150 m after the sign, as shown on the plate",
@@ -1895,7 +1895,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "A is sign 109 “Side road on the right”: the thin line joins from the right. B (110) shows a side road on the left. C (108) shows a crossroads where the minor road crosses on both sides.",
-      "lt": "A – ženklas Nr. 109 „Šalutinis kelias iš dešinės“: plona linija prisijungia iš dešinės. B (Nr. 110) – šalutinis kelias iš kairės. C (Nr. 108) – sankryža, kurioje šalutinis kelias kerta iš abiejų pusių."
+      "lt": "A – ženklas Nr. 109 „Šalutinis kelias iš dešinės“: plona linija prisijungia iš dešinės. B (Nr. 110) – šalutinis kelias iš kairės. C (Nr. 108) – sankryža su šalutiniu keliu, kuris kerta pagrindinį kelią."
     },
     "ref": "KET Annex 1, signs 108–110"
   },
@@ -1987,12 +1987,12 @@ KET.addQuestions([
     },
     "q": {
       "en": "There is no stop line or barrier at this crossing and a train is approaching. Where must you stop?",
-      "lt": "Prie šios pervažos nėra „Stop“ linijos nei užtvaro, artėja traukinys. Kur privalote sustoti?"
+      "lt": "Prie šios pervažos nėra nei „Stop“ linijos, nei užtvaro, o artėja traukinys. Kur privalote sustoti?"
     },
     "a": [
       {
         "en": "No closer than 10 m to the nearest rail",
-        "lt": "Ne arčiau kaip 10 m iki artimiausio bėgio"
+        "lt": "Ne arčiau kaip 10 m nuo pirmojo bėgio"
       },
       {
         "en": "Right before the first rail",
@@ -2000,13 +2000,13 @@ KET.addQuestions([
       },
       {
         "en": "No closer than 2 m to the rail",
-        "lt": "Ne arčiau kaip 2 m iki bėgio"
+        "lt": "Ne arčiau kaip 2 m nuo bėgio"
       }
     ],
     "c": 0,
     "why": {
       "en": "The St Andrew’s cross (sign 138) marks a crossing without a barrier over a single-track railway. When giving way to a train you must stop before the STOP line, sign, light or barrier; if there are none, no closer than 10 m to the nearest rail.",
-      "lt": "Andriejaus kryžius (ženklas Nr. 138) žymi pervažą be užtvaro per vienkelį geležinkelį. Praleisdami traukinį privalote sustoti prieš „Stop“ liniją, ženklą, šviesoforą ar užtvarą, o jei jų nėra, – ne arčiau kaip 10 m iki artimiausio bėgio."
+      "lt": "Andriejaus kryžius (ženklas Nr. 138) žymi pervažą be užtvaro per vienkelį geležinkelį. Praleisdami traukinį privalote sustoti prieš „Stop“ liniją, ženklą, šviesoforą ar užtvarą, o jei jų nėra, – ne arčiau kaip 10 m nuo pirmojo bėgio."
     },
     "ref": "KET p.170; Annex 1, sign 138"
   },
@@ -2026,7 +2026,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "After passing this sign, what is the maximum speed?",
-      "lt": "Pravažiavus šį ženklą, koks didžiausias leidžiamas greitis?"
+      "lt": "Koks didžiausias leidžiamas greitis pravažiavus šį ženklą?"
     },
     "a": [
       {
@@ -2092,7 +2092,7 @@ KET.addQuestions([
     "a": [
       {
         "en": "You, because B is on your left",
-        "lt": "Jūs, nes B yra iš kairės"
+        "lt": "Jūs, nes B yra kairėje"
       },
       {
         "en": "You, because you are turning right",
@@ -2156,7 +2156,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "KET p.174.1 allows only cars, motorcycles and tricycles (with or without trailers) able to do at least 60 km/h on roads marked “Motorway” (501) or “Expressway” (555). Pedestrians, bicycles, mopeds and all kinds of quadricycles are banned, whatever their speed.",
-      "lt": "KET 174.1 p. keliais, pažymėtais ženklais „Automagistralė“ (Nr. 501) ar „Automobilių kelias“ (Nr. 555), leidžia važiuoti tik automobiliams, motociklams ir triračiams (su priekabomis ar be jų), galintiems važiuoti bent 60 km/h. Pėstiesiems, dviračiams, mopedams ir visų rūšių keturračiams draudžiama, nepriklausomai nuo jų greičio."
+      "lt": "KET 174.1 p. keliais, pažymėtais ženklais „Automagistralė“ (Nr. 501) ar „Automobilių kelias“ (Nr. 555), leidžia važiuoti tik automobiliams, motociklams ir triračiams (su priekabomis ar be jų), galintiems važiuoti ne mažesniu kaip 60 km/h greičiu. Pėstiesiems, dviračiams, mopedams ir visų rūšių keturračiams čia judėti draudžiama, nesvarbu, kokiu greičiu jie gali važiuoti."
     },
     "ref": "KET p.174.1; Annex 1, sign 501"
   },
@@ -2358,7 +2358,7 @@ KET.addQuestions([
     },
     "q": {
       "en": "Near this stop sign, where is it forbidden to stop if it would obstruct buses?",
-      "lt": "Prie šio stotelės ženklo, kur draudžiama sustoti, jei tai kliudytų maršrutiniam transportui?"
+      "lt": "Kur prie šio stotelės ženklo draudžiama sustoti, jei tai kliudytų maršrutiniam transportui?"
     },
     "a": [
       {
@@ -2614,7 +2614,7 @@ KET.addQuestions([
     "c": 0,
     "why": {
       "en": "A is sign 326 “End of no-overtaking zone”. B (336) ends all zone restrictions, overtaking and speed included. C (330) ends only the 70 km/h speed limit.",
-      "lt": "A – ženklas Nr. 326 „Lenkimo draudimo pabaiga“. B (Nr. 336) panaikina visus zoninius apribojimus, tarp jų lenkimo ir greičio. C (Nr. 330) baigia tik 70 km/h greičio apribojimą."
+      "lt": "A – ženklas Nr. 326 „Lenkimo draudimo pabaiga“. B (Nr. 336) panaikina visų galiojimo zoną turinčių ženklų apribojimus, tarp jų lenkimo ir greičio. C (Nr. 330) baigia tik 70 km/h greičio apribojimą."
     },
     "ref": "KET Annex 1, signs 326, 330, 336"
   }

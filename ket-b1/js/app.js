@@ -104,7 +104,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       $('#view').innerHTML = `
         <section class="hero">
           <div class="hero-copy">
-            <h1>${I18n.lang === 'lt' ? 'Išlaikyk <span>KET</span> teoriją iš pirmo karto' : 'Pass the <span>KET</span> theory exam first time'}</h1>
+            <h1>${I18n.lang === 'lt' ? 'Išlaikykite <span>KET</span> teorijos egzaminą iš pirmo karto' : 'Pass the <span>KET</span> theory exam first time'}</h1>
             <p>${t('tagline')} · <b>${this.bank.length}</b> ${t('bankSize')}</p>
             <div class="hero-cta">
               <a class="btn primary big" href="#exam">${t('examTitle')} →</a>
@@ -220,8 +220,8 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
             <div class="st-row"><span>${I18n.lang === 'lt' ? 'Testavimo vieta' : 'Test station'}</span><b>${I18n.lang === 'lt' ? 'Treniruočių vieta Nr. 1' : 'Practice seat No. 1'}</b></div>
             <div class="st-row"><span>${I18n.lang === 'lt' ? 'Kategorija' : 'Category'}</span><b>B1</b></div>
             <div class="st-row"><span>${I18n.lang === 'lt' ? 'Testo kalba' : 'Test language'}</span><b>${I18n.lang === 'lt' ? 'Lietuvių' : 'English'}</b></div>
-            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Klausimų / laikas' : 'Questions / time'}</span><b>${Config.exam.questionCount} / ${Config.exam.questionCount * Config.exam.secondsPerQuestion / 60} min</b></div>
-            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Leistina klaidų' : 'Mistakes allowed'}</span><b>${Config.exam.questionCount - Math.ceil(Config.exam.questionCount * Config.exam.passRatio)}</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Klausimai / laikas' : 'Questions / time'}</span><b>${Config.exam.questionCount} / ${Config.exam.questionCount * Config.exam.secondsPerQuestion / 60} min</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Leistinų klaidų' : 'Mistakes allowed'}</span><b>${Config.exam.questionCount - Math.ceil(Config.exam.questionCount * Config.exam.passRatio)}</b></div>
             <button class="btn primary big" id="go">${I18n.lang === 'lt' ? 'Pradėkite egzaminą' : 'Start the exam'} →</button>
           </div>
           <div class="facts">${Guide.facts.slice(3, 6).map((f) => `<div class="fact"><i>${f.icon}</i><span>${pick(f)}</span></div>`).join('')}</div>
@@ -515,7 +515,7 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
       $('#view').innerHTML = `
         <section class="guide">
           <h1>📋 ${L === 'lt' ? 'Ko reikia teorijos egzaminui (B1)' : 'What you need for the theory exam (B1)'}</h1>
-          <p class="muted">${L === 'lt' ? 'Pažymėkite, ką jau turite – progresas išsaugomas.' : 'Tick off what you already have — progress is saved.'} <b>${done}/${Guide.checklist.length}</b></p>
+          <p class="muted">${L === 'lt' ? 'Pažymėkite, ką jau turite, – pažanga išsaugoma.' : 'Tick off what you already have — progress is saved.'} <b>${done}/${Guide.checklist.length}</b></p>
           <div class="check-grid">${Guide.checklist.map((c) => {
             const [title, body] = c[L] || c.en;
             const on = !!Store.data.checklist[c.id];

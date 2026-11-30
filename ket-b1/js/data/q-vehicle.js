@@ -5,17 +5,17 @@
     {
       id: 'veh-001', topic: 'vehicle',
       scene: { type: 'illus', name: 'alcohol', val: '? ‰', label: t('Experienced car driver', 'Patyręs automobilio vairuotojas') },
-      q: t('What is the highest alcohol concentration allowed for an experienced car driver (more than 2 years)?', 'Kokia didžiausia leidžiama alkoholio koncentracija patyrusiam automobilio vairuotojui (stažas daugiau nei 2 metai)?'),
+      q: t('What is the highest alcohol concentration allowed for an experienced car driver (more than 2 years)?', 'Kokia didžiausia leidžiama alkoholio koncentracija patyrusiam automobilio vairuotojui (vairavimo stažas – daugiau kaip 2 metai)?'),
       a: pm('0.2', '0.4', '0.5', '0.8'), c: 1,
-      why: t('The general limit is 0.4 ‰: more than that counts as drunk driving. Novice drivers, drivers of all quadricycles, mopeds and motorcycles and professional drivers have a 0 ‰ limit.', 'Bendra riba – 0,4 ‰. Pradedantiesiems, visų rūšių keturračių, mopedų, motociklų ir profesionaliems vairuotojams leidžiama 0 ‰.'),
+      why: t('The general limit is 0.4 ‰: more than that counts as drunk driving. Novice drivers, drivers of all quadricycles, mopeds and motorcycles and professional drivers have a 0 ‰ limit.', 'Bendra riba – 0,4 ‰. Pradedantiesiems ir profesionaliems vairuotojams, taip pat mopedų, motociklų, triračių ir visų rūšių keturračių vairuotojams leidžiama 0 ‰.'),
       ref: 'SEAKĮ art. 2 (neblaivumas)'
     },
     {
       id: 'veh-002', topic: 'vehicle',
       scene: { type: 'illus', name: 'alcohol', val: '? ‰', label: t('Novice driver', 'Pradedantysis vairuotojas') },
-      q: t('What blood alcohol level is allowed for a novice driver?', 'Koks girtumo laipsnis leidžiamas pradedančiajam vairuotojui?'),
+      q: t('What blood alcohol level is allowed for a novice driver?', 'Koks didžiausias girtumas leidžiamas pradedančiajam vairuotojui?'),
       a: pm('0', '0.2', '0.4'), c: 0,
-      why: t('For novice drivers any level above 0 ‰ counts as drunk. Not a single drink before driving.', 'Pradedantiesiems vairuotojams bet koks girtumas daugiau kaip 0 ‰ laikomas neblaivumu.'),
+      why: t('For novice drivers any level above 0 ‰ counts as drunk. Not a single drink before driving.', 'Pradedantiesiems vairuotojams bet koks didesnis kaip 0 ‰ girtumas laikomas neblaivumu.'),
       ref: 'SEAKĮ art. 2 (neblaivumas)'
     },
     {
@@ -23,16 +23,16 @@
       scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, kind: 'quad', x: 260, to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'B1 · 5 m. stažas / 5 years experience', w: 260 }] },
       q: t('You have driven quadricycles for 5 years. What is your alcohol limit when driving a quadricycle?', 'Keturračius vairuojate jau 5 metus. Kokia jums leidžiama alkoholio koncentracija vairuojant keturratį?'),
       a: pm('0', '0.2', '0.4'), c: 0,
-      why: t('Drivers of mopeds, motorcycles, tricycles and all kinds of quadricycles are considered drunk at more than 0 ‰ – regardless of experience.', 'Mopedų, motociklų, triračių ir visų rūšių keturračių vairuotojai laikomi neblaiviais, kai girtumas didesnis kaip 0 ‰ – nepriklausomai nuo stažo.'),
+      why: t('Drivers of mopeds, motorcycles, tricycles and all kinds of quadricycles are considered drunk at more than 0 ‰ – regardless of experience.', 'Mopedų, motociklų, triračių ir visų rūšių keturračių vairuotojai laikomi neblaiviais, kai girtumas didesnis kaip 0 ‰, – nesvarbu, koks jų vairavimo stažas.'),
       ref: 'SEAKĮ art. 2 (neblaivumas)'
     },
     {
       id: 'veh-004', topic: 'vehicle',
       scene: { type: 'illus', name: 'novice' },
       q: t('Who is a "novice driver"?', 'Kas yra pradedantysis vairuotojas?'),
-      a: [t('A driver of A, A1, A2, B or B1 vehicles with less than 2 years’ driving experience', 'A, A1, A2, B, B1 kategorijų vairuotojas, kurio vairavimo stažas iki 2 metų'), t('Any driver under 21', 'Bet kuris jaunesnis kaip 21 metų vairuotojas'), t('A driver with less than 1 year’s experience', 'Vairuotojas, kurio stažas iki 1 metų')],
+      a: [t('A driver of A, A1, A2, B or B1 vehicles with less than 2 years’ driving experience', 'A, A1, A2, B, B1 kategorijų vairuotojas, kurio vairavimo stažas iki 2 metų'), t('Any driver under 21', 'Bet kuris jaunesnis kaip 21 metų vairuotojas'), t('A driver with less than 1 year’s experience', 'Vairuotojas, kurio vairavimo stažas iki 1 metų')],
       c: 0,
-      why: t('A novice driver is someone who has the right to drive A, A1, A2, B or B1 vehicles and has less than two years of driving experience. Lower speeds and a 0 ‰ alcohol limit apply.', 'Pradedantysis vairuotojas – asmuo, įgijęs teisę vairuoti A, A1, A2, B, B1 kategorijos transporto priemonę ir turintis stažą iki dvejų metų.'),
+      why: t('A novice driver is someone who has the right to drive A, A1, A2, B or B1 vehicles and has less than two years of driving experience. Lower speeds and a 0 ‰ alcohol limit apply.', 'Pradedantysis vairuotojas – asmuo, įgijęs teisę vairuoti A, A1, A2, B, B1 kategorijos motorinę transporto priemonę ir turintis vairavimo stažą iki dvejų metų.'),
       ref: 'SEAKĮ art. 2.53'
     },
     {
@@ -51,7 +51,7 @@
       q: t('During which period is it forbidden to drive with studded tyres?', 'Kuriuo laikotarpiu draudžiama eksploatuoti transporto priemones su dygliuotomis padangomis?'),
       a: [t('From 10 April to 31 October', 'Nuo balandžio 10 d. iki spalio 31 d.'), t('From 1 March to 30 November', 'Nuo kovo 1 d. iki lapkričio 30 d.'), t('From 1 May to 30 September', 'Nuo gegužės 1 d. iki rugsėjo 30 d.')],
       c: 0,
-      why: t('Studded tyres are banned from 10 April to 31 October. If winter conditions last longer the minister may extend their use.', 'Nuo balandžio 10 d. iki spalio 31 d. draudžiama eksploatuoti transporto priemones su dygliuotomis padangomis. Žiemai užsitęsus naudojimas gali būti pratęstas ministro įsakymu.'),
+      why: t('Studded tyres are banned from 10 April to 31 October. If winter conditions last longer the minister may extend their use.', 'Nuo balandžio 10 d. iki spalio 31 d. draudžiama eksploatuoti transporto priemones su dygliuotomis padangomis. Užsitęsus žiemos sąlygoms, dygliuotų padangų naudojimas gali būti pratęstas susisiekimo ministro įsakymu.'),
       ref: 'KET p.229'
     },
     {
@@ -86,7 +86,7 @@
     {
       id: 'veh-010', topic: 'vehicle',
       scene: { type: 'illus', name: 'tyre', val: '? mm', depth: 3 },
-      q: t('What minimum tread depth must car tyres have from 10 November to 31 March?', 'Kokio mažiausio gylio protektorius turi būti automobilio padangų nuo lapkričio 10 d. iki kovo 31 d.?'),
+      q: t('What minimum tread depth must car tyres have from 10 November to 31 March?', 'Kokio mažiausio gylio turi būti automobilio padangų protektorius nuo lapkričio 10 d. iki kovo 31 d.?'),
       a: [t('1.6 mm', '1,6 mm'), t('2.0 mm', '2,0 mm'), t('3.0 mm', '3,0 mm'), t('5.0 mm', '5,0 mm')],
       c: 2,
       why: t('In the winter period (10 November – 31 March) tyre tread must be at least 3.0 mm; the rest of the year at least 1.6 mm.', 'Žiemos laikotarpiu (lapkričio 10 d. – kovo 31 d.) protektorius turi būti ne mažesnis kaip 3,0 mm, kitu metu – 1,6 mm.'),
@@ -96,9 +96,9 @@
       id: 'veh-011', topic: 'vehicle',
       scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, y: 232, hazard: true }, { kind: 'police', x: 400, y: 232, lights: true }] },
       q: t('A police officer stops you and asks for your documents. What must you do?', 'Policijos pareigūnas jus sustabdo ir prašo dokumentų. Ką privalote daryti?'),
-      a: [t('Stop and hand them over without getting out of the vehicle', 'Sustoti ir pateikti juos neišlipdamas iš transporto priemonės'), t('Get out and bring them to the police car', 'Išlipti ir nunešti į policijos automobilį'), t('Only show them through the closed window', 'Tik parodyti pro uždarytą langą')],
+      a: [t('Stop and hand them over without getting out of the vehicle', 'Sustoti ir pateikti juos neišlipdamas iš transporto priemonės'), t('Get out and bring them to the police car', 'Išlipti ir nunešti juos į policijos automobilį'), t('Only show them through the closed window', 'Tik parodyti juos pro uždarytą langą')],
       c: 0,
-      why: t('A driver stopped by an officer must stop and, on request, hand over the documents without getting out of the vehicle (unless asked to). Hazard lights must be on when stopped by an officer.', 'Tikrinančio pareigūno stabdomas vairuotojas privalo sustoti ir reikalaujant pateikti dokumentus neišlipdamas iš transporto priemonės. Sustabdžius pareigūnui įjungiama avarinė signalizacija.'),
+      why: t('A driver stopped by an officer must stop and, on request, hand over the documents without getting out of the vehicle (unless asked to). Hazard lights must be on when stopped by an officer.', 'Tikrinančio pareigūno stabdomas vairuotojas privalo sustoti ir, pareigūnui pareikalavus, pateikti dokumentus neišlipdamas iš transporto priemonės. Tikrinančiam pareigūnui sustabdžius, įjungiama avarinė šviesos signalizacija.'),
       ref: 'KET p.16, p.91.3'
     },
     {
@@ -116,7 +116,7 @@
       q: t('This green lamp is on. Which lights are switched on?', 'Dega ši žalia lemputė. Kokios šviesos įjungtos?'),
       a: [t('Dipped beams', 'Artimosios šviesos'), t('High beams', 'Tolimosios šviesos'), t('Rear fog light', 'Galinis rūko žibintas')],
       c: 0,
-      why: t('Green lamp with rays slanting down = dipped beams. In daytime you must drive with dipped beams or daytime running lights; in the dark with dipped or high beams.', 'Žalia lemputė su žemyn pakreiptais spinduliais – artimosios šviesos. Dieną privaloma važiuoti su artimosiomis ar dienos žibintais, tamsiuoju paros metu – su artimosiomis ar tolimosiomis.'),
+      why: t('Green lamp with rays slanting down = dipped beams. In daytime you must drive with dipped beams or daytime running lights; in the dark with dipped or high beams.', 'Žalia lemputė su žemyn pakreiptais spinduliais – artimosios šviesos. Šviesiuoju paros metu privaloma važiuoti su artimosiomis šviesomis arba dienos žibintais, tamsiuoju paros metu – su artimosiomis arba tolimosiomis šviesomis.'),
       ref: 'KET p.94, p.97'
     },
     {
