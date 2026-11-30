@@ -330,7 +330,7 @@
         'Taip: galiojimo zoną turinčių draudžiamųjų ženklų, taip pat ir „Sustoti draudžiama“, draudimai galioja nuo ženklo iki artimiausios pirmumo ženklais pažymėtos sankryžos (1 priedo III sk. 5 p.); už jos tik laikotės 5 m atstumo nuo sankryžos (150.8 p.). Neteisinga: ženklo „Apribojimų pabaiga“ nereikia; 100 m taisyklės nėra; „iki gyvenvietės pabaigos“ galioja tik kai tokios sankryžos nėra.')
     },
     {
-      id: 'hrd-020', topic: 'signs', ref: 'KET Annex 1, III ch. p.5; sign 332',
+      id: 'hrd-020', topic: 'signs', ref: 'KET Annex 1, sign 332',
       scene: {
         type: 'road', lanes: [1, 1],
         items: [
@@ -346,11 +346,11 @@
         t('Where the yellow line ends', 'Ten, kur baigiasi geltona linija'),
         t('Only at the next intersection', 'Tik artimiausioje sankryžoje'),
         t('25 m after the sign', 'Už 25 m nuo ženklo'),
-        t('At the next No parking sign', 'Prie kito ženklo „Stovėti draudžiama“')
+        t('50 m after the sign', 'Už 50 m nuo ženklo')
       ],
       c: 0,
-      why: t('Where the line ends: sign 332 used with marking 1.4 applies to the end of that line (Annex 1, sign 332). Wrong: the “nearest intersection” rule is for the sign used alone; KET has no 25 m rule here; a No parking sign would cancel the stopping ban only for a sign without marking (Annex 1, III ch. p.5.1).',
-        'Ten, kur baigiasi linija: ženklas Nr. 332 kartu su 1.4 ženklinimu galioja iki šios linijos pabaigos (1 priedo ženklas Nr. 332). Neteisinga: „iki artimiausios sankryžos“ – kai ženklas be ženklinimo; 25 m taisyklės čia nėra; kitas ženklas Nr. 333 baigtų tik be ženklinimo naudoto ženklo zoną (1 priedo III sk. 5.1 p.).')
+      why: t('Where the line ends: sign 332 used with marking 1.4 applies to the end of that line (Annex 1, sign 332). Wrong: the “nearest intersection” rule is for the sign used alone; KET has no 25 m or 50 m rule for this sign.',
+        'Ten, kur baigiasi linija: ženklas Nr. 332 kartu su 1.4 ženklinimu galioja iki šios linijos pabaigos (1 priedo ženklas Nr. 332). Neteisinga: „iki artimiausios sankryžos“ – kai ženklas be ženklinimo; 25 m ar 50 m taisyklės šiam ženklui nėra.')
     },
     {
       id: 'hrd-021', topic: 'signs', ref: 'KET p.183; Annex 1, signs 301–303',
@@ -514,7 +514,7 @@
         '45 m: KET rekomenduoja ne mažesnį kaip per dvi sekundes nuvažiuojamą atstumą arba ne mažesnį kaip pusė spidometro rodmens metrais (126 p.) – pusė iš 90 yra 45. 90 m – visas rodmuo; 35 m – KET pavyzdys 70 km/h greičiui; 25 m – avarinio sustojimo ženklo atstumas gyvenvietėje.')
     },
     {
-      id: 'hrd-031', topic: 'risk', ref: 'KET p.90, 95.3, 98',
+      id: 'hrd-031', topic: 'risk', ref: 'KET p.95.3, 98',
       scene: { type: 'view', weather: 'night', objects: [{ t: 0.3, color: 'grey' }], caption: cap('Unlit road · no oncoming traffic · a car 100 m ahead', 'Neapšviestas kelias · priešpriešinio eismo nėra · 100 m priekyje – automobilis') },
       q: t('At night on an unlit road you follow a car about 100 m ahead. There is no oncoming traffic. Which lights do you use?', 'Naktį neapšviestame kelyje važiuojate už automobilio, esančio apie 100 m priekyje. Priešpriešinio eismo nėra. Kokias šviesas naudojate?'),
       a: [
@@ -524,8 +524,8 @@
         t('High beams, dipping only within 50 m', 'Tolimąsias, perjungiant tik likus 50 m')
       ],
       c: 0,
-      why: t('Dipped beams: high beams must be dipped not only 150 m before oncoming vehicles but whenever they could dazzle drivers, even those driving in the same direction (p.95.3), e.g. through the mirror (p.90). Wrong: no oncoming traffic is no excuse; fog lights are only for poor visibility (p.98); KET has no 50 m rule.',
-        'Artimąsias: tolimąsias šviesas reikia perjungti ne tik likus 150 m iki priešpriešinės transporto priemonės, bet ir visada, kai jos gali akinti vairuotojus, net važiuojančius ta pačia kryptimi (95.3 p.), pvz., per veidrodį (90 p.). Neteisinga: priešpriešinio eismo nebuvimas – ne pateisinimas; rūko žibintai – tik esant blogam matomumui (98 p.); 50 m taisyklės KET nėra.')
+      why: t('Dipped beams: high beams must be dipped not only 150 m before oncoming vehicles but whenever they could dazzle drivers, even those driving in the same direction (p.95.3). Wrong: no oncoming traffic is no excuse; fog lights are only for poor visibility (p.98); KET has no 50 m rule.',
+        'Artimąsias: tolimąsias šviesas reikia perjungti ne tik likus 150 m iki priešpriešinės transporto priemonės, bet ir visada, kai jos gali akinti vairuotojus, net važiuojančius ta pačia kryptimi (95.3 p.). Neteisinga: priešpriešinio eismo nebuvimas – ne pateisinimas; rūko žibintai – tik esant blogam matomumui (98 p.); 50 m taisyklės KET nėra.')
     },
     {
       id: 'hrd-032', topic: 'rules', ref: 'KET p.215',
@@ -558,12 +558,12 @@
       a: [
         t('You may switch on the front fog lights', 'Galite įjungti priekinius rūko žibintus'),
         t('In good visibility rear fog lights stay off', 'Esant geram matomumui galinis rūko žibintas nejungiamas'),
-        t('Fog lights are only for poor visibility', 'Rūko žibintai – tik esant blogam matomumui'),
+        t('No fog light may be used in good visibility', 'Esant geram matomumui negalima jungti jokių rūko žibintų'),
         t('The rear fog light may replace the lamp', 'Galinis rūko žibintas gali pakeisti žibintą')
       ],
       c: [0, 1],
-      why: t('Correct: fog lights may be used only in poor visibility, and the front ones also when the front-left dipped headlamp has failed (p.98) – so the front fog lights are allowed, the rear one is not. Wrong: “only in poor visibility” ignores the front-lamp exception; the rear fog light has no such exception.',
-        'Teisinga: rūko žibintus leidžiama naudoti tik esant blogam matomumui, o priekinius – ir sugedus priekiniam kairiajam artimųjų šviesų žibintui (98 p.) – todėl priekiniai leidžiami, galinis – ne. Neteisinga: „tik esant blogam matomumui“ neatsižvelgia į priekinių žibintų išimtį; galiniam rūko žibintui tokios išimties nėra.')
+      why: t('Correct: fog lights may be used only in poor visibility, and the front ones also when the front-left dipped headlamp has failed (p.98) – so the front fog lights are allowed, the rear one is not. Wrong: “no fog light at all” ignores the front-lamp exception; the rear fog light has no such exception.',
+        'Teisinga: rūko žibintus leidžiama naudoti tik esant blogam matomumui, o priekinius – ir sugedus priekiniam kairiajam artimųjų šviesų žibintui (98 p.) – todėl priekiniai leidžiami, galinis – ne. Neteisinga: „jokių rūko žibintų“ neatsižvelgia į priekinių žibintų išimtį; galiniam rūko žibintui tokios išimties nėra.')
     },
     {
       id: 'hrd-035', topic: 'speed', ref: 'KET p.131.2',

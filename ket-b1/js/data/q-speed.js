@@ -196,7 +196,7 @@
     },
     {
       id: 'spd-104', topic: 'speed',
-      scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, v: [{ id: 'A', x: 330, lane: 1, to: 'S', color: 'green' }, { id: 'B', you: true, x: 200, lane: 0, to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Greitkelis / expressway · gegužė / May', w: 290 }], caption: t('A – experienced · B – novice (both in cars)', 'A – patyręs · B – pradedantysis (abu automobiliais)') },
+      scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, v: [{ id: 'A', x: 330, lane: 1, to: 'S', color: 'green' }, { id: 'B', x: 200, lane: 0, to: 'S', color: 'blue' }], items: [{ type: 'text', x: 300, y: 40, text: 'Greitkelis / expressway · gegužė / May', w: 290 }], caption: t('A – experienced · B – novice (both in cars)', 'A – patyręs · B – pradedantysis (abu automobiliais)') },
       q: t('In May, an experienced driver (A) and a novice driver (B) drive cars on an expressway. What are their maximum speeds?', 'Gegužės mėnesį greitkeliu automobiliais važiuoja patyręs vairuotojas (A) ir pradedantysis vairuotojas (B). Kokie jų didžiausi leistini greičiai?'),
       a: [t('A – 120 km/h, B – 90 km/h', 'A – 120 km/h, B – 90 km/h'), t('A – 130 km/h, B – 100 km/h', 'A – 130 km/h, B – 100 km/h'), t('A – 110 km/h, B – 90 km/h', 'A – 110 km/h, B – 90 km/h'), t('A – 120 km/h, B – 80 km/h', 'A – 120 km/h, B – 80 km/h')],
       c: 0,
