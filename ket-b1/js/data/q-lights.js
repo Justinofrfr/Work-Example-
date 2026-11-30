@@ -163,7 +163,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a green circle allows all directions, including left and a U-turn (p.73.1), but turning left you must give way to oncoming traffic going straight or right (p.157). Wrong: having green does not cancel p.157; no separate arrow is needed for a left turn on a green circle.',
-        'Teisinga: žalias skritulio signalas leidžia važiuoti visomis kryptimis, taip pat į kairę ir apsisukti (73.1 p.), tačiau sukdami į kairę praleidžiate priešpriešais tiesiai ar į dešinę važiuojančius (157 p.). Neteisinga: žalias signalas 157 p. nepanaikina; sukant į kairę degant žaliam skrituliui atskiros rodyklės nereikia.')
+        'Teisinga: žalias skritulio signalas leidžia važiuoti visomis kryptimis, taip pat į kairę ir apsisukti (73.1 p.), tačiau sukdami į kairę praleidžiate priešpriešiais tiesiai ar į dešinę važiuojančius (157 p.). Neteisinga: žalias signalas 157 p. nepanaikina; sukant į kairę degant žaliam skrituliui atskiros rodyklės nereikia.')
     },
     {
       id: 'lig-012', topic: 'lights', ref: 'KET p.28, 88, 161',

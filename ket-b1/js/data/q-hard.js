@@ -70,7 +70,7 @@
         ]
       },
       q: t('You are leaving a yard and turning left. To which vehicles must you give way?', 'Išvažiuojate iš kiemo ir sukate į kairę. Kurioms transporto priemonėms privalote duoti kelią?'),
-      a: [t('Car B, coming from the left', 'B, atvažiuojančiai iš kairės'), t('Car C, coming from the right', 'C, atvažiuojančiai iš dešinės'), t('Neither – you turn as on equal roads', 'Nė vienai – sukate kaip lygiareikšmiais keliais')],
+      a: [t('Car B, coming from the left', 'B, atvažiuojančiai iš kairės'), t('Car C, coming from the right', 'C, atvažiuojančiai iš dešinės'), t('Neither – you turn as on equal roads', 'Nė vienai – galioja dešinės rankos taisyklė')],
       c: [0, 1],
       why: t('B and C – yes: a driver entering the road from an adjacent territory (yard, car park, petrol station) gives way to all vehicles on that road, from whichever side (p.102), and to pedestrians whose path he crosses (p.27). “None” – no: the right-hand rule does not apply when leaving a yard.',
         'B ir C – taip: įvažiuodamas į kelią iš šalia esančios teritorijos (kiemo, aikštelės, degalinės), vairuotojas duoda kelią visoms juo važiuojančioms transporto priemonėms, nesvarbu, iš kurios pusės (102 p.), ir pėstiesiems, kurių kryptį kerta (27 p.). „Nė vienai“ – ne: išvažiuojant iš kiemo dešinės rankos taisyklė netaikoma.')
@@ -87,10 +87,10 @@
         caption: cap('No signs · C: cyclist crossing the road you turn into', 'Ženklų nėra · C: dviratininkas kerta kelią, į kurį sukate')
       },
       q: t('You turn left. To whom must you give way?', 'Sukate į kairę. Kam privalote duoti kelią?'),
-      a: [t('Car B coming towards you', 'Priešpriešais važiuojančiam B'), t('Cyclist C crossing the road', 'Kelią kertančiam dviratininkui C'), t('Nobody – you entered first', 'Niekam – įvažiavote pirmas')],
+      a: [t('Car B coming towards you', 'Priešpriešiais važiuojančiam B'), t('Cyclist C crossing the road', 'Kelią kertančiam dviratininkui C'), t('Nobody – you entered first', 'Niekam – įvažiavote pirmas')],
       c: [0, 1],
       why: t('B – yes: turning left you give way to oncoming vehicles going straight (p.157). Cyclist C – yes: turning, you give way to cyclists and others crossing the road you turn into (p.158). “Nobody” – no: entering first gives no priority.',
-        'B – taip: sukdami į kairę praleidžiate priešpriešais tiesiai važiuojančius (157 p.). Dviratininkas C – taip: sukdami praleidžiate dviratininkus ir kitus, kertančius kelią, į kurį sukate (158 p.). „Niekam“ – ne: pirmas įvažiavimas pirmumo nesuteikia.')
+        'B – taip: sukdami į kairę praleidžiate priešpriešiais tiesiai važiuojančius (157 p.). Dviratininkas C – taip: sukdami praleidžiate dviratininkus ir kitus, kertančius kelią, į kurį sukate (158 p.). „Niekam“ – ne: pirmas įvažiavimas pirmumo nesuteikia.')
     },
     {
       id: 'hrd-007', topic: 'priority', ref: 'KET p.27, 28, 88',
@@ -125,7 +125,7 @@
       a: [O('B', 'A', 'C'), O('B', 'C', 'A'), O('A', 'C', 'B'), O('A+B', 'C')],
       c: 0,
       why: t('B, A, C: a paved road is the main road with respect to a gravel road (p.3.14), so B goes first (p.154). A and C are both on gravel, i.e. equal; C turns left and must give way to oncoming A going straight (p.157). B, C, A ignores p.157; A, C, B and “A and B together” ignore the surface rule.',
-        'B, A, C: kelias su kietąja danga yra pagrindinis žvyrkelio atžvilgiu (3.14 p.), todėl B pirmas (154 p.). A ir C abu žvyrkelyje, t. y. lygiaverčiai; C suka į kairę ir privalo praleisti priešpriešais tiesiai važiuojantį A (157 p.). B, C, A pažeidžia 157 p.; A, C, B ir „A ir B kartu“ nepaiso dangos taisyklės.')
+        'B, A, C: kelias su kietąja danga yra pagrindinis žvyrkelio atžvilgiu (3.14 p.), todėl B pirmas (154 p.). A ir C abu žvyrkelyje, t. y. lygiaverčiai; C suka į kairę ir privalo praleisti priešpriešiais tiesiai važiuojantį A (157 p.). B, C, A pažeidžia 157 p.; A, C, B ir „A ir B kartu“ nepaiso dangos taisyklės.')
     },
     {
       id: 'hrd-009', topic: 'priority', ref: 'KET p.87, 157',
@@ -139,7 +139,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a driver turning left gives way to oncoming vehicles going straight OR turning right (p.157), so you would break the rules by turning first. Wrong: a driver who signals gains no priority (p.87); arriving first does not count either.',
-        'Teisinga: sukantis į kairę vairuotojas duoda kelią priešpriešais tiesiai ARBA į dešinę važiuojantiems (157 p.), todėl pasukę pirmi pažeistumėte taisykles. Neteisinga: signalą rodantis vairuotojas pirmumo neįgyja (87 p.); ankstesnis atvykimas taip pat nesvarbus.')
+        'Teisinga: sukantis į kairę vairuotojas duoda kelią priešpriešiais tiesiai ARBA į dešinę važiuojantiems (157 p.), todėl pasukę pirmi pažeistumėte taisykles. Neteisinga: signalą rodantis vairuotojas pirmumo neįgyja (87 p.); ankstesnis atvykimas taip pat nesvarbus.')
     },
     {
       id: 'hrd-010', topic: 'priority', ref: 'KET p.154; Annex 1, signs 203, 410',
@@ -187,7 +187,7 @@
       ],
       c: [0, 1],
       why: t('Correct: at a junction regulated by lights you follow the lights, whatever the priority signs say (p.167) – there is no main road at a regulated junction (p.3.14). Both have green, so turning left you give way to oncoming B going straight (p.157). Wrong: the Main road / Give way signs would matter only if the lights were off or flashed yellow.',
-        'Teisinga: reguliuojamoje sankryžoje vadovaujamasi šviesoforu, kad ir kokie būtų pirmumo ženklai (167 p.) – pagrindinio kelio reguliuojamose sankryžose nėra (3.14 p.). Abiem dega žalias, todėl sukdami į kairę praleidžiate priešpriešais tiesiai važiuojantį B (157 p.). Neteisinga: ženklai „Pagrindinis kelias“ ir „Duoti kelią“ būtų svarbūs tik šviesoforui esant išjungtam ar mirksint geltonai.')
+        'Teisinga: reguliuojamoje sankryžoje vadovaujamasi šviesoforu, kad ir kokie būtų pirmumo ženklai (167 p.) – pagrindinio kelio reguliuojamose sankryžose nėra (3.14 p.). Abiem dega žalias, todėl sukdami į kairę praleidžiate priešpriešiais tiesiai važiuojantį B (157 p.). Neteisinga: ženklai „Pagrindinis kelias“ ir „Duoti kelią“ būtų svarbūs tik šviesoforui esant išjungtam ar mirksint geltonai.')
     },
     {
       id: 'hrd-013', topic: 'lights', ref: 'KET p.154, 155, 167',
@@ -236,7 +236,7 @@
         lights: [{ arm: 'S', state: 'green' }, { arm: 'N', state: 'green' }],
         v: [{ id: 'A', arm: 'S', to: 'U', you: true, signal: 'L', n: 2 }, { id: 'B', arm: 'N', to: 'S', color: 'green', n: 1 }]
       },
-      q: t('You have a green circle and want to make a U-turn; oncoming B also has green. Which statements are correct?', 'Jums dega žalias skritulys ir norite apsisukti; priešpriešais važiuojančiam B taip pat žalias. Kurie teiginiai teisingi?'),
+      q: t('You have a green circle and want to make a U-turn; oncoming B also has green. Which statements are correct?', 'Jums dega žalias skritulys ir norite apsisukti; priešpriešiais važiuojančiam B taip pat žalias. Kurie teiginiai teisingi?'),
       a: [
         t('B goes first, then you make the U-turn', 'B važiuoja pirmas, jūs apsisukate po jo'),
         t('A green circle also permits a U-turn', 'Žalias skritulys leidžia ir apsisukti'),
@@ -245,7 +245,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a green circle allows all directions, including a U-turn (p.73.1); making a U-turn you give way to oncoming traffic going straight or right (p.157) and, at a junction with lights, to those moving on green from other directions (p.163.1). Wrong: the U-turn is permitted; starting earlier gives no priority.',
-        'Teisinga: žalias skritulio signalas leidžia eismą visomis kryptimis, taip pat apsisukti (73.1 p.); apsisukdami praleidžiate priešpriešais tiesiai ar į dešinę važiuojančius (157 p.), o šviesoforu reguliuojamoje sankryžoje – ir iš kitų krypčių pagal leidžiamąjį signalą judančius (163.1 p.). Neteisinga: apsisukti leidžiama; ankstesnė manevro pradžia pirmumo nesuteikia.')
+        'Teisinga: žalias skritulio signalas leidžia eismą visomis kryptimis, taip pat apsisukti (73.1 p.); apsisukdami praleidžiate priešpriešiais tiesiai ar į dešinę važiuojančius (157 p.), o šviesoforu reguliuojamoje sankryžoje – ir iš kitų krypčių pagal leidžiamąjį signalą judančius (163.1 p.). Neteisinga: apsisukti leidžiama; ankstesnė manevro pradžia pirmumo nesuteikia.')
     },
     {
       id: 'hrd-016', topic: 'lights', ref: 'KET p.7, 77.3, 166',
@@ -718,7 +718,7 @@
         ],
         hl: ['zebra']
       },
-      q: t('Oncoming truck B has stopped before the crossing. Which statements are correct?', 'Priešpriešais važiuojantis sunkvežimis B sustojo prieš perėją. Kurie teiginiai teisingi?'),
+      q: t('Oncoming truck B has stopped before the crossing. Which statements are correct?', 'Priešpriešiais važiuojantis sunkvežimis B sustojo prieš perėją. Kurie teiginiai teisingi?'),
       a: [
         t('You yield to a pedestrian entering B’s lane', 'Praleidžiate į B juostą žengiantį pėsčiąjį'),
         t('Approach extra carefully – B may hide someone', 'Artėjate ypač atsargiai – B gali užstoti pėsčiąjį'),
@@ -745,13 +745,13 @@
       q: TRUE,
       a: [
         t('You must give way to B on the main road', 'Privalote praleisti pagrindiniu keliu važiuojantį B'),
-        t('You must give way to C, oncoming straight on', 'Privalote praleisti priešpriešais tiesiai važiuojantį C'),
+        t('You must give way to C, oncoming straight on', 'Privalote praleisti priešpriešiais tiesiai važiuojantį C'),
         t('C yields to you, as you both are on minor roads', 'C jus praleidžia, nes abu esate šalutiniuose keliuose'),
         t('Flashing yellow means the right-hand rule applies', 'Mirksint geltonai galioja dešinės rankos taisyklė')
       ],
       c: [0, 1],
       why: t('Correct: flashing yellow means the junction is unregulated (p.73.9), so the signs apply (p.167): you yield to B on the main road (p.154). Between the two secondary-road drivers equal-road rules apply (p.156), so turning left you give way to oncoming C going straight (p.157). Wrong: being on minor roads gives C no duty to yield to a left-turner; the signs, not the right-hand rule, decide here.',
-        'Teisinga: mirksintis geltonas reiškia, kad sankryža nereguliuojama (73.9 p.), todėl galioja ženklai (167 p.): praleidžiate pagrindiniu keliu važiuojantį B (154 p.). Tarp šalutiniais keliais važiuojančių galioja lygiareikšmių kelių taisyklės (156 p.), todėl sukdami į kairę praleidžiate priešpriešais tiesiai važiuojantį C (157 p.). Neteisinga: šalutinis kelias neįpareigoja C praleisti sukančio į kairę; čia sprendžia ženklai, o ne dešinės rankos taisyklė.')
+        'Teisinga: mirksintis geltonas reiškia, kad sankryža nereguliuojama (73.9 p.), todėl galioja ženklai (167 p.): praleidžiate pagrindiniu keliu važiuojantį B (154 p.). Tarp šalutiniais keliais važiuojančių galioja lygiareikšmių kelių taisyklės (156 p.), todėl sukdami į kairę praleidžiate priešpriešiais tiesiai važiuojantį C (157 p.). Neteisinga: šalutinis kelias neįpareigoja C praleisti sukančio į kairę; čia sprendžia ženklai, o ne dešinės rankos taisyklė.')
     },
     {
       id: 'hrd-106', topic: 'priority', ref: 'KET p.3.14, 154',

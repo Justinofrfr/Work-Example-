@@ -31,14 +31,14 @@
       scene: { type: 'x', v: [{ id: 'A', arm: 'S', to: 'L', kind: 'quad', you: true, signal: 'L', n: 2 }, { id: 'B', arm: 'N', to: 'S', color: 'blue', n: 1 }], hl: ['v:B'] },
       q: t('You drive a B1 quadricycle and want to turn left. What must you do?', 'Vairuojate B1 keturratį ir norite sukti į kairę. Ką privalote daryti?'),
       a: [
-        t('Let oncoming B pass, then turn left', 'Praleisti priešpriešais atvažiuojantį B ir tada sukti'),
+        t('Let oncoming B pass, then turn left', 'Praleisti priešpriešiais atvažiuojantį B ir tada sukti'),
         t('Switch on the left indicator in good time', 'Iš anksto įjungti kairiojo posūkio signalą'),
         t('Turn first, as your indicator was on earlier', 'Sukti pirmam, nes signalą įjungėte anksčiau'),
         t('Give way to B only if B also turns right', 'Praleisti B tik tada, jei jis suka į dešinę')
       ],
       c: [0, 1],
       why: t('Correct: turning left you give way to oncoming vehicles going straight or right (p.157), and you must signal before turning (p.82.2). Wrong: an indicator gives no priority (p.87); you give way to B whether it goes straight or turns right.',
-        'Teisinga: sukdami į kairę praleidžiate priešpriešais tiesiai ar į dešinę važiuojančius (157 p.), o prieš sukdami privalote rodyti posūkio signalą (82.2 p.). Neteisinga: signalą rodantis vairuotojas pirmumo neįgyja (87 p.); B praleidžiate ir tada, kai jis važiuoja tiesiai, ir tada, kai suka į dešinę.')
+        'Teisinga: sukdami į kairę praleidžiate priešpriešiais tiesiai ar į dešinę važiuojančius (157 p.), o prieš sukdami privalote rodyti posūkio signalą (82.2 p.). Neteisinga: signalą rodantis vairuotojas pirmumo neįgyja (87 p.); B praleidžiate ir tada, kai jis važiuoja tiesiai, ir tada, kai suka į dešinę.')
     },
     {
       id: 'pri-003', topic: 'priority', ref: 'KET p.157',
@@ -52,7 +52,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a driver turning left gives way to oncoming vehicles going straight or turning right – B turns right, so it goes first. Wrong: B is oncoming, not on your left; you both enter the same road, so you cannot turn at the same time. (KET p.157)',
-        'Teisinga: sukantis į kairę vairuotojas duoda kelią priešpriešais tiesiai ar į dešinę važiuojantiems – B suka į dešinę, todėl važiuoja pirmas. Neteisinga: B artėja ne iš kairės, o priešpriešiais; abu įvažiuojate į tą patį kelią, todėl kartu sukti negalite. (KET 157 p.)')
+        'Teisinga: sukantis į kairę vairuotojas duoda kelią priešpriešiais tiesiai ar į dešinę važiuojantiems – B suka į dešinę, todėl važiuoja pirmas. Neteisinga: B artėja ne iš kairės, o priešpriešiais; abu įvažiuojate į tą patį kelią, todėl kartu sukti negalite. (KET 157 p.)')
     },
     {
       id: 'pri-004', topic: 'priority', ref: 'KET p.155, 157',
@@ -112,7 +112,7 @@
       ],
       c: [0, 1],
       why: t('Correct: you and B are on the main road; turning left you give way to oncoming B going straight (p.157). C is on the secondary road and gives way to both main-road vehicles – your left turn ends in the very lane C wants to use (p.154). Wrong: B does not yield to you – you are oncoming, not on its left; C must yield to you as well, not only to B.',
-        'Teisinga: jūs ir B esate pagrindiniame kelyje; sukdami į kairę praleidžiate priešpriešais tiesiai važiuojantį B (157 p.). C yra šalutiniame kelyje ir duoda kelią abiem pagrindiniu keliu važiuojantiems – jūsų posūkis baigiasi toje juostoje, kuria nori važiuoti C (154 p.). Neteisinga: B jums kelio neduoda – esate priešpriešais, o ne jo kairėje; C privalo praleisti ir jus, ne tik B.')
+        'Teisinga: jūs ir B esate pagrindiniame kelyje; sukdami į kairę praleidžiate priešpriešiais tiesiai važiuojantį B (157 p.). C yra šalutiniame kelyje ir duoda kelią abiem pagrindiniu keliu važiuojantiems – jūsų posūkis baigiasi toje juostoje, kuria nori važiuoti C (154 p.). Neteisinga: B jums kelio neduoda – esate priešpriešiais, o ne jo kairėje; C privalo praleisti ir jus, ne tik B.')
     },
     {
       id: 'pri-009', topic: 'priority', ref: 'KET p.154, 157',
@@ -121,7 +121,7 @@
       a: [O('B', 'A', 'C'), O('A', 'B', 'C'), O('B', 'C', 'A'), O('A+B', 'C')],
       c: 0,
       why: t('B, A, C: C is on the secondary road and waits for both main-road vehicles. On the main road you turn left and must give way to oncoming B turning right (p.157). A, B, C and “A and B together” ignore p.157 (you both enter the same road); B, C, A lets the secondary-road C go before you. (KET p.154, 157)',
-        'B, A, C: C yra šalutiniame kelyje ir laukia abiejų pagrindiniu keliu važiuojančių. Pagrindiniame kelyje jūs sukate į kairę ir privalote praleisti priešpriešais į dešinę sukantį B (157 p.). A, B, C ir „A ir B kartu“ pažeidžia 157 p. (abu įvažiuojate į tą patį kelią); B, C, A praleistų šalutinio kelio C anksčiau už jus. (KET 154, 157 p.)')
+        'B, A, C: C yra šalutiniame kelyje ir laukia abiejų pagrindiniu keliu važiuojančių. Pagrindiniame kelyje jūs sukate į kairę ir privalote praleisti priešpriešiais į dešinę sukantį B (157 p.). A, B, C ir „A ir B kartu“ pažeidžia 157 p. (abu įvažiuojate į tą patį kelią); B, C, A praleistų šalutinio kelio C anksčiau už jus. (KET 154, 157 p.)')
     },
     {
       id: 'pri-010', topic: 'priority', ref: 'KET Annex 1, sign 204',
@@ -186,7 +186,7 @@
       a: [O('A+C', 'B'), O('A', 'B', 'C'), O('A+B', 'C'), O('C', 'A', 'B')],
       c: 0,
       why: t('A and C together, then B: you are on the main road. C turns right without crossing your path, so it can go with you. B turns left across your path, and between the two secondary-road drivers B must give way to oncoming C turning right (p.156, 157). A, B, C and “A and B together” let B go before C; C, A, B makes the main-road driver wait needlessly. (KET p.154)',
-        'A ir C kartu, tada B: jūs esate pagrindiniame kelyje. C suka į dešinę nekirsdamas jūsų trajektorijos, todėl gali važiuoti kartu su jumis. B suka į kairę per jūsų kelią, o tarp šalutinio kelio vairuotojų B privalo praleisti priešpriešais į dešinę sukantį C (156, 157 p.). A, B, C ir „A ir B kartu“ praleistų B anksčiau už C; C, A, B be reikalo verstų laukti pagrindiniu keliu važiuojantį. (KET 154 p.)')
+        'A ir C kartu, tada B: jūs esate pagrindiniame kelyje. C suka į dešinę nekirsdamas jūsų trajektorijos, todėl gali važiuoti kartu su jumis. B suka į kairę per jūsų kelią, o tarp šalutinio kelio vairuotojų B privalo praleisti priešpriešiais į dešinę sukantį C (156, 157 p.). A, B, C ir „A ir B kartu“ praleistų B anksčiau už C; C, A, B be reikalo verstų laukti pagrindiniu keliu važiuojantį. (KET 154 p.)')
     },
     {
       id: 'pri-015', topic: 'priority', ref: 'KET p.155',
@@ -209,7 +209,7 @@
       a: [O('C', 'A', 'B'), O('A', 'C', 'B'), O('C+B', 'A'), O('A+B', 'C')],
       c: 0,
       why: t('C, A, B: C turns right into your lane from your right, so you wait for C. B turns left and must give way to you, the oncoming vehicle going straight (p.157). “C and B together” is tempting because C and B do not cross, but B must still wait for you. A, C, B ignores the right-hand rule. (KET p.155, 157)',
-        'C, A, B: C iš jūsų dešinės suka į dešinę į jūsų juostą, todėl laukiate C. B suka į kairę ir privalo praleisti jus – priešpriešais tiesiai važiuojantį (157 p.). „C ir B kartu“ vilioja, nes C ir B trajektorijos nesikerta, tačiau B vis tiek turi laukti jūsų. A, C, B pažeidžia dešinės rankos taisyklę. (KET 155, 157 p.)')
+        'C, A, B: C iš jūsų dešinės suka į dešinę į jūsų juostą, todėl laukiate C. B suka į kairę ir privalo praleisti jus – priešpriešiais tiesiai važiuojantį (157 p.). „C ir B kartu“ vilioja, nes C ir B trajektorijos nesikerta, tačiau B vis tiek turi laukti jūsų. A, C, B pažeidžia dešinės rankos taisyklę. (KET 155, 157 p.)')
     },
     {
       id: 'pri-017', topic: 'priority', ref: 'KET p.86; Annex 1, signs 203, 410',
@@ -581,14 +581,14 @@
       },
       q: t('You turn left off the road into a courtyard. To whom must you give way?', 'Iš kelio sukate į kairę į kiemą. Kam privalote duoti kelią?'),
       a: [
-        t('Vehicle B coming towards you', 'Priešpriešais važiuojančiam B'),
+        t('Vehicle B coming towards you', 'Priešpriešiais važiuojančiam B'),
         t('The pedestrian on the pavement', 'Šaligatviu einančiam pėsčiajam'),
         t('Nobody – a yard is not a junction', 'Niekam – kiemas nėra sankryža'),
         t('Only B; the pedestrian must wait', 'Tik B; pėsčiasis turi palaukti')
       ],
       c: [0, 1],
       why: t('Correct: leaving the road a driver gives way to vehicles travelling on it (p.103), so oncoming B goes first; leaving the road into an adjacent territory you also let through pedestrians whose path you cross (p.27). Wrong: these duties apply exactly because you leave the road – a junction is not needed; the pedestrian has priority over you here.',
-        'Teisinga: išvažiuodamas iš kelio vairuotojas duoda kelią juo važiuojančioms transporto priemonėms (103 p.), todėl priešpriešais važiuojantis B pirmas; išvažiuodami į šalia kelio esančią teritoriją taip pat praleidžiate pėsčiuosius, kurių judėjimo kryptį kertate (27 p.). Neteisinga: šios pareigos galioja būtent išvažiuojant iš kelio – sankryžos nereikia; pėsčiasis čia turi pirmumą prieš jus.')
+        'Teisinga: išvažiuodamas iš kelio vairuotojas duoda kelią juo važiuojančioms transporto priemonėms (103 p.), todėl priešpriešiais važiuojantis B pirmas; išvažiuodami į šalia kelio esančią teritoriją taip pat praleidžiate pėsčiuosius, kurių judėjimo kryptį kertate (27 p.). Neteisinga: šios pareigos galioja būtent išvažiuojant iš kelio – sankryžos nereikia; pėsčiasis čia turi pirmumą prieš jus.')
     },
     {
       id: 'pri-103', topic: 'priority', ref: 'KET p.3.14, 154, 156, 157',
@@ -606,7 +606,7 @@
       a: [V('B'), V('C'), V('D')],
       c: [0, 2],
       why: t('B and D – yes: they drive on asphalt, which is the main road with respect to gravel (p.3.14), so you yield to B (it crosses your path, even from the left) and to D (it turns right into the lane you are heading for) (p.154). C – no: you and C are both on gravel, i.e. equal; C turns left and must give way to you, the oncoming vehicle going straight (p.156, 157).',
-        'B ir D – taip: jie važiuoja asfaltu, kuris yra pagrindinis žvyrkelio atžvilgiu (3.14 p.), todėl praleidžiate B (jis kerta jūsų kelią, nors ir iš kairės) ir D (jis suka į dešinę į juostą, į kurią važiuojate jūs) (154 p.). C – ne: jūs ir C abu žvyrkelyje, t. y. lygiaverčiai; C suka į kairę ir privalo praleisti jus – priešpriešais tiesiai važiuojantį (156, 157 p.).')
+        'B ir D – taip: jie važiuoja asfaltu, kuris yra pagrindinis žvyrkelio atžvilgiu (3.14 p.), todėl praleidžiate B (jis kerta jūsų kelią, nors ir iš kairės) ir D (jis suka į dešinę į juostą, į kurią važiuojate jūs) (154 p.). C – ne: jūs ir C abu žvyrkelyje, t. y. lygiaverčiai; C suka į kairę ir privalo praleisti jus – priešpriešiais tiesiai važiuojantį (156, 157 p.).')
     },
     {
       id: 'pri-104', topic: 'priority', ref: 'KET p.154, 157',
@@ -684,7 +684,7 @@
       ],
       c: [0, 1],
       why: t('Correct: a driver making a U-turn, like one turning left, gives way to oncoming vehicles going straight or turning right (p.157), so B goes first; C comes from your left and its path crosses yours, so C yields to you (p.155). Wrong: B’s right turn does not lose priority to a U-turn; going straight gives C no priority over a vehicle on its right.',
-        'Teisinga: apsisukantis vairuotojas, kaip ir sukantis į kairę, duoda kelią priešpriešais tiesiai ar į dešinę važiuojantiems (157 p.), todėl B pirmas; C atvažiuoja iš jūsų kairės ir jo trajektorija kertasi su jūsų, todėl C praleidžia jus (155 p.). Neteisinga: B, sukdamas į dešinę, pirmumo prieš apsisukantį nepraranda; važiavimas tiesiai C pirmumo prieš dešinėje esantį nesuteikia.')
+        'Teisinga: apsisukantis vairuotojas, kaip ir sukantis į kairę, duoda kelią priešpriešiais tiesiai ar į dešinę važiuojantiems (157 p.), todėl B pirmas; C atvažiuoja iš jūsų kairės ir jo trajektorija kertasi su jūsų, todėl C praleidžia jus (155 p.). Neteisinga: B, sukdamas į dešinę, pirmumo prieš apsisukantį nepraranda; važiavimas tiesiai C pirmumo prieš dešinėje esantį nesuteikia.')
     }
   ]);
 })();
