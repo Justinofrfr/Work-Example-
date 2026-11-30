@@ -7,7 +7,7 @@
       scene: { type: 'view', center: 'broken', signs: [{ s: ['plate:KAUNAS'], side: 'right', t: 0.45, size: 90 }], caption: t('Settlement start · no speed sign', 'Gyvenvietės pradžia · greičio ženklo nėra') },
       q: t('You have just entered a settlement. There are no speed limit signs. Which statements are correct?', 'Ką tik įvažiavote į gyvenvietę. Greičio ribojimo ženklų nėra. Kurie teiginiai teisingi?'),
       a: [
-        t('All vehicles here may go at most 50 km/h', 'Visoms transporto priemonėms čia – ne daugiau kaip 50 km/h'),
+        t('All vehicles here may go at most 50 km/h, novices too', 'Visoms transporto priemonėms čia – ne daugiau kaip 50 km/h'),
         t('A novice driver here may go at most 40 km/h', 'Pradedančiajam vairuotojui čia – ne daugiau kaip 40 km/h'),
         t('In a car park here the limit is 20 km/h', 'Stovėjimo aikštelėje čia – ne daugiau kaip 20 km/h'),
         t('On a two-lane street here the limit is 60 km/h', 'Gatvėje su dviem juostomis – ne daugiau kaip 60 km/h')
@@ -90,9 +90,9 @@
       scene: { type: 'signs', signs: [['residential'], ['parking']] },
       q: t('In which places is the maximum speed 20 km/h for all vehicles?', 'Kuriose vietose visoms transporto priemonėms leidžiama važiuoti ne didesniu kaip 20 km/h greičiu?'),
       a: [
-        t('In a residential zone', 'Gyvenamojoje zonoje'),
-        t('In a car park (parking area)', 'Stovėjimo aikštelėje'),
-        t('In a yard of apartment blocks', 'Daugiabučių namų kieme'),
+        t('In a residential zone', 'Pažymėtoje gyvenamojoje zonoje'),
+        t('In a car park (parking area)', 'Automobilių stovėjimo aikštelėje'),
+        t('In the yard of a block of flats', 'Daugiabučių gyvenamųjų namų kieme'),
         t('On a street with a bus lane', 'Gatvėje su autobusų juosta')
       ],
       c: [0, 1, 2],
@@ -101,10 +101,10 @@
     },
     {
       id: 'spd-010', topic: 'speed',
-      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 150, to: 'S' }, { id: 'B', x: 330, to: 'S', color: 'green' }], items: [{ type: 'dim', x1: 178, x2: 305, y: 280, text: '70 km/h · ? m' }] },
+      scene: { type: 'road', center: 'broken', town: false, v: [{ id: 'A', you: true, x: 150, to: 'S' }, { id: 'B', x: 330, to: 'S', color: 'green' }], items: [{ type: 'dim', x1: 178, x2: 305, y: 280, text: '? m' }, { type: 'text', x: 300, y: 40, text: 'A: 70 km/h', w: 110 }] },
       q: t('You drive at 70 km/h behind car B. Which statements about the distance match KET?', 'Važiuojate 70 km/h greičiu paskui automobilį B. Kurie teiginiai apie atstumą atitinka KET?'),
       a: [
-        t('Keep at least the distance covered in 2 seconds', 'Laikytis bent per 2 sekundes nuvažiuojamo atstumo'),
+        t('Keep at least the distance covered in two seconds', 'Laikytis bent per dvi sekundes nuvažiuojamo atstumo'),
         t('At 70 km/h keep at least about 35 m', 'Važiuojant 70 km/h – ne mažiau kaip apie 35 m'),
         t('At 70 km/h keep at least about 70 m', 'Važiuojant 70 km/h – ne mažiau kaip apie 70 m'),
         t('Keep at least the distance covered in 1 second', 'Laikytis bent per 1 sekundę nuvažiuojamo atstumo')
@@ -157,7 +157,7 @@
       a: [
         t('The maximum speed is 20 km/h', 'Leidžiama važiuoti ne greičiau kaip 20 km/h'),
         t('Overtaking other vehicles is forbidden', 'Lenkti kitas transporto priemones draudžiama'),
-        t('Pedestrians must give way to cars', 'Pėstieji privalo praleisti automobilius'),
+        t('Pedestrians must give way to moving cars', 'Pėstieji privalo praleisti važiuojančius automobilius'),
         t('The maximum speed is 30 km/h', 'Leidžiama važiuoti ne greičiau kaip 30 km/h')
       ],
       c: [0, 1],
@@ -198,9 +198,9 @@
       id: 'spd-104', topic: 'speed',
       scene: { type: 'road', lanes: [2, 2], center: 'double', town: false, v: [{ id: 'A', x: 330, lane: 1, to: 'S', color: 'green' }, { id: 'B', you: true, x: 200, lane: 0, to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Greitkelis / expressway · gegužė / May', w: 290 }], caption: t('A – experienced · B – novice (both in cars)', 'A – patyręs · B – pradedantysis (abu automobiliais)') },
       q: t('In May, an experienced driver (A) and a novice driver (B) drive cars on an expressway. What are their maximum speeds?', 'Gegužės mėnesį greitkeliu automobiliais važiuoja patyręs vairuotojas (A) ir pradedantysis vairuotojas (B). Kokie jų didžiausi leistini greičiai?'),
-      a: [t('A – 120 km/h, B – 90 km/h', 'A – 120 km/h, B – 90 km/h'), t('A – 130 km/h, B – 100 km/h', 'A – 130 km/h, B – 100 km/h'), t('A – 110 km/h, B – 90 km/h', 'A – 110 km/h, B – 90 km/h'), t('A – 120 km/h, B – 100 km/h', 'A – 120 km/h, B – 100 km/h')],
+      a: [t('A – 120 km/h, B – 90 km/h', 'A – 120 km/h, B – 90 km/h'), t('A – 130 km/h, B – 100 km/h', 'A – 130 km/h, B – 100 km/h'), t('A – 110 km/h, B – 90 km/h', 'A – 110 km/h, B – 90 km/h'), t('A – 120 km/h, B – 80 km/h', 'A – 120 km/h, B – 80 km/h')],
       c: 0,
-      why: t('“A – 120, B – 90” is correct: on expressways cars may go 120 km/h in April–October (p.131.1) and novices 90 km/h (p.131.2). 130/100 km/h are motorway limits, not expressway ones. 110 km/h is the expressway limit only in November–March. 100 km/h is the novice motorway limit.', '„A – 120, B – 90“ – teisinga: greitkeliuose balandžio–spalio mėn. automobiliais leidžiama 120 km/h (p.131.1), pradedantiesiems – 90 km/h (p.131.2). 130/100 km/h – automagistralių, o ne greitkelių ribos. 110 km/h greitkelyje taikoma tik lapkričio–kovo mėn. 100 km/h – pradedančiųjų riba automagistralėje.'),
+      why: t('“A – 120, B – 90” is correct: on expressways cars may go 120 km/h in April–October (p.131.1) and novices 90 km/h (p.131.2). 130/100 km/h are motorway limits, not expressway ones. 110 km/h is the expressway limit only in November–March. 100 km/h is the novice motorway limit, 80 km/h the novice limit on ordinary asphalt roads.', '„A – 120, B – 90“ – teisinga: greitkeliuose balandžio–spalio mėn. automobiliais leidžiama 120 km/h (p.131.1), pradedantiesiems – 90 km/h (p.131.2). 130/100 km/h – automagistralių, o ne greitkelių ribos. 110 km/h greitkelyje taikoma tik lapkričio–kovo mėn. 100 km/h – pradedančiųjų riba automagistralėje, 80 km/h – pradedančiųjų riba įprastame asfaltuotame kelyje.'),
       ref: 'KET p.131.1, p.131.2'
     },
     {

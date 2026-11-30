@@ -198,10 +198,10 @@ KET.define('Signs', [], () => {
     noEntry: ['No entry', 'Įvažiuoti draudžiama'],
     noVehicles: ['Road closed to all vehicles', 'Eismas draudžiamas'],
     noOvertake: ['No overtaking', 'Lenkti draudžiama'],
-    noOvertakeEnd: ['End of no-overtaking zone', 'Draudimo lenkti zonos pabaiga'],
-    speed: ['Maximum speed limit', 'Didžiausio greičio apribojimas'],
-    speedEnd: ['End of speed limit', 'Greičio apribojimo pabaiga'],
-    endAll: ['End of all restrictions', 'Visų draudimų pabaiga'],
+    noOvertakeEnd: ['End of no-overtaking', 'Lenkimo draudimo pabaiga'],
+    speed: ['Speed limit', 'Ribotas greitis'],
+    speedEnd: ['End of speed limit', 'Greičio ribojimo pabaiga'],
+    endAll: ['End of all restrictions', 'Apribojimų pabaiga'],
     noStop: ['No stopping', 'Sustoti draudžiama'],
     noPark: ['No parking', 'Stovėti draudžiama'],
     noLeft: ['No left turn', 'Sukti į kairę draudžiama'],
@@ -215,8 +215,8 @@ KET.define('Signs', [], () => {
     aheadOrRight: ['Ahead or right', 'Važiuoti tiesiai arba į dešinę'],
     aheadOrLeft: ['Ahead or left', 'Važiuoti tiesiai arba į kairę'],
     keepRight: ['Pass on the right', 'Apvažiuoti kliūtį iš dešinės'],
-    roundabout: ['Roundabout', 'Žiedinė sankryža'],
-    oneWay: ['One-way road', 'Vienos krypties kelias'],
+    roundabout: ['Roundabout (traffic circulates)', 'Eismas ratu'],
+    oneWay: ['One-way traffic', 'Vienpusis eismas'],
     pedCrossing: ['Pedestrian crossing', 'Pėsčiųjų perėja'],
     parking: ['Parking', 'Stovėjimo aikštelė'],
     deadEnd: ['Dead end', 'Akligatvis'],
@@ -224,7 +224,7 @@ KET.define('Signs', [], () => {
     residential: ['Residential zone', 'Gyvenamoji zona'],
     residentialEnd: ['End of residential zone', 'Gyvenamosios zonos pabaiga'],
     motorway: ['Motorway', 'Automagistralė'],
-    busLane: ['Bus lane', 'Juosta maršrutiniams transporto priemonėms'],
+    busLane: ['Bus lane', 'Eismo juosta maršrutiniam transportui'],
     w_minor: ['Crossroads with a minor road', 'Sankryža su šalutiniu keliu'],
     w_minorR: ['Side road on the right', 'Šalutinio kelio prijungimas iš dešinės'],
     w_minorL: ['Side road on the left', 'Šalutinio kelio prijungimas iš kairės'],
@@ -254,7 +254,7 @@ KET.define('Signs', [], () => {
   };
 
   function svg(spec, size = 60) {
-    const [key, arg] = String(spec).split(':');
+    const str = String(spec); const i = str.indexOf(':'); const key = i < 0 ? str : str.slice(0, i); const arg = i < 0 ? undefined : str.slice(i + 1);
     const fn = defs[key];
     if (!fn) return `<circle r="26" fill="#ccc"/><text y="5" text-anchor="middle" font-size="12">?</text>`;
     const scale = size / 60;
@@ -266,7 +266,7 @@ KET.define('Signs', [], () => {
   }
 
   function name(spec, lang) {
-    const [key, arg] = String(spec).split(':');
+    const str = String(spec); const i = str.indexOf(':'); const key = i < 0 ? str : str.slice(0, i); const arg = i < 0 ? undefined : str.slice(i + 1);
     const n = names[key];
     if (!n) return key;
     const label = lang === 'lt' ? n[1] : n[0];
