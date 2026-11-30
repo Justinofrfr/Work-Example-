@@ -31,8 +31,8 @@
       },
       q: TRUE,
       a: [
-        t('A and C may go together – their paths do not cross', 'A ir C gali važiuoti kartu – jų trajektorijos nesikerta'),
-        t('B must wait until C has passed', 'B privalo palaukti, kol pravažiuos C'),
+        t('A and C may go together – paths do not cross', 'A ir C gali važiuoti kartu – jų trajektorijos nesikerta'),
+        t('B must wait until car C has driven past', 'B privalo palaukti, kol pravažiuos C'),
         t('A must let C go first, as C is on A’s right', 'A privalo pirmiau praleisti C, nes C yra dešinėje'),
         t('B may go together with A, as B goes straight', 'B gali važiuoti kartu su A, nes važiuoja tiesiai')
       ],
@@ -70,7 +70,7 @@
         ]
       },
       q: t('You are leaving a yard and turning left. To which vehicles must you give way?', 'Išvažiuojate iš kiemo ir sukate į kairę. Kurioms transporto priemonėms privalote duoti kelią?'),
-      a: [V('B'), V('C'), t('None – the right-hand rule applies', 'Nė vienai – galioja dešinės taisyklė')],
+      a: [t('Car B, coming from the left', 'B, atvažiuojančiai iš kairės'), t('Car C, coming from the right', 'C, atvažiuojančiai iš dešinės'), t('Neither – you turn as on equal roads', 'Nė vienai – sukate kaip lygiareikšmiais keliais')],
       c: [0, 1],
       why: t('B and C – yes: a driver entering the road from an adjacent territory (yard, car park, petrol station) gives way to all vehicles on that road, from whichever side (p.102), and to pedestrians whose path he crosses (p.27). “None” – no: the right-hand rule does not apply when leaving a yard.',
         'B ir C – taip: įvažiuodamas į kelią iš šalia esančios teritorijos (kiemo, aikštelės, degalinės), vairuotojas duoda kelią visoms juo važiuojančioms transporto priemonėms, nesvarbu, iš kurios pusės (102 p.), ir pėstiesiems, kurių kryptį kerta (27 p.). „Nė vienai“ – ne: išvažiuojant iš kiemo dešinės rankos taisyklė netaikoma.')
@@ -87,7 +87,7 @@
         caption: cap('No signs · C: cyclist crossing the road you turn into', 'Ženklų nėra · C: dviratininkas kerta kelią, į kurį sukate')
       },
       q: t('You turn left. To whom must you give way?', 'Sukate į kairę. Kam privalote duoti kelią?'),
-      a: [t('Oncoming car B', 'Priešpriešiais važiuojančiam B'), t('Cyclist C', 'Dviratininkui C'), t('Nobody – you entered first', 'Niekam – įvažiavote pirmas')],
+      a: [t('Car B coming towards you', 'Priešpriešais važiuojančiam B'), t('Cyclist C crossing the road', 'Kelią kertančiam dviratininkui C'), t('Nobody – you entered first', 'Niekam – įvažiavote pirmas')],
       c: [0, 1],
       why: t('B – yes: turning left you give way to oncoming vehicles going straight (p.157). Cyclist C – yes: turning, you give way to cyclists and others crossing the road you turn into (p.158). “Nobody” – no: entering first gives no priority.',
         'B – taip: sukdami į kairę praleidžiate priešpriešais tiesiai važiuojančius (157 p.). Dviratininkas C – taip: sukdami praleidžiate dviratininkus ir kitus, kertančius kelią, į kurį sukate (158 p.). „Niekam“ – ne: pirmas įvažiavimas pirmumo nesuteikia.')
@@ -180,7 +180,7 @@
       },
       q: t('The lights work. Your road has a Main road sign, B’s a Give way sign. You turn left. Which statements are correct?', 'Šviesoforai veikia. Jūsų kelyje – ženklas „Pagrindinis kelias“, B kelyje – „Duoti kelią“. Sukate į kairę. Kurie teiginiai teisingi?'),
       a: [
-        t('B goes first, then you turn', 'B važiuoja pirmas, jūs sukate po jo'),
+        t('B goes first, and only then do you turn', 'B važiuoja pirmas, jūs sukate po jo'),
         t('While the lights work, the signs do not count', 'Kol šviesoforai veikia, ženklai negalioja'),
         t('You go first, as you are on the main road', 'Važiuojate pirmas, nes esate pagrindiniame kelyje'),
         t('B yields, as its road has a Give way sign', 'B jus praleidžia dėl ženklo „Duoti kelią“')
@@ -345,8 +345,8 @@
       a: [
         t('Where the yellow line ends', 'Ten, kur baigiasi geltona linija'),
         t('Only at the next intersection', 'Tik artimiausioje sankryžoje'),
-        t('25 m after the sign', 'Už 25 m nuo ženklo'),
-        t('50 m after the sign', 'Už 50 m nuo ženklo')
+        t('25 m after the sign itself', 'Praėjus 25 m nuo ženklo'),
+        t('50 m after the sign itself', 'Praėjus 50 m nuo ženklo')
       ],
       c: 0,
       why: t('Where the line ends: sign 332 used with marking 1.4 applies to the end of that line (Annex 1, sign 332). Wrong: the “nearest intersection” rule is for the sign used alone; KET has no 25 m or 50 m rule for this sign.',
@@ -357,7 +357,7 @@
       scene: { type: 'signs', signs: [['noEntry']] },
       q: t('Who may drive past this sign?', 'Kas gali važiuoti pro šį ženklą?'),
       a: [
-        t('Route vehicles (public transport)', 'Maršrutinis transportas'),
+        t('Route vehicles (public transport)', 'Maršrutinės transporto priemonės'),
         t('Service vehicles of the zone', 'Aptarnaujantysis transportas'),
         t('Mopeds and light quadricycles', 'Mopedai ir lengvieji keturračiai'),
         t('Cars with a “Disabled” badge', 'Automobiliai su ženklu „Asmuo su negalia“')
@@ -683,7 +683,7 @@
       scene: { type: 'x', lights: [{ arm: 'S', state: 'green' }], controller: { face: 'S', pose: 'forward' }, v: [{ id: 'A', arm: 'S', to: 'S', you: true }], hl: ['controller'], caption: cap('Your light: green · controller: right arm forward, chest towards you', 'Jums žalias · reguliuotojas: dešinė ranka į priekį, krūtine į jus') },
       q: TRUE,
       a: [
-        t('You may only turn right', 'Galite važiuoti tik į dešinę'),
+        t('You may only turn right from here', 'Iš čia galite važiuoti tik į dešinę'),
         t('Pedestrians may cross behind his back', 'Pėstieji gali eiti už jo nugaros'),
         t('You may go straight on the green light', 'Galite važiuoti tiesiai pagal žalią'),
         t('From his right side all directions are open', 'Iš jo dešiniojo šono – visomis kryptimis')

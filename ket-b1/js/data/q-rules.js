@@ -458,7 +458,7 @@
     },
     {
       id: 'rul-101', topic: 'rules',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, kind: 'quad', x: 220, lane: 1, to: 'S' }, { kind: 'bus', x: 400, lane: 1, to: 'S' }, { x: 300, lane: 0, color: 'grey', to: 'S' }], items: [{ type: 'sign', x: 90, s: ['busLane'] }, { type: 'text', x: 470, y: 292, text: 'A+', w: 50 }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, kind: 'quad', x: 220, lane: 0, to: 'S' }, { kind: 'bus', x: 400, lane: 0, to: 'S' }, { x: 300, lane: 1, color: 'grey', to: 'S' }], items: [{ type: 'sign', x: 90, s: ['busLane'] }, { type: 'text', x: 520, y: 292, text: 'A+', w: 50 }] },
       q: t('A bus lane is marked with the “A+” symbol. Which of these may drive in it?', 'Eismo juosta maršrutiniam transportui pažymėta simboliu „A+“. Kurie iš šių gali ja važiuoti?'),
       a: [
         t('A light quadricycle', 'Lengvasis keturratis'),
@@ -528,7 +528,7 @@
     },
     {
       id: 'rul-106', topic: 'rules',
-      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, x: 200, lane: 1, signal: 'R', to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Labai intensyvus eismas / very heavy traffic', w: 290 }] },
+      scene: { type: 'road', lanes: [2, 1], center: 'solid', v: [{ id: 'A', you: true, x: 220, lane: 1, signal: 'R', to: 'S' }, { x: 120, lane: 1, color: 'grey' }, { x: 330, lane: 1, color: 'green' }, { x: 440, lane: 1, color: 'blue' }, { x: 170, lane: 0, color: 'grey' }, { x: 280, lane: 0, color: 'yellow' }, { x: 390, lane: 0, color: 'green' }, { x: 500, lane: 0, color: 'blue' }], items: [{ type: 'text', x: 300, y: 40, text: 'Labai intensyvus eismas / very heavy traffic', w: 290 }] },
       q: t('Traffic is very heavy and all lanes are occupied. When may you change lanes?', 'Eismas labai intensyvus, visos eismo juostos užimtos. Kada galite keisti eismo juostą?'),
       a: [
         t('Only when you need to turn, U-turn or stop', 'Tik prireikus pasukti, apsisukti ar sustoti'),
