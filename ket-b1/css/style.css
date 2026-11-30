@@ -153,6 +153,12 @@ h3 { font-size: 1.02rem; }
 .fact { display: flex; gap: .7rem; align-items: center; background: var(--card); border: 1px solid var(--line); padding: .9rem 1rem; border-radius: 14px; }
 .fact i { font-style: normal; font-size: 1.4rem; }
 
+/* ---------- exam station ---------- */
+.station { max-width: 520px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.4rem; box-shadow: var(--shadow); display: grid; gap: .1rem; margin: 1.2rem 0; }
+.st-row { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px dashed var(--line); }
+.st-row span { color: var(--muted); }
+.station .btn { margin-top: 1rem; }
+
 /* ---------- quiz ---------- */
 .qbar { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .badge { padding: .35rem .75rem; border-radius: 99px; font-weight: 800; font-size: .8rem; letter-spacing: .02em; }

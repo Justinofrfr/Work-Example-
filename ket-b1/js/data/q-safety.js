@@ -111,7 +111,7 @@
     },
     {
       id: 'saf-013', topic: 'safety',
-      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, dir: 'E', to: 'S' }], items: [{ type: 'text', x: 300, y: 40, text: 'Atbulomis kieme / reversing in a car park', w: 270 }] },
+      scene: { type: 'road', center: 'broken', v: [{ id: 'A', you: true, x: 300, dir: 'E', signal: 'H' }], items: [{ type: 'text', x: 300, y: 40, text: 'Atbulomis kieme / reversing in a car park', w: 270 }] },
       q: t('In a settlement, when may the driver go without a seat belt?', 'Kada gyvenvietėje vairuotojui leidžiama neužsisegti saugos diržo?'),
       a: [t('When driving slower than 30 km/h', 'Važiuojant lėčiau nei 30 km/h'), t('When reversing or driving in a car park', 'Važiuojant atbulomis arba stovėjimo aikštelėse'), t('On short trips under 1 km', 'Trumpose kelionėse iki 1 km')],
       c: 1,

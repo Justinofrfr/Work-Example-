@@ -194,8 +194,15 @@ KET.define('App', ['Config', 'I18n', 'Store', 'Session', 'Scene', 'Fx', 'Guide',
         <section class="setup exam-intro">
           <h1>⏱️ ${t('examTitle')}</h1>
           <p class="muted">${t('examDesc')}</p>
-          <div class="facts">${Guide.facts.slice(0, 4).map((f) => `<div class="fact"><i>${f.icon}</i><span>${pick(f)}</span></div>`).join('')}</div>
-          <div class="setup-go"><button class="btn primary big" id="go">${t('startExam')} →</button></div>
+          <div class="station">
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Testavimo vieta' : 'Test station'}</span><b>${I18n.lang === 'lt' ? 'Treniruočių vieta Nr. 1' : 'Practice seat No. 1'}</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Kategorija' : 'Category'}</span><b>B1</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Testo kalba' : 'Test language'}</span><b>${I18n.lang === 'lt' ? 'Lietuvių' : 'English'}</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Klausimų / laikas' : 'Questions / time'}</span><b>${Config.exam.questionCount} / ${Config.exam.questionCount * Config.exam.secondsPerQuestion / 60} min</b></div>
+            <div class="st-row"><span>${I18n.lang === 'lt' ? 'Leistina klaidų' : 'Mistakes allowed'}</span><b>${Config.exam.questionCount - Math.ceil(Config.exam.questionCount * Config.exam.passRatio)}</b></div>
+            <button class="btn primary big" id="go">${I18n.lang === 'lt' ? 'Pradėkite egzaminą' : 'Start the exam'} →</button>
+          </div>
+          <div class="facts">${Guide.facts.slice(3, 6).map((f) => `<div class="fact"><i>${f.icon}</i><span>${pick(f)}</span></div>`).join('')}</div>
           <p class="muted small">${t('keys')}</p>
           <p class="muted small">${t('disclaimer')} <a href="https://www.eregitra.lt/public-egzis/" target="_blank" rel="noopener">${t('officialMock')} ↗</a></p>
         </section>`;

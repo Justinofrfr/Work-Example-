@@ -12,7 +12,7 @@
     },
     {
       id: 'veh-002', topic: 'vehicle',
-      scene: { type: 'illus', name: 'alcohol', val: '0.00 ‰', label: t('Novice driver', 'Pradedantysis vairuotojas') },
+      scene: { type: 'illus', name: 'alcohol', val: '? ‰', label: t('Novice driver', 'Pradedantysis vairuotojas') },
       q: t('What blood alcohol level is allowed for a novice driver?', 'Koks girtumo laipsnis leidžiamas pradedančiajam vairuotojui?'),
       a: pm('0', '0.2', '0.4'), c: 0,
       why: t('For novice drivers any level above 0 ‰ counts as drunk. Not a single drink before driving.', 'Pradedantiesiems vairuotojams bet koks girtumas daugiau kaip 0 ‰ laikomas neblaivumu.'),
@@ -46,7 +46,8 @@
     },
     {
       id: 'veh-006', topic: 'vehicle',
-      scene: { type: 'illus', name: 'calendar', from: 'IV|10', to: 'X|31', label: t('Studded tyres?', 'Dygliuotos padangos?') },
+      scene: { type: 'illus', name: 'calendar', from: '?|?', to: '?|?', label: t('Studded tyres?', 'Dygliuotos padangos?') },
+      explainScene: { type: 'illus', name: 'calendar', from: 'IV|10', to: 'X|31', label: t('Studded tyres?', 'Dygliuotos padangos?') },
       q: t('During which period is it forbidden to drive with studded tyres?', 'Kuriuo laikotarpiu draudžiama eksploatuoti transporto priemones su dygliuotomis padangomis?'),
       a: [t('From 10 April to 31 October', 'Nuo balandžio 10 d. iki spalio 31 d.'), t('From 1 March to 30 November', 'Nuo kovo 1 d. iki lapkričio 30 d.'), t('From 1 May to 30 September', 'Nuo gegužės 1 d. iki rugsėjo 30 d.')],
       c: 0,
@@ -55,7 +56,8 @@
     },
     {
       id: 'veh-007', topic: 'vehicle',
-      scene: { type: 'illus', name: 'calendar', from: 'XI|10', to: 'III|31', label: t('Summer tyres on a car?', 'Vasarinės padangos automobiliui?') },
+      scene: { type: 'illus', name: 'calendar', from: '?|?', to: '?|?', label: t('Summer tyres on a car?', 'Vasarinės padangos automobiliui?') },
+      explainScene: { type: 'illus', name: 'calendar', from: 'XI|10', to: 'III|31', label: t('Summer tyres on a car?', 'Vasarinės padangos automobiliui?') },
       q: t('When is it forbidden to drive a car with summer tyres?', 'Kada draudžiama eksploatuoti automobilį su vasarinėmis padangomis?'),
       a: [t('From 10 November to 31 March', 'Nuo lapkričio 10 d. iki kovo 31 d.'), t('From 1 December to 28 February', 'Nuo gruodžio 1 d. iki vasario 28 d.'), t('From 1 October to 30 April', 'Nuo spalio 1 d. iki balandžio 30 d.')],
       c: 0,
@@ -64,7 +66,8 @@
     },
     {
       id: 'veh-008', topic: 'vehicle',
-      scene: { type: 'illus', name: 'calendar', from: 'XII|1', to: 'II|28', label: t('Quadricycle · summer tyres?', 'Keturratis · vasarinės padangos?') },
+      scene: { type: 'illus', name: 'calendar', from: '?|?', to: '?|?', label: t('Quadricycle · summer tyres?', 'Keturratis · vasarinės padangos?') },
+      explainScene: { type: 'illus', name: 'calendar', from: 'XII|1', to: 'II|28', label: t('Quadricycle · summer tyres?', 'Keturratis · vasarinės padangos?') },
       q: t('When is it forbidden to ride a quadricycle with summer tyres?', 'Kada draudžiama eksploatuoti keturratį su vasarinėmis padangomis?'),
       a: [t('Never – the tyre rule applies only to cars', 'Niekada – padangų taisyklė taikoma tik automobiliams'), t('In December–February, and in March–November when the road is even partly snowy or icy', 'Gruodžio–vasario mėn., o kovo–lapkričio mėn. – kai kelias bent iš dalies apsnigtas ar apledėjęs'), t('Only from 10 November to 31 March', 'Tik nuo lapkričio 10 d. iki kovo 31 d.')],
       c: 1,
